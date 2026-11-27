@@ -1,4 +1,8 @@
-# A 的 Part3：当前可独立完成的部分
+# Part 3：双尺度 DINO、选择性预测和合成缺陷
+
+## 双尺度 DINO
+
+已完成 448、672 和融合各 72 组。运行入口为 [run_dualscale.py](run_dualscale.py)，实验设置、汇总和限制见[双尺度结果](../../results/part3_dualscale/README.md)。
 
 ## F：选择性预测
 
@@ -13,7 +17,7 @@
 .venv-a-gpu/Scripts/python.exe -m methods.part3.analyze_selective
 ```
 
-这三种方法的真实实验不等于原分工要求的 DINO–DINO+REVIEW 对照。B 提交兼容共享协议的 `prediction_manifest.json` 后，用同样入口读取其结果即可；若格式不同，应先明确转换，不能凭空补分数或虚构72组。
+以上结果覆盖 Template、ECC 和 AE。DINO 的 72 组正式 [run.json](../../results/part2_dino/runs/) 已通过本模块读取检查。DINO–DINO+REVIEW 正式分析仍待运行。
 
 ## C：仅准备完成，正式实验未完成
 
@@ -28,6 +32,6 @@
 
 `results/part3_c_preparation` 只展示每类正常训练池首图上的两种合成结果和掩码，不含测试图，不说明真实缺陷迁移有效。借鉴来源：[CutPaste, CVPR2021](https://openaccess.thecvf.com/content/CVPR2021/html/Li_CutPaste_Self-Supervised_Learning_for_Anomaly_Detection_and_Localization_CVPR_2021_paper.html)。这里不声称复现该论文的完整训练与检测方法。
 
-不能直接用旧仓库224方形、40张校准图、全12类的输出代替现在的六类448协议。需要 B 的真正冻结 DINO 特征提取接口后，才能在合成图上提特征、训练 head，并完成与未改 DINO 的同参考图对照、CutPaste/texture 消融及真实测试集迁移。
+不能直接用旧仓库224方形、40张校准图、全12类的输出代替现在的六类448协议。[冻结 DINO 特征接口](../part2/dino_interface.py)已纳入仓库。C 仍需联调合成图和掩码的预处理、训练评分头，并完成与原 DINO 的同参考图对照、CutPaste/texture 消融及真实缺陷测试。
 
-正式 C 实验方案须在拿到接口后、查看 C 测试结果前冻结：优先在每个 K-shot 的相同参考集合上生成合成图，避免把额外训练数据带来的收益伪装成仅改 head；如另外使用全正常训练池，必须作为训练预算不同的独立实验报告。
+正式 C 实验方案须在查看 C 测试结果前冻结：优先在每个 K-shot 的相同参考集合上生成合成图，避免把额外训练数据带来的收益伪装成仅改 head；如另外使用全正常训练池，必须作为训练预算不同的独立实验报告。

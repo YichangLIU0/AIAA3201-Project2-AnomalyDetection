@@ -1,5 +1,7 @@
 # A 剩余任务，以及需要 B 交接什么
 
+> 本文保留分支合并前 A 的阶段记录。整合状态见 [项目首页](README.md)。B 的 [DINO 接口](methods/part2/dino_interface.py)和 [72 组正式预测记录](results/part2_dino/runs/)已纳入，C/F 的 DINO 对照状态见 [Part 3 说明](methods/part3/README.md)。
+
 ## 当前分界
 
 - Template/ECC：已有各72组正式实验和真实案例分析。

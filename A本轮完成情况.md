@@ -1,5 +1,7 @@
 # A 本轮完成情况（2026-11-14）
 
+> 本文保留分支合并前 A 的阶段记录。整合状态见 [项目首页](README.md)。B 的 [DINO 接口](methods/part2/dino_interface.py)和 [72 组正式预测记录](results/part2_dino/runs/)已纳入，C/F 的 DINO 对照状态见 [Part 3 说明](methods/part3/README.md)。
+
 大白话：不依赖 B 的这部分已经做成实际结果；A 的 Part1 已完成。Part3 还不能宣布全部完成，缺的是接 B 的新版 DINO 做正式对照，不是把代码文件放好就算完成。
 
 |任务|实际完成情况|能否作为正式结果|
