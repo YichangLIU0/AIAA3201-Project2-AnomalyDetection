@@ -1,6 +1,6 @@
 # AIAA3201 Project 2 — Few-Shot Industrial Visual Anomaly Detection
 
-本项目在六类 VisA 工业图像上比较异常检测和定位方法。Part 1、Part 2 与双尺度 DINO 的正式实验记录均可从本页查看。DINO 上的选择性预测和合成缺陷实验，以及最终提交材料，仍在收尾。
+本项目以六类 VisA 工业图像为共同基准，比较异常检测和定位方法。Part 3 的整图评分融合另做了全 12 类 1-shot 扩展。下表链接到已保存的实验、分析和复现入口。
 
 ## 实验与结果
 
@@ -10,7 +10,9 @@
 | Part 1 · ECC | 72 组，与 Template 配对，含配准回退和案例 | [结果](results/part1_ecc_full/ECC结果与基准对照.md) · [运行](methods/part1/ECC对照方案.md) |
 | Part 1 · AE | 六类 × 三训练 seed，共 18 组，含全部权重和训练退化记录 | [结果](results/part1_ae/AE正式结果与分析.md) · [运行](methods/part1/AE实验方案.md) |
 | Part 2 · AnomalyDINO / AnomalyCLIP | 72 组 DINO 与 6 组 CLIP zero-shot，含逐图分数和困难样本面板 | [结果](results/part2_dino/PART2_REPORT.md) · [CLIP 汇总](results/part2_anomalyclip/summary/aggregate.json) · [运行](methods/part2/README.md) |
+| Part 2 · PatchCore / PaDiM 扩展对照 | 相同 8-shot 参考图、六类、三个 seed | [PatchCore 差异与案例](results/patchcore_comparison/模型差异分析.md) · [PatchCore 复现](results/patchcore_comparison/复现说明.md) · [PaDiM 结果](results/padim_8shot/) |
 | Part 3 · 双尺度 DINO | 448、672 和双尺度融合各 72 组，含配对、定位和计时分析 | [结果与限制](results/part3_dualscale/README.md) · [运行](methods/part3/run_dualscale.py) |
+| Part 3 · 全局与相邻 Patch 分数加权融合（3∶7） | 原六类 1/2/4/8-shot，另有全 12 类 1-shot 对照 | [四档 shot 复验](results/part3_pooling_all_shots_20261204_082319/README.md) · [12 类结果与选型](results/part3_pooling_finalists_visa12/) |
 | Part 3 · 选择性预测（F） | Template、ECC、AE 共 162 组，含风险–覆盖率曲线和人工复核成本 | [方法](methods/part3/README.md) · [Template](results/part3_f_template/选择性预测结果与限制.md) · [ECC](results/part3_f_ecc/选择性预测结果与限制.md) · [AE](results/part3_f_ae/选择性预测结果与限制.md) |
 | Part 3 · 合成缺陷（C） | 已准备两种生成器、变化掩码、轻量头和六类训练图示例 | [准备记录](results/part3_c_preparation/说明.md) · [DINO 特征接口](methods/part2/dino_interface.py) |
 
@@ -24,6 +26,7 @@ few-shot 方法展示 8-shot、三个参考 seed 的均值。AE 使用完整正�
 | ECC | 8-shot | 0.6383 | 0.7700 | 11.44% | 73.50% |
 | AE | 完整正常训练池 | 0.7777 | 0.6440 | 6.89% | 54.72% |
 | AnomalyDINO 448 | 8-shot | 0.9662 | 0.9821 | 15.96% | 9.39% |
+| PatchCore | 8-shot | 0.9640 | 0.9741 | 10.61% | 11.44% |
 | AnomalyCLIP | zero-shot 推理 | 0.8698 | 0.9660 | 18.78% | 25.33% |
 | 双尺度 DINO 448 + 672 | 8-shot | 0.9731 | 0.9850 | 18.93% | 7.17% |
 

@@ -1,0 +1,32 @@
+{
+  "upstream": "amazon-science/patchcore-inspection@fcaa92f124fb1ad74a7acf56726decd4b27cbcad",
+  "weights_sha256": "95faca4d11227dddf8633dbb5ff6c8a9003c1aa5b8945c73834b8007b10950b8",
+  "layers": [
+    "layer2",
+    "layer3"
+  ],
+  "coreset": 0.1,
+  "shots": 8,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "categories": [
+    "candle",
+    "capsules",
+    "cashew",
+    "chewinggum",
+    "fryum",
+    "pipe_fryum"
+  ],
+  "backbone": "wide_resnet50_2 ImageNet1K V1",
+  "preprocess": "short edge 448 bicubic, ImageNet normalization, bottom/right crop to multiple of 14",
+  "embedding": "official PatchCore patchsize 3, 1024->1024",
+  "score": "max squared L2 1-NN",
+  "map": "bilinear to input, Gaussian sigma=4, bilinear to native dimensions",
+  "gpu": "NVIDIA RTX A500 Laptop GPU",
+  "torch": "2.8.0+cu128",
+  "torchvision": "0.23.0+cu128",
+  "runner_sha256": "77a2ce3be8408c669e4b5e1a64b878771216004a453a42c5aaab00b0f572a386"
+}
