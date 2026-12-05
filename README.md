@@ -1,5 +1,7 @@
 # AIAA3201 Project 2 — Few-Shot Industrial Visual Anomaly Detection
 
+项目维护者 [YichangLIU0](https://github.com/YichangLIU0)
+
 本项目以六类 VisA 工业图像为共同基准，比较异常检测和定位方法。Part 3 的整图评分融合另做了全 12 类 1-shot 扩展。下表链接到已保存的实验、分析和复现入口。
 
 ## 实验与结果

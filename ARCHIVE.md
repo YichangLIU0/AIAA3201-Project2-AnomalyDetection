@@ -6,6 +6,7 @@ Git 标签 `legacy-v1` 保存清理前的主分支快照，固定在提交 `568f
 
 常用入口
 
+- [旧版报告署名版（YichangLIU0，PDF）](reports/legacy-v1/main.pdf) · [LaTeX 源码](reports/legacy-v1/main.tex)
 - [旧版报告 PDF 与源码目录](https://github.com/YichangLIU0/AIAA3201-Project2-AnomalyDetection/tree/568f8c588c44880c05b6434c79ba2dc66650f144/reports)
 - [旧版 Demo 视频与逐图判断](https://github.com/YichangLIU0/AIAA3201-Project2-AnomalyDetection/tree/568f8c588c44880c05b6434c79ba2dc66650f144/demo)
 - [旧版提交压缩包](https://github.com/YichangLIU0/AIAA3201-Project2-AnomalyDetection/tree/568f8c588c44880c05b6434c79ba2dc66650f144/deliverables)
