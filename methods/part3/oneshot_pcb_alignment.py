@@ -12,8 +12,8 @@ import torch
 import torch.nn.functional as F
 from threadpoolctl import threadpool_limits
 
-from extend_pooling_visa12 import dino
-from run_oneshot_pooling import local_scores, normal_threshold
+from extend_pooling_visa12 import CLASSES, dino
+from run_oneshot_pooling import CATEGORIES, local_scores, normal_threshold
 from shared_protocol.protocol import OFFICIAL_SPLIT_SHA256
 
 
@@ -125,7 +125,8 @@ def predict(frame):
         raw = group[['global_score','pair']].to_numpy()
         scales = np.array([normal_threshold(v) for v in raw[is_cal].T])
         geo = np.sqrt(raw.prod(axis=1))
-        candidates = dict(baseline=(raw / scales) @ [.3,.7], geometric=geo, aligned=group.aligned,
+        candidates = dict(part2_top1pct=raw[:, 0], weighted_3_7=(raw / scales) @ [.3,.7],
+                          geometric=geo, aligned=group.aligned,
                           spatial=group.spatial, blend_aligned=np.sqrt(geo * group.aligned),
                           blend_spatial=np.sqrt(geo * group.spatial))
         candidates['agreement'] = np.minimum(geo / normal_threshold(geo[is_cal]),
@@ -149,7 +150,7 @@ def paired_intervals(predictions):
             alarms = group.loc[eligible].pivot(index=['category', 'path', 'seed'], columns='rule', values='alarm')
             assert alarms.notna().all().all()
             assert (alarms.groupby(level=['category', 'path']).size() == 6).all()
-            for comparator in ('baseline', 'geometric'):
+            for comparator in ('part2_top1pct', 'weighted_3_7', 'geometric'):
                 difference = alarms.astype(float).sub(alarms[comparator].astype(float), axis=0)
                 by_image = difference.groupby(level=['category', 'path']).mean()
                 replicates = np.zeros((5000, len(by_image.columns)))
@@ -164,6 +165,39 @@ def paired_intervals(predictions):
                                               delta=by_image[rule].mean(),
                                               low95=limits[0, column], high95=limits[1, column]))
     return pd.DataFrame(intervals)
+
+
+def visa12_impact(previous, pcb_predictions):
+    """Compare the PCB-only change with the Part 2 scoring rule on all 12 classes."""
+    methods = {'part2_top1pct': 'part2', 'blend_aligned': 'pcb_alignment_only'}
+    selected = pcb_predictions.query("split == 'test'").loc[pcb_predictions.rule.isin(methods)].copy()
+    selected['rule'] = selected.rule.map(methods)
+    parts = [selected]
+    non_pcb = (*CATEGORIES, *(category for category in CLASSES if not category.startswith('pcb')))
+    for category in non_pcb:
+        frame = pd.read_csv(previous / f'{category}_scores.csv')
+        for _, group in frame.groupby('seed'):
+            cut = normal_threshold(group.loc[group.split == 'cal', 'global_score'])
+            tests = group.loc[group.split == 'test', ['category', 'seed', 'path', 'split', 'label', 'small']]
+            decisions = tests.assign(alarm=group.loc[tests.index, 'global_score'] > cut)
+            parts.extend(decisions.assign(rule=rule) for rule in methods.values())
+    joined = pd.concat(parts, ignore_index=True)
+    keys = ['category', 'seed', 'path']
+    assert len(joined) == 2162 * 6 * 2 and not joined.duplicated([*keys, 'rule']).any()
+    comparator = joined.query("rule == 'part2'")[keys + ['label', 'small']]
+    treatment = joined.query("rule == 'pcb_alignment_only'")[keys + ['label', 'small']]
+    assert len(comparator.merge(treatment, on=[*keys, 'label', 'small'], validate='one_to_one')) == len(comparator)
+    joined = joined.assign(refs=np.where(joined.seed < 3, 'original', 'new'),
+                           normals=1 - joined.label, anomalies=joined.label,
+                           fp=joined.alarm & (joined.label == 0),
+                           fn=~joined.alarm & (joined.label == 1),
+                           small_fn=~joined.alarm & (joined.small == 1))
+    counts = ['normals', 'anomalies', 'small', 'fp', 'fn', 'small_fn']
+    combined = pd.concat([joined, joined.assign(refs='combined')])
+    totals = combined.groupby(['refs', 'rule'])[counts].sum()
+    return totals.assign(fpr=totals.fp / totals.normals,
+                         recall=1 - totals.fn / totals.anomalies,
+                         small_recall=1 - totals.small_fn / totals.small)
 
 
 def main():
@@ -211,6 +245,7 @@ def main():
     totals = summary.groupby(['refs','split','rule'])[counts].sum()
     totals.to_csv(args.out/'summary.csv')
     paired_intervals(pred).to_csv(args.out/'paired_intervals.csv', index=False)
+    visa12_impact(args.previous, pred).to_csv(args.out/'visa12_impact.csv')
     print(totals.to_string(), flush=True)
 
 

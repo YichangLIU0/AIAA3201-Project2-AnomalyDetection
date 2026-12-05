@@ -20,18 +20,22 @@ import run_dino_official as dino
 CLASSES = ("macaroni1", "macaroni2", "pcb1", "pcb2", "pcb3", "pcb4")
 
 
-def run_category(model, augment, rows, category, data, *, extra_references=0, extra_scores=None):
+def run_category(model, augment, rows, category, data, *, shots=1, extra_references=0, extra_scores=None):
     train = sorted(r["image"] for r in rows if r["object"] == category and r["split"] == "train")
     test = sorted((r for r in rows if r["object"] == category and r["split"] == "test"), key=lambda r: r["image"])
     calibration = train[:20]
-    refs = [official_references(train[20:], 1, seed)[0] for seed in range(3)]
-    refs.extend(train[23:23 + extra_references])
-    if len(set(refs)) != 3 + extra_references or set(refs).intersection(calibration):
+    if shots != 1 and extra_references:
+        raise ValueError('Extra reference configurations are supported only in one-shot')
+    reference_sets = [official_references(train[20:], shots, seed) for seed in range(3)]
+    reference_sets.extend([path] for path in train[23:23 + extra_references])
+    refs = [path for group in reference_sets for path in group]
+    if len(set(refs)) != 3 * shots + extra_references or set(refs).intersection(calibration):
         raise ValueError(f'Invalid reference set for {category}')
     assert set(train).isdisjoint(r["image"] for r in test)
     banks = []
-    for ref in refs:
-        features = [dino.extract(model, view, masking=False)[0] for view in augment(dino.read_rgb(data/ref))]
+    for group in reference_sets:
+        features = [dino.extract(model, view, masking=False)[0]
+                    for ref in group for view in augment(dino.read_rgb(data/ref))]
         banks.append(dino.NearestNeighbour(np.concatenate(features)))
     records = []
     samples = [dict(image=p, split="cal", label="normal", mask="") for p in calibration] + test
@@ -50,7 +54,7 @@ def run_category(model, augment, rows, category, data, *, extra_references=0, ex
         for seed, bank in enumerate(banks):
             grid = dino.patch_distances(bank, features, mask, shape)
             global_score, _, pair, _ = local_scores(grid)
-            record = dict(category=category, seed=seed, ref=refs[seed], path=path, split=sample["split"],
+            record = dict(category=category, seed=seed, ref="|".join(reference_sets[seed]), path=path, split=sample["split"],
                           label=int(anomalous), small=int(small), global_score=float(global_score), pair=float(pair))
             if extra_scores is not None:
                 record.update(extra_scores(grid))
