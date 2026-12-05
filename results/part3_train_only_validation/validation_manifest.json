@@ -1,0 +1,3353 @@
+{
+  "protocol": "visa6_sorted20_official_refs_native_v2",
+  "scope": "Official normal training images only. Official test images, predictions and labels are never inputs.",
+  "sources": "20 frozen calibration normals; same official few-shot references. 30 additional clean sources per category per validation partition, held out from all reference lists. One paired synthetic anomaly per source.",
+  "development": "May select a single global percentile and a single global fusion setting.",
+  "check": "Report frozen candidates once on disjoint source images. No fallback selection from check.",
+  "objective": "Among candidates with pooled development FP <= Part2 P95, minimize pooled FN. Tie: lower FP, then nearest to P95, then earliest declared method. If no feasible candidate, keep Part2 P95.",
+  "method_domains": {
+    "threshold": [
+      0.9,
+      0.925,
+      0.95,
+      0.975
+    ],
+    "layers": [
+      "last",
+      "mid",
+      "arithmetic25mid",
+      "arithmetic",
+      "arithmetic75mid",
+      "geometric"
+    ],
+    "dual": [
+      "arithmetic",
+      "geometric"
+    ],
+    "dual_gate": [
+      null,
+      0.85,
+      0.9
+    ]
+  },
+  "categories": {
+    "candle": {
+      "calibration": [
+        "candle/train/good/0000.JPG",
+        "candle/train/good/0001.JPG",
+        "candle/train/good/0002.JPG",
+        "candle/train/good/0003.JPG",
+        "candle/train/good/0004.JPG",
+        "candle/train/good/0005.JPG",
+        "candle/train/good/0006.JPG",
+        "candle/train/good/0007.JPG",
+        "candle/train/good/0008.JPG",
+        "candle/train/good/0009.JPG",
+        "candle/train/good/0010.JPG",
+        "candle/train/good/0012.JPG",
+        "candle/train/good/0014.JPG",
+        "candle/train/good/0015.JPG",
+        "candle/train/good/0017.JPG",
+        "candle/train/good/0018.JPG",
+        "candle/train/good/0019.JPG",
+        "candle/train/good/0020.JPG",
+        "candle/train/good/0021.JPG",
+        "candle/train/good/0022.JPG"
+      ],
+      "references": [
+        {
+          "shots": 1,
+          "seed": 0,
+          "paths": [
+            "candle/train/good/0023.JPG"
+          ]
+        },
+        {
+          "shots": 1,
+          "seed": 1,
+          "paths": [
+            "candle/train/good/0025.JPG"
+          ]
+        },
+        {
+          "shots": 1,
+          "seed": 2,
+          "paths": [
+            "candle/train/good/0028.JPG"
+          ]
+        },
+        {
+          "shots": 2,
+          "seed": 0,
+          "paths": [
+            "candle/train/good/0023.JPG",
+            "candle/train/good/0025.JPG"
+          ]
+        },
+        {
+          "shots": 2,
+          "seed": 1,
+          "paths": [
+            "candle/train/good/0028.JPG",
+            "candle/train/good/0029.JPG"
+          ]
+        },
+        {
+          "shots": 2,
+          "seed": 2,
+          "paths": [
+            "candle/train/good/0030.JPG",
+            "candle/train/good/0031.JPG"
+          ]
+        },
+        {
+          "shots": 4,
+          "seed": 0,
+          "paths": [
+            "candle/train/good/0023.JPG",
+            "candle/train/good/0025.JPG",
+            "candle/train/good/0028.JPG",
+            "candle/train/good/0029.JPG"
+          ]
+        },
+        {
+          "shots": 4,
+          "seed": 1,
+          "paths": [
+            "candle/train/good/0030.JPG",
+            "candle/train/good/0031.JPG",
+            "candle/train/good/0032.JPG",
+            "candle/train/good/0033.JPG"
+          ]
+        },
+        {
+          "shots": 4,
+          "seed": 2,
+          "paths": [
+            "candle/train/good/0034.JPG",
+            "candle/train/good/0035.JPG",
+            "candle/train/good/0036.JPG",
+            "candle/train/good/0037.JPG"
+          ]
+        },
+        {
+          "shots": 8,
+          "seed": 0,
+          "paths": [
+            "candle/train/good/0023.JPG",
+            "candle/train/good/0025.JPG",
+            "candle/train/good/0028.JPG",
+            "candle/train/good/0029.JPG",
+            "candle/train/good/0030.JPG",
+            "candle/train/good/0031.JPG",
+            "candle/train/good/0032.JPG",
+            "candle/train/good/0033.JPG"
+          ]
+        },
+        {
+          "shots": 8,
+          "seed": 1,
+          "paths": [
+            "candle/train/good/0034.JPG",
+            "candle/train/good/0035.JPG",
+            "candle/train/good/0036.JPG",
+            "candle/train/good/0037.JPG",
+            "candle/train/good/0038.JPG",
+            "candle/train/good/0039.JPG",
+            "candle/train/good/0040.JPG",
+            "candle/train/good/0041.JPG"
+          ]
+        },
+        {
+          "shots": 8,
+          "seed": 2,
+          "paths": [
+            "candle/train/good/0042.JPG",
+            "candle/train/good/0043.JPG",
+            "candle/train/good/0044.JPG",
+            "candle/train/good/0045.JPG",
+            "candle/train/good/0047.JPG",
+            "candle/train/good/0048.JPG",
+            "candle/train/good/0049.JPG",
+            "candle/train/good/0050.JPG"
+          ]
+        }
+      ],
+      "source_sha256": {
+        "candle/train/good/0000.JPG": "223a16caac5a91232f7c52552dea5c7c7f096ef882e626c5908b4539a43dc131",
+        "candle/train/good/0001.JPG": "a66f78603f51039dfbedcdf8c77aa6011851c7f5d13c56f198c3ca6852b41e79",
+        "candle/train/good/0002.JPG": "121d75c652405a05c55ae78231655d9648a7fa61aa464c78cc66e3bfcf74b36c",
+        "candle/train/good/0003.JPG": "a554c2488d79de720fb0f809aaf03c24a448041ecf0b4f8a402ba5af3aa20671",
+        "candle/train/good/0004.JPG": "414999c9dee850f869bb12e67ae563097c81f876c73cfce038818234a975936a",
+        "candle/train/good/0005.JPG": "748e16e5dad13580306d4369c3e40077c224c97a38e8ca12eccf43fe3fac6e0f",
+        "candle/train/good/0006.JPG": "35b5dad76c75c44ae23c00f8357754cd0cae2fce26083d006224edd6ab9e4daf",
+        "candle/train/good/0007.JPG": "0ca667ef58a880e337d4038860c2209e09598d2fb9f48061b9bc8d1dcd1d2354",
+        "candle/train/good/0008.JPG": "ad62f9699972e66d485d84473838e1a6954d95ea031a93667258f8e17f9f4610",
+        "candle/train/good/0009.JPG": "13b249855ca0f65e10c0b03ee80b09b92a1597bfbaa3399c921432fa36000787",
+        "candle/train/good/0010.JPG": "aa0a9d8afda2ccdb43a42cb09436ed94a09282a187859089174cc9bdef92c6ba",
+        "candle/train/good/0012.JPG": "522cb612842148fd315ed74172fbcb22c0e85a3008f17c80830fb2d67ac8ca23",
+        "candle/train/good/0014.JPG": "28fb5cd437dfc00c03dcd43de4755248b7f571907f3217a383471871f05f8ae5",
+        "candle/train/good/0015.JPG": "d197b3daaafe6a6b7f6cbf97c88fc5fd25f2b83e9385df593f44fe1d639b32dd",
+        "candle/train/good/0017.JPG": "c82cd1f891875b9a5242bf0ea5db6d91f28a972fa5499d68824fef179d5e0676",
+        "candle/train/good/0018.JPG": "f0cd7046469bbf86522fe27f44a1e927b40c474b71fb94561317e7c76fbd22ed",
+        "candle/train/good/0019.JPG": "85c351c32112a7e0cef5193ca15994b682e9700558275ffe5a7f48b9887be881",
+        "candle/train/good/0020.JPG": "40f367e5850fc50fc28acbbd0a4be456bd5ac09a98c80316f2abbe8bfd569078",
+        "candle/train/good/0021.JPG": "19c0fdbd70b103fb792bd2db91b3280d40dfc9803eb8a6f2ddf6361b8ec7cc78",
+        "candle/train/good/0022.JPG": "50d1b12621393f593a1c21534279bc20483268f0da96aff59477592a265fd486",
+        "candle/train/good/0023.JPG": "8810d5bf8e6f952e31acbd688a851d19e7d94c5bc71ea4367fa1d388818310c9",
+        "candle/train/good/0025.JPG": "52df530fade3fd123c0eccc92d7a39b99de338ac122e07b017285056c24bedc3",
+        "candle/train/good/0028.JPG": "b16c0d7afd5ab0a87e58d95b06a04fe99f42297f07c5606230fa5acb42c5929d",
+        "candle/train/good/0029.JPG": "d38967320e234216fa0c213f8f6f3114790a8cbb7a7930f7eb535fa1c28181ca",
+        "candle/train/good/0030.JPG": "4ec61cb4d8c50a8c17acf18168a9a0591a71563ef260fe18dd23807798ee0319",
+        "candle/train/good/0031.JPG": "84036a40b6387cbc055ef9440a4a456d8ddb553181666f8e328a99ded4bf506b",
+        "candle/train/good/0032.JPG": "42f40722887e1b182ce08c27ead25583834e9244bf32ba44b5942492ef79c99d",
+        "candle/train/good/0033.JPG": "1c7ddf55bac958bb41ef1a29f907490ef0c40012a107c654722712659576791d",
+        "candle/train/good/0034.JPG": "146e76cea76c9186c871d20f0859f08a28441e07d07c8ba40a2200787c78dd31",
+        "candle/train/good/0035.JPG": "b13529d9e9b372af9d9026645997d488b7a75be6f93b21d39053f338b74c1775",
+        "candle/train/good/0036.JPG": "c906b71af8a3e6119fc225d6b580602c15d8596cf9d6fc3417b98e57bfe213bd",
+        "candle/train/good/0037.JPG": "a86b1107879af7cfdb2f0d5958e3d4f8b40bc7fa67e15d3e60853f9be1b5b284",
+        "candle/train/good/0038.JPG": "0f64c7c5e2ecf471d9c8ea1a19ed8cb78494f6821488f8179c7e47ecf605468c",
+        "candle/train/good/0039.JPG": "051b781fd8b1e156c871e5c2dd329746f3890550357ad38360ed8f3a5aee808a",
+        "candle/train/good/0040.JPG": "ec3f6a2a51046d63360921ab17a25320ebff2da0b3b986eb1056703ef2bbf71b",
+        "candle/train/good/0041.JPG": "f719700cbdb4157cd931544629d37cfe6cbfadf2d2e70309011426e57aa74aa8",
+        "candle/train/good/0042.JPG": "c57cc317f04bd83c2899287bf48c43f29c6c13a3cf3317780df2505ffff4b32d",
+        "candle/train/good/0043.JPG": "a6d60a66b29a2fb1ee940ada6861bd36fb921c01f434a144b4744c7f3d852005",
+        "candle/train/good/0044.JPG": "13c6fee8751513227b0df4a06f91fcecff0889ea31a381de019f1bc529e8bc3b",
+        "candle/train/good/0045.JPG": "1fafc1e29c4bc78d1fa3534f159a3151c28c838f513eb4591b21d7a5fa5f2f0f",
+        "candle/train/good/0047.JPG": "1b76d96d0a15b3a47e648f8f146413ff42227d8f0ec8bb606590ab141576a1cd",
+        "candle/train/good/0048.JPG": "5ee6ef4d6ee31b2c595629987a89c93e6e2f0d1c1ea767d388444c84923dc3fb",
+        "candle/train/good/0049.JPG": "3c02f5a14982a02a0cc6c483d525954c3651219522f3a258fff380d1e52a3842",
+        "candle/train/good/0050.JPG": "55b935f5bf196bf6ccb35fda7373759468b9d8ca5a173dcd0339fa08b88d98c4",
+        "candle/train/good/0051.JPG": "dbe0b5e48f55b3d2e852e28e7aed975c25a3a324fb38c6f7c59ef21b081ee011",
+        "candle/train/good/0069.JPG": "eb0b930bfcd87324d31cd03559167c5ef99bf0628a5b83722f1694f179da5a74",
+        "candle/train/good/0070.JPG": "370e211a08f956988968acbb75e1937e22100619bc73c084e1ab1b00059da9a8",
+        "candle/train/good/0073.JPG": "accb02927d81b118709722a5d4b233762f53a6be9e92f1f0ca1c8479c3f1ad7e",
+        "candle/train/good/0076.JPG": "49e1bac798f816f02a7d90f7f9a7f9788eb7d04fb57e2c3584d9b91ab6953e46",
+        "candle/train/good/0111.JPG": "c7b8bc9f45665300a596d198954eb698b29f0949c3a300fd33c79aa0b495134e",
+        "candle/train/good/0124.JPG": "d4b593b0f69480229fcb86f55bcc5a55ee521db8034fe4c40b719d5db745b249",
+        "candle/train/good/0134.JPG": "ff3ab70a165d3ddf24f4de09c3661146ed2eff54b0a1f72836ef931c4cde2b1a",
+        "candle/train/good/0181.JPG": "b84455239478e31245d85c6ddb840e03b2ffd205d92eb8fa3e7f04ff8ba60219",
+        "candle/train/good/0186.JPG": "e96ce558ca7d0a624ac713d8cd8c4f5a25dbee6e7ac88e740e219dfc05037f64",
+        "candle/train/good/0201.JPG": "7c914c5f1abee98f486c27a1f0b9af47ff6942789ab04df3d7bbc71ffb7fef8d",
+        "candle/train/good/0230.JPG": "8144e2d934d77745862f588720dd46cfbd7fc0cdb290750539f227e4e2e3da3f",
+        "candle/train/good/0242.JPG": "6bc1b15c1155d38e48830f88fff9b1b4880198844d728418078bd5231cc4b2ba",
+        "candle/train/good/0247.JPG": "40a479e75d1b5444a959241061205e9c0d5d3b2b83e5624595cd2deec751173c",
+        "candle/train/good/0248.JPG": "e1030cd359096fd7a51a981ffb839420fb35cae7a8ce11cb0972cd62b6daf510",
+        "candle/train/good/0251.JPG": "87cf218c42d1a9329cd104defea1b726699f43d7ceba18a97df4599f86df0488",
+        "candle/train/good/0252.JPG": "806104b831a363fec5a58671b7418df3e9699b52e118f6d436efb05c1a6de18e",
+        "candle/train/good/0311.JPG": "c101760b753738d5d1b834b98c77a1cfd9a78ed52dd05ff3d9280a9f950aa36f",
+        "candle/train/good/0343.JPG": "e3a55de1823cc0f22ce8aeaf4403898b9b20ae2e3a9cb6c84065c12f17cf9031",
+        "candle/train/good/0358.JPG": "c8ffe2f9160a3fc4f6a4c327af14ccd1c2e21c3d9ced0d96444ce1b48cf8e617",
+        "candle/train/good/0362.JPG": "eee043ed00be7172c82f32d9eeb7a8faa004b42803f4128101564f4946598fba",
+        "candle/train/good/0370.JPG": "b45e2216d676ab805befbca9966617560349f89d77dd0fb424b9c040ae81d749",
+        "candle/train/good/0371.JPG": "adb6ae29fe77bd5a4a7e3033528b816ce0d084dc4b34dcdff35318dafd62d456",
+        "candle/train/good/0399.JPG": "c28f4cb2b2d50f2e5a7b4fcbb6441a06a2f3238d66f0090e84258a565cb18217",
+        "candle/train/good/0432.JPG": "2b2189544997c0c8adad8afc2a98161e5020b463c0c143c209c377abf88378b4",
+        "candle/train/good/0445.JPG": "693b63a03b29fad7dd94e4e962e7e8035166f87749f5b31385f1ca4af02cfdb6",
+        "candle/train/good/0476.JPG": "3aeaa90e6a80020771653fabb494d6012c7be28b073b7aad1b1a289546edd7ec",
+        "candle/train/good/0517.JPG": "1e8d7f50f2de7ee46c4cc8307abfe07959964e90ba9a0db416e2dfeb88b8b88d",
+        "candle/train/good/0529.JPG": "6f94af656c93978d24b260e5873324e8289c6ba0e98e50dfce976a978f2dbe1d",
+        "candle/train/good/0543.JPG": "01509b7d639e12294dfc8970019a004877cc10f97c0d14ac88c1a3d74047c567",
+        "candle/train/good/0563.JPG": "af2ab7b8b2ae79b29e026cc938355ce578a89571dafd4db75dfa7eafe5dc6a1b",
+        "candle/train/good/0573.JPG": "b60cd597e645be4fd0e3bf165700e2906dd0d1d5ecd16b246a768023ad93ecdc",
+        "candle/train/good/0575.JPG": "137b04314cede266aec7f8b51510c73b29b4b0ee7a933450e6f1702581272d4c",
+        "candle/train/good/0611.JPG": "2e417d468507581e068008142a7ed89d976a3878d1d88e95fb36f4622fb64f0a",
+        "candle/train/good/0635.JPG": "724fa769dcf413d000784cc791bf968be0cfc32ce869675dfd6ee834f7119996",
+        "candle/train/good/0649.JPG": "9e6a005a862079a0855e2ea2ab866296bea07df59b42ae22d31640e364dd9bd6",
+        "candle/train/good/0664.JPG": "d62fba2d4da715ae4b401f896fea336a56d3b9333d88e6b8d2862cdaf2c4f7a3",
+        "candle/train/good/0671.JPG": "57c510eeb0b1713610f260b5f9472eb053e96e5afa8cc3d27a7a8f5c54d350d8",
+        "candle/train/good/0675.JPG": "99d76e381d56de6fad792f9b9e669da4a9c722539533f7b9b365df07d2b0f280",
+        "candle/train/good/0679.JPG": "b2d5838578e835082c99483260044c16001ffd40f8823208d6d0b1b0577ffd6a",
+        "candle/train/good/0702.JPG": "23a3a5922abc5314a52b9f77826819041cd94884d1626d2c0012b73c0c075fe2",
+        "candle/train/good/0714.JPG": "b3e985f8ed6f28e941aac04adfc3cb562d08fa2a89bb2b944cf3622d0694b7b6",
+        "candle/train/good/0801.JPG": "f0745e57d76124c662a038224a60bcd97ab69ff3cec2ed662eb8602f36f2cd0d",
+        "candle/train/good/0809.JPG": "e9b2f781b57683622ee0b58c16cce536a03d01fd0360bc7711c0e7094ae912a4",
+        "candle/train/good/0817.JPG": "eb8a044c57277154db7ea524c8cc3fd2bfef0739043ea20bf57be35d3904b32d",
+        "candle/train/good/0822.JPG": "528383c71928e5e0f6c7508fbf10a8b816ccdf964ca4742de2c95ac63651b203",
+        "candle/train/good/0838.JPG": "e7ccc3a4f23b06b2d3968791cbe72debc55373bd1bf9cce0f8b98ef21a621c62",
+        "candle/train/good/0843.JPG": "dca912b1ea413692bb0eabd0109a51512cf2d036bc027a25c0f4285c9f1433da",
+        "candle/train/good/0860.JPG": "70531d96cf7358fae0fe60a9341cac3f8717be2bff195b929d46e83406692c10",
+        "candle/train/good/0864.JPG": "952debfa89d3175f1f00075b90a7ac3d002b7affb993f7b06b69c439aa53ae41",
+        "candle/train/good/0882.JPG": "47b2dcf3bf13f43d34e479f5f04231c2daed13f9c5a52dac53ab09dcb7bfd0d4",
+        "candle/train/good/0896.JPG": "f94e64cbe615eb2674bf9c949ea7539400e30e7bfc3d1d1352b37ed03a9d09af",
+        "candle/train/good/0904.JPG": "63eeb99c63512a8f672f72ca9ff590315df76dd772d51e0dd0d5a0864db1e2a8",
+        "candle/train/good/0910.JPG": "fd58a909c0f6e4981065e1b5277de4d3f88398df554458a324a70502a9088e48",
+        "candle/train/good/0918.JPG": "4b11ac58048fb6ba5595e58fba6d301f44ae00deb89a66ff80df987a3a2a20f8",
+        "candle/train/good/0940.JPG": "4a57ba9d5835059ef7e84dd71d6e346015e5535aa608ce1f682be57bcd5af3b6",
+        "candle/train/good/0955.JPG": "a8b7a206f7c6130eca292095c5323bbad8ee931e4c0fa08291d441cd331219c9",
+        "candle/train/good/0960.JPG": "d2c78ca32896276e79af8a6882f6ce6e06b11a949f4024db553c7c81fcf604d1",
+        "candle/train/good/0968.JPG": "2b2414ca4dc3a47cbe27805af046101c6459ee759f8f1dd5719c4bd41f325ad4",
+        "candle/train/good/0995.JPG": "b8913764e7ca09cdf26a47e74bfecadbe5cbc76c96c21ed813760f5bf3c227ca"
+      },
+      "development": [
+        {
+          "path": "candle/train/good/0076.JPG",
+          "mode": "scratch",
+          "rng": 346688103113
+        },
+        {
+          "path": "candle/train/good/0910.JPG",
+          "mode": "spot",
+          "rng": 397603829726
+        },
+        {
+          "path": "candle/train/good/0649.JPG",
+          "mode": "cutpaste",
+          "rng": 424712569317
+        },
+        {
+          "path": "candle/train/good/0252.JPG",
+          "mode": "scratch",
+          "rng": 801036030900
+        },
+        {
+          "path": "candle/train/good/0311.JPG",
+          "mode": "spot",
+          "rng": 910629981793
+        },
+        {
+          "path": "candle/train/good/0940.JPG",
+          "mode": "cutpaste",
+          "rng": 954249407929
+        },
+        {
+          "path": "candle/train/good/0051.JPG",
+          "mode": "scratch",
+          "rng": 1198843637455
+        },
+        {
+          "path": "candle/train/good/0371.JPG",
+          "mode": "spot",
+          "rng": 1759537151611
+        },
+        {
+          "path": "candle/train/good/0111.JPG",
+          "mode": "cutpaste",
+          "rng": 2185650395729
+        },
+        {
+          "path": "candle/train/good/0242.JPG",
+          "mode": "scratch",
+          "rng": 2501631541772
+        },
+        {
+          "path": "candle/train/good/0702.JPG",
+          "mode": "spot",
+          "rng": 2634271653120
+        },
+        {
+          "path": "candle/train/good/0517.JPG",
+          "mode": "cutpaste",
+          "rng": 3437979649880
+        },
+        {
+          "path": "candle/train/good/0904.JPG",
+          "mode": "scratch",
+          "rng": 3502245620756
+        },
+        {
+          "path": "candle/train/good/0073.JPG",
+          "mode": "spot",
+          "rng": 3926181271052
+        },
+        {
+          "path": "candle/train/good/0822.JPG",
+          "mode": "cutpaste",
+          "rng": 4235612270530
+        },
+        {
+          "path": "candle/train/good/0370.JPG",
+          "mode": "scratch",
+          "rng": 4503746566110
+        },
+        {
+          "path": "candle/train/good/0995.JPG",
+          "mode": "spot",
+          "rng": 4598476496259
+        },
+        {
+          "path": "candle/train/good/0399.JPG",
+          "mode": "cutpaste",
+          "rng": 4883731106185
+        },
+        {
+          "path": "candle/train/good/0070.JPG",
+          "mode": "scratch",
+          "rng": 5287815813476
+        },
+        {
+          "path": "candle/train/good/0432.JPG",
+          "mode": "spot",
+          "rng": 5699269181407
+        },
+        {
+          "path": "candle/train/good/0358.JPG",
+          "mode": "cutpaste",
+          "rng": 6049400879308
+        },
+        {
+          "path": "candle/train/good/0251.JPG",
+          "mode": "scratch",
+          "rng": 6762369772402
+        },
+        {
+          "path": "candle/train/good/0575.JPG",
+          "mode": "spot",
+          "rng": 6926543386043
+        },
+        {
+          "path": "candle/train/good/0247.JPG",
+          "mode": "cutpaste",
+          "rng": 7208502088808
+        },
+        {
+          "path": "candle/train/good/0362.JPG",
+          "mode": "scratch",
+          "rng": 7794810062105
+        },
+        {
+          "path": "candle/train/good/0664.JPG",
+          "mode": "spot",
+          "rng": 8125106580682
+        },
+        {
+          "path": "candle/train/good/0124.JPG",
+          "mode": "cutpaste",
+          "rng": 8434031797368
+        },
+        {
+          "path": "candle/train/good/0838.JPG",
+          "mode": "scratch",
+          "rng": 8508084104017
+        },
+        {
+          "path": "candle/train/good/0543.JPG",
+          "mode": "spot",
+          "rng": 8716201192637
+        },
+        {
+          "path": "candle/train/good/0809.JPG",
+          "mode": "cutpaste",
+          "rng": 8719959142064
+        }
+      ],
+      "check": [
+        {
+          "path": "candle/train/good/0671.JPG",
+          "mode": "scratch",
+          "rng": 8964398615020
+        },
+        {
+          "path": "candle/train/good/0635.JPG",
+          "mode": "spot",
+          "rng": 9532801229971
+        },
+        {
+          "path": "candle/train/good/0476.JPG",
+          "mode": "cutpaste",
+          "rng": 9794800859431
+        },
+        {
+          "path": "candle/train/good/0864.JPG",
+          "mode": "scratch",
+          "rng": 9816846142103
+        },
+        {
+          "path": "candle/train/good/0960.JPG",
+          "mode": "spot",
+          "rng": 10240930488754
+        },
+        {
+          "path": "candle/train/good/0611.JPG",
+          "mode": "cutpaste",
+          "rng": 10379610936476
+        },
+        {
+          "path": "candle/train/good/0573.JPG",
+          "mode": "scratch",
+          "rng": 10694906432705
+        },
+        {
+          "path": "candle/train/good/0529.JPG",
+          "mode": "spot",
+          "rng": 10806334339792
+        },
+        {
+          "path": "candle/train/good/0817.JPG",
+          "mode": "cutpaste",
+          "rng": 11035720352938
+        },
+        {
+          "path": "candle/train/good/0445.JPG",
+          "mode": "scratch",
+          "rng": 11193667833091
+        },
+        {
+          "path": "candle/train/good/0343.JPG",
+          "mode": "spot",
+          "rng": 11814839809231
+        },
+        {
+          "path": "candle/train/good/0201.JPG",
+          "mode": "cutpaste",
+          "rng": 12249915802273
+        },
+        {
+          "path": "candle/train/good/0563.JPG",
+          "mode": "scratch",
+          "rng": 12683552118966
+        },
+        {
+          "path": "candle/train/good/0918.JPG",
+          "mode": "spot",
+          "rng": 12805534945835
+        },
+        {
+          "path": "candle/train/good/0230.JPG",
+          "mode": "cutpaste",
+          "rng": 12843568151427
+        },
+        {
+          "path": "candle/train/good/0801.JPG",
+          "mode": "scratch",
+          "rng": 12850283869940
+        },
+        {
+          "path": "candle/train/good/0882.JPG",
+          "mode": "spot",
+          "rng": 13363587523696
+        },
+        {
+          "path": "candle/train/good/0134.JPG",
+          "mode": "cutpaste",
+          "rng": 13435012836145
+        },
+        {
+          "path": "candle/train/good/0896.JPG",
+          "mode": "scratch",
+          "rng": 14078873683129
+        },
+        {
+          "path": "candle/train/good/0248.JPG",
+          "mode": "spot",
+          "rng": 14461386607871
+        },
+        {
+          "path": "candle/train/good/0675.JPG",
+          "mode": "cutpaste",
+          "rng": 14785024920267
+        },
+        {
+          "path": "candle/train/good/0968.JPG",
+          "mode": "scratch",
+          "rng": 14844731316245
+        },
+        {
+          "path": "candle/train/good/0186.JPG",
+          "mode": "spot",
+          "rng": 15687307257998
+        },
+        {
+          "path": "candle/train/good/0069.JPG",
+          "mode": "cutpaste",
+          "rng": 15693742866146
+        },
+        {
+          "path": "candle/train/good/0955.JPG",
+          "mode": "scratch",
+          "rng": 15843281450687
+        },
+        {
+          "path": "candle/train/good/0679.JPG",
+          "mode": "spot",
+          "rng": 15955641152010
+        },
+        {
+          "path": "candle/train/good/0860.JPG",
+          "mode": "cutpaste",
+          "rng": 16159306971280
+        },
+        {
+          "path": "candle/train/good/0843.JPG",
+          "mode": "scratch",
+          "rng": 16241064779201
+        },
+        {
+          "path": "candle/train/good/0181.JPG",
+          "mode": "spot",
+          "rng": 16383875569966
+        },
+        {
+          "path": "candle/train/good/0714.JPG",
+          "mode": "cutpaste",
+          "rng": 17021058303708
+        }
+      ]
+    },
+    "capsules": {
+      "calibration": [
+        "capsules/train/good/000.JPG",
+        "capsules/train/good/001.JPG",
+        "capsules/train/good/002.JPG",
+        "capsules/train/good/003.JPG",
+        "capsules/train/good/004.JPG",
+        "capsules/train/good/005.JPG",
+        "capsules/train/good/006.JPG",
+        "capsules/train/good/007.JPG",
+        "capsules/train/good/008.JPG",
+        "capsules/train/good/009.JPG",
+        "capsules/train/good/010.JPG",
+        "capsules/train/good/012.JPG",
+        "capsules/train/good/014.JPG",
+        "capsules/train/good/015.JPG",
+        "capsules/train/good/017.JPG",
+        "capsules/train/good/018.JPG",
+        "capsules/train/good/019.JPG",
+        "capsules/train/good/020.JPG",
+        "capsules/train/good/021.JPG",
+        "capsules/train/good/022.JPG"
+      ],
+      "references": [
+        {
+          "shots": 1,
+          "seed": 0,
+          "paths": [
+            "capsules/train/good/023.JPG"
+          ]
+        },
+        {
+          "shots": 1,
+          "seed": 1,
+          "paths": [
+            "capsules/train/good/025.JPG"
+          ]
+        },
+        {
+          "shots": 1,
+          "seed": 2,
+          "paths": [
+            "capsules/train/good/028.JPG"
+          ]
+        },
+        {
+          "shots": 2,
+          "seed": 0,
+          "paths": [
+            "capsules/train/good/023.JPG",
+            "capsules/train/good/025.JPG"
+          ]
+        },
+        {
+          "shots": 2,
+          "seed": 1,
+          "paths": [
+            "capsules/train/good/028.JPG",
+            "capsules/train/good/029.JPG"
+          ]
+        },
+        {
+          "shots": 2,
+          "seed": 2,
+          "paths": [
+            "capsules/train/good/030.JPG",
+            "capsules/train/good/031.JPG"
+          ]
+        },
+        {
+          "shots": 4,
+          "seed": 0,
+          "paths": [
+            "capsules/train/good/023.JPG",
+            "capsules/train/good/025.JPG",
+            "capsules/train/good/028.JPG",
+            "capsules/train/good/029.JPG"
+          ]
+        },
+        {
+          "shots": 4,
+          "seed": 1,
+          "paths": [
+            "capsules/train/good/030.JPG",
+            "capsules/train/good/031.JPG",
+            "capsules/train/good/032.JPG",
+            "capsules/train/good/033.JPG"
+          ]
+        },
+        {
+          "shots": 4,
+          "seed": 2,
+          "paths": [
+            "capsules/train/good/034.JPG",
+            "capsules/train/good/035.JPG",
+            "capsules/train/good/036.JPG",
+            "capsules/train/good/037.JPG"
+          ]
+        },
+        {
+          "shots": 8,
+          "seed": 0,
+          "paths": [
+            "capsules/train/good/023.JPG",
+            "capsules/train/good/025.JPG",
+            "capsules/train/good/028.JPG",
+            "capsules/train/good/029.JPG",
+            "capsules/train/good/030.JPG",
+            "capsules/train/good/031.JPG",
+            "capsules/train/good/032.JPG",
+            "capsules/train/good/033.JPG"
+          ]
+        },
+        {
+          "shots": 8,
+          "seed": 1,
+          "paths": [
+            "capsules/train/good/034.JPG",
+            "capsules/train/good/035.JPG",
+            "capsules/train/good/036.JPG",
+            "capsules/train/good/037.JPG",
+            "capsules/train/good/038.JPG",
+            "capsules/train/good/039.JPG",
+            "capsules/train/good/040.JPG",
+            "capsules/train/good/041.JPG"
+          ]
+        },
+        {
+          "shots": 8,
+          "seed": 2,
+          "paths": [
+            "capsules/train/good/042.JPG",
+            "capsules/train/good/043.JPG",
+            "capsules/train/good/044.JPG",
+            "capsules/train/good/045.JPG",
+            "capsules/train/good/047.JPG",
+            "capsules/train/good/048.JPG",
+            "capsules/train/good/049.JPG",
+            "capsules/train/good/050.JPG"
+          ]
+        }
+      ],
+      "source_sha256": {
+        "capsules/train/good/000.JPG": "c5ffa21822a8759621e81deedfcbd94cfae213667044f995fbaa6d9affbc1a4f",
+        "capsules/train/good/001.JPG": "ba77cac2241a9841e7f594f0123a2ce0dcce4a6b7801ec0ba506eeee38378b11",
+        "capsules/train/good/002.JPG": "ad0b00938033e17c0deba7957d8b93859f5944737c547cf48f2d56fe3d463a55",
+        "capsules/train/good/003.JPG": "dee36cdfe7e1474a85fe036dba49b8eecf748b9f00057237d49356420156e31b",
+        "capsules/train/good/004.JPG": "f3e7bac619c7f74c7ddf855d58f12124d172a4eb92f9a02c07e65be867ec3b86",
+        "capsules/train/good/005.JPG": "4acc7c46994cfbc6e774d9f4f926091cb64afbbed02d7b527ab5047b61737208",
+        "capsules/train/good/006.JPG": "a09d1a46983ae08c643032541d2afe450f8760c7f5bcf160a437fb87308af4e1",
+        "capsules/train/good/007.JPG": "b2f5d192b8403d36254589667a827279b744112f33bb84ecf53994cf2bf2854d",
+        "capsules/train/good/008.JPG": "eabb455442b61d5da1f7b56364e42c297dca2c4a395452a4aeb3136c5d974536",
+        "capsules/train/good/009.JPG": "d47091571e92e339210ea0beb5475722bb5b0ebdf4bc5196aedcde3e9c0befcb",
+        "capsules/train/good/010.JPG": "5ae49ec10700939c8c36c109785022f1242e8cbf94fe3dd57a1f5cbbeb722ece",
+        "capsules/train/good/012.JPG": "31e990f5be88b7aca7768f83919747c52e16729557190ef2ca0ae4488a0625e6",
+        "capsules/train/good/014.JPG": "dca033753d7bb9f675d986401e37c08c94f98f0656fec807a06b7992d4ee1303",
+        "capsules/train/good/015.JPG": "85b862cdd0ec2dc1ed0fcac3a91248cb10fb6d0904920677590dce7cfd74313c",
+        "capsules/train/good/017.JPG": "8ef631eaf292745bc7090b9afe87b5032ac71c3723c1a002e66e8118ac70f646",
+        "capsules/train/good/018.JPG": "7504b94f951e344dc556b68081a7d0424940851342e1ce743733793f41b9748d",
+        "capsules/train/good/019.JPG": "7ee04cb99ef7303f2bc0ef62b7a737a886edafaf6754bcb568fc03b620fce438",
+        "capsules/train/good/020.JPG": "6d3378f1a8a6bd00b4650170ce880409f3d25240ba491519042dd2842679acb2",
+        "capsules/train/good/021.JPG": "c18b7433e96998ba2d2a454d85d385eae4bc89a9e96ba1dec4c6bfc82bf89430",
+        "capsules/train/good/022.JPG": "4cbcd8aef568fa99bad51961d4bb4e8cc557a69ad227170996ccc5fe8cd7be8d",
+        "capsules/train/good/023.JPG": "24d8df308fd1add15f826c44d5549fadd92bc6e605020df42cb6f66f4c90952d",
+        "capsules/train/good/025.JPG": "6f84f373d3ae42fa7bc37dfde186cb45ff72d9b936b9bdbaaef43c9a35ae192f",
+        "capsules/train/good/028.JPG": "168aab9300f5934ef735d96cf693b5c04c1b594391786e713a2c92c1b99bde32",
+        "capsules/train/good/029.JPG": "3ce61b048f70b66778fdee17e78e8b72d9822415f53db17896390acbb5308148",
+        "capsules/train/good/030.JPG": "1d251f95570dad34ae2843abf879170220c24628afc54233ef7e3a8e86d9e681",
+        "capsules/train/good/031.JPG": "3bcc4473abd2ef50f902ecfb815efe26b1902eeac6c50b7af7d9147ab698b324",
+        "capsules/train/good/032.JPG": "77fd8f6164066129b3ceaabf05f1b3c8ea5c4b428661023eaae4b1748186b0a8",
+        "capsules/train/good/033.JPG": "3f5b145df3410501d3c939a149c61fee56164476c1d67ca8c4a60220dde942da",
+        "capsules/train/good/034.JPG": "46e7e293445ac174a50a7d3469eeef8f698ac890eb74f6f5c0dfb0553d1f96ca",
+        "capsules/train/good/035.JPG": "9e220fcbf77c112459a63d72aab554a329d75f382c1268a88a903fec99144797",
+        "capsules/train/good/036.JPG": "22c90b378b38b892369b68b106e141bb71348b5ea4d6b50c8bc5c308461f4ec1",
+        "capsules/train/good/037.JPG": "d36b37c31e58b9a7eb0587f4ff59a121179cd5ad43aeb4441ea83201ebbdb86f",
+        "capsules/train/good/038.JPG": "6f9622bf0e1a89d275374355c1ab3122636f1036b0e105cfe08826f4366de4e6",
+        "capsules/train/good/039.JPG": "09307d430dc87fd3ba4c1f9c03ac68e0b09c4e73d9a887ad0d35e1bd7ff5da0b",
+        "capsules/train/good/040.JPG": "9463371dfc47bf02a4dd9aae3266d42713a9069b9a3554b313cdfa2e8c3a8512",
+        "capsules/train/good/041.JPG": "2efb53b49e516ecd8a949bca09b2f2c5c067fcc2f9c5129173570e7806978c90",
+        "capsules/train/good/042.JPG": "b0576e1a36ef84836d847e1523762ec4dbbc2860ccadebeccd366c0eff1453dc",
+        "capsules/train/good/043.JPG": "093ec4859521a34a85d6814be231672fb3fc144bace3d1f926e45db821fa3748",
+        "capsules/train/good/044.JPG": "663f250ab90c95531833adb1fd773779b2d7f976394a38bdf09b56d458cd942e",
+        "capsules/train/good/045.JPG": "874220b2018210625a98e012931da860f8028ef1be5316eef3be0b93125cdfaa",
+        "capsules/train/good/047.JPG": "34722bfa452e964435d9d9330fdef0f8e2f09d4d2a35fd949b705dd818acfb8e",
+        "capsules/train/good/048.JPG": "a7b254266f7e567ec7cbeeedf9a6ac84358dc06c2ca969235757c040ce4a716a",
+        "capsules/train/good/049.JPG": "5ae13bab4fcc644b9be247a6b55ff33720d5705818319a206a4af3850138330e",
+        "capsules/train/good/050.JPG": "0c0d1af1e043cc570fbcbea08b6d576425c8f96306218ccbadbe245f960f0c02",
+        "capsules/train/good/053.JPG": "f1f14696f62aa988625a27480f7b90a370014d4ca5ea7cf2e3e996c8ddb27bd3",
+        "capsules/train/good/073.JPG": "5a82e49a9f750860c627dff9978f42b3c83ffd9769d9daaf8d8f46dabd483018",
+        "capsules/train/good/079.JPG": "a41be700a45839d77a15c53950ad9fa69e39734c6ddfeff5dc0e04ba1ea055e9",
+        "capsules/train/good/080.JPG": "58e534ef598627c3f9f927acea6826ba3264fa04885edae4678653906400a7ac",
+        "capsules/train/good/087.JPG": "6d34a63fc37200f867cfcdc70070537de07e2f5e99947fb03828980c78924618",
+        "capsules/train/good/089.JPG": "d77b355778585f8528087b206897668493247f0a02907e9a7a25a016327f610c",
+        "capsules/train/good/090.JPG": "c1befaa5659d571123972111d9e0b3af30b7a8616e76cb4536fc0dae0f70b863",
+        "capsules/train/good/095.JPG": "a33ea1ba6b1dcea1883190faba794ebf1e329ee5b7dba9c13b699c8b5af1792b",
+        "capsules/train/good/096.JPG": "ec0bcf6b14b79422545d8f81fef8721ade5bd91e0d1da74e594dde41f7665c5e",
+        "capsules/train/good/121.JPG": "0abf6e81f08ee54595269c3588177e5718213e55f4e347e36e9da3b4c21a166f",
+        "capsules/train/good/139.JPG": "f7b5f8e4e086bb019411e46604817e45ff9a8f394b4bdb088059e3f26741a35d",
+        "capsules/train/good/144.JPG": "7899fe577b9793e556c283887162bb35a08dab6ce382283c343f092c3a3a9b71",
+        "capsules/train/good/166.JPG": "f07b744c5be3bf249d496cf30bbf29b94cb84fa9c9efd4cbe9c7679c9175576d",
+        "capsules/train/good/175.JPG": "49e759541c693153c5300a501d1ed26f408497fab3e2bae75bce8f30f592c8d6",
+        "capsules/train/good/184.JPG": "73d9ee3e59b1e3c881a3faec756860ad1eb404efa10cf654f9349e9baf43ca7b",
+        "capsules/train/good/195.JPG": "29e3a8025d7c5ea1c68edbf65e9cd2676a04722020489bbb90ac61bc073116ae",
+        "capsules/train/good/199.JPG": "906a466ea7b102455f0537f7a84c917254c13bc64a07fedb181d098cc68a3365",
+        "capsules/train/good/200.JPG": "5ad8ab2c9854254d42c4482486e0a5f947f58961776943a15ba8b69254f9f70c",
+        "capsules/train/good/226.JPG": "98705a22c7d5960ba32e23359e4c4ebc33fb4c673b22d375f00eb0a35fcd1ddf",
+        "capsules/train/good/232.JPG": "aee364932277b7bbe9f908e24b920690b04e0fad95b687023e43acbea8f10d96",
+        "capsules/train/good/249.JPG": "af0ca6e602083bb76508118d88fa2dd479e0acb8b656ea993f489bce74c158a5",
+        "capsules/train/good/251.JPG": "d7d01835268eb4f71d4595d77506c40436324510bb1d88ea60d38319654d1520",
+        "capsules/train/good/265.JPG": "999c28044b2dc50fd275f4025ab74d1fdc3fcf02dda993dec2dc4a3292bb6629",
+        "capsules/train/good/273.JPG": "9e8d9fbebb600da387c812847a7a2d5a7318ee14e0c14369c85f4af2748645b6",
+        "capsules/train/good/281.JPG": "5091772dacf1d6c302cd28cbe60246e7426843deed5588c2643336436d19e754",
+        "capsules/train/good/284.JPG": "a3f568dd53e755428823c2494133824940b88707c6c1574f67a3006f67a10a12",
+        "capsules/train/good/289.JPG": "4feea91e7163932dd84ce9453fb9210538ebd75a62246e142fe2428ff0e875af",
+        "capsules/train/good/314.JPG": "ce408b685812f14cc572f50af7d5bf8c6f8699cd2ddc7fbb8a3c604574a4ef57",
+        "capsules/train/good/317.JPG": "d5f8fd0bdfa9111b2f19d45c9b43597eb9f4bfbc7f0043e9162407f4231b21cb",
+        "capsules/train/good/323.JPG": "0da20ce5a74f1282c5728b38ff2e3fe13337e5bd175cbf50435dc2b424ae49b6",
+        "capsules/train/good/328.JPG": "c1b6c83a7a8be14b0d6600565163d30fe1c18cfa6aab8c2b1d13804e1660161f",
+        "capsules/train/good/332.JPG": "785d190fa376efe5f597d0331b5969f16f888afa3c68be729c499361a70a4bbb",
+        "capsules/train/good/340.JPG": "272d40648143e14074a8819afb016dbef4062af23701ddc88c72808fc5fafa6a",
+        "capsules/train/good/341.JPG": "57db104d49b8ac7f2f448146922b537c6a5811bfebb1015eb488bdb1efe9c905",
+        "capsules/train/good/342.JPG": "578234fa784b1fa5207672c0f28cbc388e6893dde8aa0f1266580f27b9db623d",
+        "capsules/train/good/344.JPG": "bef801a82dd08a9ffa4ed5f46312b77d97d57b5b92d7080c7cb6a2dc9ad2bdc6",
+        "capsules/train/good/351.JPG": "63cc7683b47b264298adb79e3b8b6a6adc90f34406fa5d67db6b795cf3de4836",
+        "capsules/train/good/353.JPG": "33ea90678fa7ed55692d764551e4a42f773c2c0853256c3d04e0422e6bd7af2e",
+        "capsules/train/good/357.JPG": "fbd84199172ca5f93a4893b4e7781fcaa328a68a3546ced93a7136023d6c131e",
+        "capsules/train/good/379.JPG": "a5c045923cc1c0094ef7f90214079a431ad8ce208a364c3c597a8af7377ef146",
+        "capsules/train/good/405.JPG": "df9cd7fb186287510ddb71e6dc8a04d22c4c2c3e5c7487505636e2db4d247312",
+        "capsules/train/good/411.JPG": "bd257f3c3ef74882f9881cd7d56ba9423bc1286f9ce08ce2c8821046ca14ede3",
+        "capsules/train/good/434.JPG": "9e86d56b20d070bc5850c61dbe130be141be9dca16bcd824d799668477113714",
+        "capsules/train/good/437.JPG": "1e64afd7088c28c9f9135b1bb0acb520894d93a12ef3233a18a0e8f7abe0e27f",
+        "capsules/train/good/442.JPG": "8bb8f2d3c5f8d12ea3207a08a9a3110ecfa1e3caacc21f6a1fdadbaaec3dfb2f",
+        "capsules/train/good/445.JPG": "1cc0a487bb7e309b7a32fa65eabb548af9fefe27074e858db1cead4b76c15d66",
+        "capsules/train/good/471.JPG": "0e7c42ea901be12053729067fd2275925fbc8a0e401429d44a080964ee96355e",
+        "capsules/train/good/481.JPG": "d9cde80d28fb946a58af784727589e92a1f97cb579c28d43507903cdc33f42b2",
+        "capsules/train/good/485.JPG": "31487645508bd65a7acaf7182087591323919f97564b6ecef3aeadb5577bac28",
+        "capsules/train/good/498.JPG": "af7faf9c8cda072237d575bdb72142caeb76711a2ec1b111669d22f83f6479ae",
+        "capsules/train/good/521.JPG": "4b0715ea71067ffe8c5228ff852391fa54d34c3a77fea33ea9e1072c17f7fb27",
+        "capsules/train/good/526.JPG": "4b650275a9731de2408451e85242658e7eda18d09dbc5cf4bbc145e376d04d60",
+        "capsules/train/good/527.JPG": "64aa9d0c3310b6d1bbb61cad7e56c9a85bf72627303de3a6bdc8a208619aa1f8",
+        "capsules/train/good/543.JPG": "774051709f60b08d0e1222f98360549a127d55a1e511f0d3fb3103fe08c31d0e",
+        "capsules/train/good/558.JPG": "4cb296d29d3f8c4b2731cd845878d145e5fc1ce8d4b9036379a46f40f9601355",
+        "capsules/train/good/567.JPG": "4183bd134f1ebec7f5e768874f0f57e7f9751af7501a8a649fd32043a1addd3f",
+        "capsules/train/good/571.JPG": "6bbccf70f05449c0f1d5d4e984457aa88a3ae6ef1843e683217a143b78f4b52e",
+        "capsules/train/good/579.JPG": "3ad5dc88a1611180ee6cb321bd10c1900a3c978661fd437833bc444b3d71c532",
+        "capsules/train/good/587.JPG": "57e8cd0fc8fa09d662ea1ded97ad0871db167ef1b32d75f99e2193e875e661f8",
+        "capsules/train/good/591.JPG": "b07b79522171cb74534597cf50328bd928d72bf9606adc805ef7f94e0745b168"
+      },
+      "development": [
+        {
+          "path": "capsules/train/good/344.JPG",
+          "mode": "scratch",
+          "rng": 863255151178
+        },
+        {
+          "path": "capsules/train/good/434.JPG",
+          "mode": "spot",
+          "rng": 2341888615470
+        },
+        {
+          "path": "capsules/train/good/087.JPG",
+          "mode": "cutpaste",
+          "rng": 2814474821093
+        },
+        {
+          "path": "capsules/train/good/089.JPG",
+          "mode": "scratch",
+          "rng": 2927757755696
+        },
+        {
+          "path": "capsules/train/good/341.JPG",
+          "mode": "spot",
+          "rng": 3566395912471
+        },
+        {
+          "path": "capsules/train/good/139.JPG",
+          "mode": "cutpaste",
+          "rng": 4296178514214
+        },
+        {
+          "path": "capsules/train/good/251.JPG",
+          "mode": "scratch",
+          "rng": 4336940222544
+        },
+        {
+          "path": "capsules/train/good/073.JPG",
+          "mode": "spot",
+          "rng": 5118109821183
+        },
+        {
+          "path": "capsules/train/good/405.JPG",
+          "mode": "cutpaste",
+          "rng": 5650179483339
+        },
+        {
+          "path": "capsules/train/good/340.JPG",
+          "mode": "scratch",
+          "rng": 7269571906897
+        },
+        {
+          "path": "capsules/train/good/498.JPG",
+          "mode": "spot",
+          "rng": 8864346650377
+        },
+        {
+          "path": "capsules/train/good/543.JPG",
+          "mode": "cutpaste",
+          "rng": 10261464162874
+        },
+        {
+          "path": "capsules/train/good/096.JPG",
+          "mode": "scratch",
+          "rng": 10471580740123
+        },
+        {
+          "path": "capsules/train/good/166.JPG",
+          "mode": "spot",
+          "rng": 10655996469935
+        },
+        {
+          "path": "capsules/train/good/579.JPG",
+          "mode": "cutpaste",
+          "rng": 11067066151738
+        },
+        {
+          "path": "capsules/train/good/317.JPG",
+          "mode": "scratch",
+          "rng": 11186775509022
+        },
+        {
+          "path": "capsules/train/good/053.JPG",
+          "mode": "spot",
+          "rng": 11206265432884
+        },
+        {
+          "path": "capsules/train/good/144.JPG",
+          "mode": "cutpaste",
+          "rng": 11253681766662
+        },
+        {
+          "path": "capsules/train/good/095.JPG",
+          "mode": "scratch",
+          "rng": 11961895690243
+        },
+        {
+          "path": "capsules/train/good/273.JPG",
+          "mode": "spot",
+          "rng": 13520493662270
+        },
+        {
+          "path": "capsules/train/good/199.JPG",
+          "mode": "cutpaste",
+          "rng": 15429638725915
+        },
+        {
+          "path": "capsules/train/good/121.JPG",
+          "mode": "scratch",
+          "rng": 15570673000267
+        },
+        {
+          "path": "capsules/train/good/265.JPG",
+          "mode": "spot",
+          "rng": 16420480518500
+        },
+        {
+          "path": "capsules/train/good/379.JPG",
+          "mode": "cutpaste",
+          "rng": 16583797814194
+        },
+        {
+          "path": "capsules/train/good/328.JPG",
+          "mode": "scratch",
+          "rng": 16906934191802
+        },
+        {
+          "path": "capsules/train/good/232.JPG",
+          "mode": "spot",
+          "rng": 17209741919821
+        },
+        {
+          "path": "capsules/train/good/571.JPG",
+          "mode": "cutpaste",
+          "rng": 17293132231688
+        },
+        {
+          "path": "capsules/train/good/567.JPG",
+          "mode": "scratch",
+          "rng": 17640982558848
+        },
+        {
+          "path": "capsules/train/good/195.JPG",
+          "mode": "spot",
+          "rng": 18177782842565
+        },
+        {
+          "path": "capsules/train/good/445.JPG",
+          "mode": "cutpaste",
+          "rng": 19630003801438
+        }
+      ],
+      "check": [
+        {
+          "path": "capsules/train/good/527.JPG",
+          "mode": "scratch",
+          "rng": 21449483733192
+        },
+        {
+          "path": "capsules/train/good/526.JPG",
+          "mode": "spot",
+          "rng": 22020506090175
+        },
+        {
+          "path": "capsules/train/good/481.JPG",
+          "mode": "cutpaste",
+          "rng": 22057878036606
+        },
+        {
+          "path": "capsules/train/good/587.JPG",
+          "mode": "scratch",
+          "rng": 22819592081867
+        },
+        {
+          "path": "capsules/train/good/314.JPG",
+          "mode": "spot",
+          "rng": 23655567068877
+        },
+        {
+          "path": "capsules/train/good/080.JPG",
+          "mode": "cutpaste",
+          "rng": 24428976910686
+        },
+        {
+          "path": "capsules/train/good/485.JPG",
+          "mode": "scratch",
+          "rng": 26358897407689
+        },
+        {
+          "path": "capsules/train/good/175.JPG",
+          "mode": "spot",
+          "rng": 26574268971545
+        },
+        {
+          "path": "capsules/train/good/558.JPG",
+          "mode": "cutpaste",
+          "rng": 27629370816053
+        },
+        {
+          "path": "capsules/train/good/521.JPG",
+          "mode": "scratch",
+          "rng": 27927446487816
+        },
+        {
+          "path": "capsules/train/good/351.JPG",
+          "mode": "spot",
+          "rng": 28139724840824
+        },
+        {
+          "path": "capsules/train/good/249.JPG",
+          "mode": "cutpaste",
+          "rng": 28903663391950
+        },
+        {
+          "path": "capsules/train/good/090.JPG",
+          "mode": "scratch",
+          "rng": 29331423557013
+        },
+        {
+          "path": "capsules/train/good/289.JPG",
+          "mode": "spot",
+          "rng": 29791756032886
+        },
+        {
+          "path": "capsules/train/good/411.JPG",
+          "mode": "cutpaste",
+          "rng": 29829890250945
+        },
+        {
+          "path": "capsules/train/good/342.JPG",
+          "mode": "scratch",
+          "rng": 30123923822363
+        },
+        {
+          "path": "capsules/train/good/079.JPG",
+          "mode": "spot",
+          "rng": 30240888475457
+        },
+        {
+          "path": "capsules/train/good/442.JPG",
+          "mode": "cutpaste",
+          "rng": 30986016662059
+        },
+        {
+          "path": "capsules/train/good/281.JPG",
+          "mode": "scratch",
+          "rng": 31410205833277
+        },
+        {
+          "path": "capsules/train/good/284.JPG",
+          "mode": "spot",
+          "rng": 31906137779260
+        },
+        {
+          "path": "capsules/train/good/323.JPG",
+          "mode": "cutpaste",
+          "rng": 32485681979182
+        },
+        {
+          "path": "capsules/train/good/471.JPG",
+          "mode": "scratch",
+          "rng": 32560941484117
+        },
+        {
+          "path": "capsules/train/good/226.JPG",
+          "mode": "spot",
+          "rng": 32966076642710
+        },
+        {
+          "path": "capsules/train/good/357.JPG",
+          "mode": "cutpaste",
+          "rng": 33605597939999
+        },
+        {
+          "path": "capsules/train/good/591.JPG",
+          "mode": "scratch",
+          "rng": 33913444912959
+        },
+        {
+          "path": "capsules/train/good/353.JPG",
+          "mode": "spot",
+          "rng": 34222572695962
+        },
+        {
+          "path": "capsules/train/good/332.JPG",
+          "mode": "cutpaste",
+          "rng": 34605960240533
+        },
+        {
+          "path": "capsules/train/good/437.JPG",
+          "mode": "scratch",
+          "rng": 35108538228478
+        },
+        {
+          "path": "capsules/train/good/200.JPG",
+          "mode": "spot",
+          "rng": 35623338322498
+        },
+        {
+          "path": "capsules/train/good/184.JPG",
+          "mode": "cutpaste",
+          "rng": 35678427187896
+        }
+      ]
+    },
+    "cashew": {
+      "calibration": [
+        "cashew/train/good/000.JPG",
+        "cashew/train/good/001.JPG",
+        "cashew/train/good/002.JPG",
+        "cashew/train/good/003.JPG",
+        "cashew/train/good/004.JPG",
+        "cashew/train/good/005.JPG",
+        "cashew/train/good/007.JPG",
+        "cashew/train/good/008.JPG",
+        "cashew/train/good/009.JPG",
+        "cashew/train/good/010.JPG",
+        "cashew/train/good/011.JPG",
+        "cashew/train/good/014.JPG",
+        "cashew/train/good/015.JPG",
+        "cashew/train/good/016.JPG",
+        "cashew/train/good/017.JPG",
+        "cashew/train/good/018.JPG",
+        "cashew/train/good/019.JPG",
+        "cashew/train/good/020.JPG",
+        "cashew/train/good/021.JPG",
+        "cashew/train/good/022.JPG"
+      ],
+      "references": [
+        {
+          "shots": 1,
+          "seed": 0,
+          "paths": [
+            "cashew/train/good/024.JPG"
+          ]
+        },
+        {
+          "shots": 1,
+          "seed": 1,
+          "paths": [
+            "cashew/train/good/025.JPG"
+          ]
+        },
+        {
+          "shots": 1,
+          "seed": 2,
+          "paths": [
+            "cashew/train/good/026.JPG"
+          ]
+        },
+        {
+          "shots": 2,
+          "seed": 0,
+          "paths": [
+            "cashew/train/good/024.JPG",
+            "cashew/train/good/025.JPG"
+          ]
+        },
+        {
+          "shots": 2,
+          "seed": 1,
+          "paths": [
+            "cashew/train/good/026.JPG",
+            "cashew/train/good/027.JPG"
+          ]
+        },
+        {
+          "shots": 2,
+          "seed": 2,
+          "paths": [
+            "cashew/train/good/028.JPG",
+            "cashew/train/good/029.JPG"
+          ]
+        },
+        {
+          "shots": 4,
+          "seed": 0,
+          "paths": [
+            "cashew/train/good/024.JPG",
+            "cashew/train/good/025.JPG",
+            "cashew/train/good/026.JPG",
+            "cashew/train/good/027.JPG"
+          ]
+        },
+        {
+          "shots": 4,
+          "seed": 1,
+          "paths": [
+            "cashew/train/good/028.JPG",
+            "cashew/train/good/029.JPG",
+            "cashew/train/good/030.JPG",
+            "cashew/train/good/031.JPG"
+          ]
+        },
+        {
+          "shots": 4,
+          "seed": 2,
+          "paths": [
+            "cashew/train/good/032.JPG",
+            "cashew/train/good/033.JPG",
+            "cashew/train/good/034.JPG",
+            "cashew/train/good/035.JPG"
+          ]
+        },
+        {
+          "shots": 8,
+          "seed": 0,
+          "paths": [
+            "cashew/train/good/024.JPG",
+            "cashew/train/good/025.JPG",
+            "cashew/train/good/026.JPG",
+            "cashew/train/good/027.JPG",
+            "cashew/train/good/028.JPG",
+            "cashew/train/good/029.JPG",
+            "cashew/train/good/030.JPG",
+            "cashew/train/good/031.JPG"
+          ]
+        },
+        {
+          "shots": 8,
+          "seed": 1,
+          "paths": [
+            "cashew/train/good/032.JPG",
+            "cashew/train/good/033.JPG",
+            "cashew/train/good/034.JPG",
+            "cashew/train/good/035.JPG",
+            "cashew/train/good/036.JPG",
+            "cashew/train/good/037.JPG",
+            "cashew/train/good/038.JPG",
+            "cashew/train/good/039.JPG"
+          ]
+        },
+        {
+          "shots": 8,
+          "seed": 2,
+          "paths": [
+            "cashew/train/good/040.JPG",
+            "cashew/train/good/041.JPG",
+            "cashew/train/good/042.JPG",
+            "cashew/train/good/043.JPG",
+            "cashew/train/good/044.JPG",
+            "cashew/train/good/045.JPG",
+            "cashew/train/good/046.JPG",
+            "cashew/train/good/047.JPG"
+          ]
+        }
+      ],
+      "source_sha256": {
+        "cashew/train/good/000.JPG": "5de461535f04175ac89dde90c4d662894aec6eef8ba946b6bc521ddeb5bdf885",
+        "cashew/train/good/001.JPG": "0596f2c24a07aba9da0483afa5f8f467961d0df5ed3c58629fcb65f54c716c98",
+        "cashew/train/good/002.JPG": "538f350d15b89c2e524b47d8c899c86bad560bd8464be4dc7e8cc8153d9867bd",
+        "cashew/train/good/003.JPG": "acaed5e531906769a3757c5d986f992451b13553e301e292144e5d42d35cea02",
+        "cashew/train/good/004.JPG": "bc0aed5d1194d67b829387ae4f398f5e06b7a2cb32e1743712759e07694c0d54",
+        "cashew/train/good/005.JPG": "8633a9de73fee6fd6b0892d14113d41a5c0ead50db2ddc1d1e4dfa7842dbbd49",
+        "cashew/train/good/007.JPG": "68355cb714b61ceb99fc82cad65dac81b85763754254c53523bbece557086968",
+        "cashew/train/good/008.JPG": "101f3a2d06aa931554e1b3a795422f741a165661a09a9612d2b416466db7f786",
+        "cashew/train/good/009.JPG": "50543f94eb2ebd2dfa7e967dd881bccdd580672ffd533b987d93f3a671cabdc5",
+        "cashew/train/good/010.JPG": "3e055710f70e552841f8c1ab64a9efc543dc6645329c3bda508ef3aa27109124",
+        "cashew/train/good/011.JPG": "9d27b1469b8597ff830a80cb8a7ee73d17d25cccd1c81323bbc63ea382101e06",
+        "cashew/train/good/014.JPG": "9fbfede19557c49d764994c7faae927e6ccba0953310b3b7ae37528e138b8940",
+        "cashew/train/good/015.JPG": "e7e161f4c5963aed8be5ec3886d7815fb419cc940826b08d93fbbb438beb02c2",
+        "cashew/train/good/016.JPG": "063be75b9cefab9b47b96a074a8aa854ba70373605e5e2045bfb85f1889de481",
+        "cashew/train/good/017.JPG": "e299a679fed5ca5bc395a5703b560d78e7438e94ae99810edfa2f7ee5d985abb",
+        "cashew/train/good/018.JPG": "de2012565b889b1a1294d122e7cd85f9aabe24c7d634a680055d210cae5b7800",
+        "cashew/train/good/019.JPG": "1f5ff611b17664b306e1497c67a8bfaff83b13dd9a63464d57975e6d65fe1686",
+        "cashew/train/good/020.JPG": "c01505bca8675c1913d34b825762f231afe3722ed62f70e17524e8badd7d45a6",
+        "cashew/train/good/021.JPG": "a3b47756f6758edf093689a9935d3fd7c5fa0e081ff950df95b717a452795e35",
+        "cashew/train/good/022.JPG": "45b9b8f4083d32db49ec8d6bf819f322e81a9d1b99958b2b5db77fee2cfbd687",
+        "cashew/train/good/024.JPG": "739d3d9841a58b4dc4b8c3b45fc6abfa64fb74329132c734c79158a5f3ea6862",
+        "cashew/train/good/025.JPG": "1afa6f2d01c5a60b0f320cdae99b9448883f9b2174a05f37d56e85f7298f88ec",
+        "cashew/train/good/026.JPG": "9353dd91fd9163f050b42cf41e40c2aec796d40a2680cb38090e1fac4da9ddaa",
+        "cashew/train/good/027.JPG": "67e182ae5bee4abc1c3afb2d7adf0cb50a65a8eb5a9b68d662216152be98ab68",
+        "cashew/train/good/028.JPG": "a08d998f04b7fb54b6ceca48494f7400594983efc41160e54073af6083c60a44",
+        "cashew/train/good/029.JPG": "26ca5ac58d4bbac24c70c75d11ce322623d895ff7946f9c6dbe4cec43996e7e6",
+        "cashew/train/good/030.JPG": "cae48f144857dde7a9d81fe4b082f607e3a41a6aa5fd9583bf987042ba9c257c",
+        "cashew/train/good/031.JPG": "b3032c2bcb59e1fc791220f951cb67aecb7b41005e6488d7a513114a6afeed5a",
+        "cashew/train/good/032.JPG": "d48a962bb3e19f5f8098eac3f8a50ec393dc20ea353cc9829cfb3156e994b3ec",
+        "cashew/train/good/033.JPG": "35ca517e87454707458dabd1cc2a8b88ac52241e81922b879962bf2015d03c96",
+        "cashew/train/good/034.JPG": "33eda54dc35ec00af8cceac6b7791ead49420738a5d8fc8c700a2cbac24b34b0",
+        "cashew/train/good/035.JPG": "534008446b2be686ee8aeb839aaa66092e4a0b30bcd0c888a900070f73c0a294",
+        "cashew/train/good/036.JPG": "2a9e342cabd5d302f71ed6dcef50110e1ff35486fa6e6eeacb4836f0d18ccfc6",
+        "cashew/train/good/037.JPG": "dcf8bd48cae28d15c66f7219a2646116c857c88a1ff16634d47968adc713d125",
+        "cashew/train/good/038.JPG": "cea392aa977595f5080fa65a8e77c90605f798ca789abb2efa91ab2589822c93",
+        "cashew/train/good/039.JPG": "91f57d3162903b9b9a2f8b0dfd7d4edcc16fda85fb5038936386733383f48664",
+        "cashew/train/good/040.JPG": "68517c19e3608f46d9a4416b13f06f4368e854f9d6a5426c1245cbee3f0bd9a4",
+        "cashew/train/good/041.JPG": "2706b704a3d88f95ddfc6a231eb2298b3b174b7cbad97108a1ce86fa44f9829a",
+        "cashew/train/good/042.JPG": "b8133934e694051f6a0e2db258d5616e50b8f17d9378807ade1cdae5e99b6f7c",
+        "cashew/train/good/043.JPG": "450d292e5573e08c38d92942e35b4504e288e1c7ca14a4a75a7ac8444ad5f3b3",
+        "cashew/train/good/044.JPG": "84a2635709e0ec218ad6760f926a074b575aef02bd72e26c3bcc3f4c74ba6463",
+        "cashew/train/good/045.JPG": "d43ff36c345a9ebbf3e8a27f9438636fa14f444243efdc2ec54ea781e3e06a19",
+        "cashew/train/good/046.JPG": "6efb3aeba40cde54c5a1fe5e695175302331a8f0ebdca1fd969f2ce03d60db76",
+        "cashew/train/good/047.JPG": "ea2cf85e51eb3d4e59b8e56b511262db6ac21f00c9df3d88f8b4eb8ca3249e4a",
+        "cashew/train/good/052.JPG": "f6e6d1c810b23247ef518d7eccc57105360e9dc1b82e577e5f97f59443d4432f",
+        "cashew/train/good/055.JPG": "8068b12f51ee3717b6baa5d637330ab1793e87e4a4f266874e5b55ee56597b41",
+        "cashew/train/good/059.JPG": "73882df3a1204c2eb2c6605843398e455e424a97472fb5c2d173563fa843b919",
+        "cashew/train/good/065.JPG": "8c6dde0d40f1bd1afb39d68f7afbd4f9e2f8dd66561c32350acf7780906d4759",
+        "cashew/train/good/074.JPG": "60b3bb63f90fa7118acd6b5565c856a32f712cf4098372b06d8267a839a86050",
+        "cashew/train/good/079.JPG": "6551e88d8a851106043c8318ccb3887aae862462a18e78e072289952fbb322e1",
+        "cashew/train/good/119.JPG": "b9c28803639802f401253c0024c1220f49b250dd00b5b33ca7467c8bf4ffb2a2",
+        "cashew/train/good/123.JPG": "427613d60692a8d78ae5bdde92c746f64a69808e4e3ce3c82b12f3fbefb0ed96",
+        "cashew/train/good/137.JPG": "8b0bc8a13d8fbf9e1bd73b5ef1d7edd662ffb06a96cb63eddf29a53259c7208c",
+        "cashew/train/good/140.JPG": "219a799277f01d3257bf2d25aebf8b7183925d4886218c84167c22c91bf4d0d3",
+        "cashew/train/good/141.JPG": "c69d07450999436522f1662425d88df2e8abb016dce41e165ade8d422e9158b4",
+        "cashew/train/good/145.JPG": "bb29281181839bf81ced0c087265f08aed8c51714c2660df7d77c081583c6eb9",
+        "cashew/train/good/152.JPG": "5201be9dd0ae04acb90da5ddf7957b50be4e07187e949197c6ab5148c103ed85",
+        "cashew/train/good/159.JPG": "2ec048a93799b0eaf2d5318eaafb8051327932ee29d82923328ca549f0121066",
+        "cashew/train/good/168.JPG": "7faf8ff401dbb9a9f14b36c4f0f3e5ec0950391351aa57be812dc515eed0c5e0",
+        "cashew/train/good/172.JPG": "2b893dfe5caaf48f003b17bcc8fe1274fc43a8591939520cd296707e846dcb46",
+        "cashew/train/good/177.JPG": "0deb8688f2b0b86104d75e089f5e04560dcc4d2e8b1a99017124d90977cf9dbd",
+        "cashew/train/good/197.JPG": "7551f97aeb781061ed5b0a4a95058ab6212161cec4c9b2fd7bb5a401e122b9e7",
+        "cashew/train/good/219.JPG": "6454306706445f9348c96dc0e97c0bbab2d7e7a787ab0da593b275370ede2b05",
+        "cashew/train/good/227.JPG": "3b6efda876be99c066e99068401a8baec6cd0b943e37ffbbf5e8355782a6ec8c",
+        "cashew/train/good/233.JPG": "734b4d17d240ec54dd7e8846d8aaa8c8aeccd0bdfb170881f0341d4e26271e93",
+        "cashew/train/good/235.JPG": "42bb26507daf2eda0aada372f3a5b8ae11b93c74c66bf9b36347b6189e1b435d",
+        "cashew/train/good/238.JPG": "9721431adafe64de1890def1bb943c5c4da9f5cf0aa90f72241f9df8723d64fa",
+        "cashew/train/good/241.JPG": "f4a7f6624e11c0dc34160136269f80f65bd7df0dc8e8f1b9744d5e74a42ab925",
+        "cashew/train/good/248.JPG": "d17238131a34e526b3e92e01b816c3fa17b4c79bb4d5591c2e71c58fc0995f62",
+        "cashew/train/good/251.JPG": "d1dd4619c65d123c4d251884d2974615e2896f8c678b52f7e086429f0db5d701",
+        "cashew/train/good/257.JPG": "31937bbd440799e9a97ac56f53f93bc6708b1ae789675a3ff076bcccb510f02a",
+        "cashew/train/good/267.JPG": "9f47252890531b4af0d385a6d7a2c1938d62811eff5785ce1364deefddd827fc",
+        "cashew/train/good/275.JPG": "068d866c34d5741c90a196b55dda0b10e33cd88c4d0cccc0f387476968f9a9f3",
+        "cashew/train/good/301.JPG": "cb95c6a030061a8fdc002b4d0ec0bd9d30a09a9dbf4c40db9f969b00ffc8c46b",
+        "cashew/train/good/308.JPG": "0411a792255e22280d1fffbaf07aa5dde820b47fcc4257cb49c3f3e0c5df8ce9",
+        "cashew/train/good/317.JPG": "1f0e4a737a54521d39afcb2f74736dfe54d1b43b4d986280c733e34b23013d88",
+        "cashew/train/good/331.JPG": "c055603e156e5dffbed1f7095d0b9997b0e09053b33c39a2f5503d2aec6939a3",
+        "cashew/train/good/335.JPG": "c52b463e3e12ac2988449832e7bf37d44be7c9f3319ee17bbb396e392e9e2662",
+        "cashew/train/good/339.JPG": "6224f6888cd90f26e0b9aca12c3ef52a03136a1d14c9fd77c3a5eb5fd7bfece9",
+        "cashew/train/good/345.JPG": "10e77f0dbfc2bae0ff1289230535480de8e39040a63c7f8cf78dd63727da1b79",
+        "cashew/train/good/346.JPG": "fb96a5e11aa711f0471cf6ab3c1390097099eae99ae5367d7e42a0c2e6548d24",
+        "cashew/train/good/350.JPG": "e34b1cdf9c3b3572112dddc8dc6f8fa797d9adff519cfee1044bc6244bd93c59",
+        "cashew/train/good/351.JPG": "efece48296cef8a82661cf8bd78a6265565ab51e942e9e80fb2f85f7669537f0",
+        "cashew/train/good/358.JPG": "b4095ff10828ee571a3a49fcdd71f7e6018bf93556173d5ef64619f09da991bd",
+        "cashew/train/good/360.JPG": "037ce2b7e4ca5905d5d119e9f04671e97adc5a490c035e91872edbc1eddcc780",
+        "cashew/train/good/368.JPG": "d9fe8686ade17d7b8b5cefd672620aa3a6893138182e39a5655b36fb9dce6154",
+        "cashew/train/good/373.JPG": "25c92fbbebcc5eb3f03b256946287b08202a1fcd3907762314d92e3a2280f8e1",
+        "cashew/train/good/385.JPG": "5a6c63905d8d354eabe4f4e4b8bdfba4c17d6c8977a5d28aa3f57170b36d0c38",
+        "cashew/train/good/393.JPG": "b1e96999ff40a21e6ec65661f9a7bff67d0ebff7343017db42245f508eb4dcfb",
+        "cashew/train/good/395.JPG": "586b685b0d564b996ea0ff67d0c0b698200ae105bb6147d9279a50f69a66db89",
+        "cashew/train/good/403.JPG": "6700ccf0a0b1f4e344a1c03944fd58ba7fe7c618f23f0272ff1649f82ecce6a8",
+        "cashew/train/good/413.JPG": "b52899c6fa29a3ed25d4c5426cda9120111802fa34e3a739014d25222335a01e",
+        "cashew/train/good/415.JPG": "6b9f04504366e23f6628247c1c633b674ddc5ebd2f24007a3295d853c7549c36",
+        "cashew/train/good/416.JPG": "95dc9f6dc20d2e955105b520bcc2a43e1d2f3a951883713276e9dda96538381d",
+        "cashew/train/good/438.JPG": "9da979545d17eb22914a5cc209fb3ec4c93fd6cb7fbda0c3977f72c0c126812e",
+        "cashew/train/good/442.JPG": "c30da6de5ebde3a9401caf244d5887fee32dcea51f4c910a651b0a971541ecc0",
+        "cashew/train/good/452.JPG": "6efad13506f1fa3786479af919b7e202b1f4676aafd5ecabaa44c5443c6558b1",
+        "cashew/train/good/453.JPG": "616aa1f711dcf81aecf87a32b3570ecde0a7de008b6c08413c2c5942b157c26e",
+        "cashew/train/good/455.JPG": "95021f40989cf4ae4d944658b068929b83079db723bbeaad772322db28158a03",
+        "cashew/train/good/458.JPG": "7f0ad29304d0dd7b35fde81e2f0c591056169568d6e793f32f79e556684308f7",
+        "cashew/train/good/459.JPG": "b0f0b070ffb4d1bf61fe24158de5b5b6922dc1ec014e2b0784d9f08b261d578c",
+        "cashew/train/good/477.JPG": "8af2d29330490b3cfce1422f9097fe381293386f88757f99537bb5396268b639",
+        "cashew/train/good/483.JPG": "c5ba772522a3c9eb6735b5a91f559bb9f93bca5ac554ac52df1ded63643aa53a",
+        "cashew/train/good/497.JPG": "baf9d2e00b5c7b85794fd542ab0769531ff2c6fdd1788e45f368e311b85e47f3"
+      },
+      "development": [
+        {
+          "path": "cashew/train/good/152.JPG",
+          "mode": "scratch",
+          "rng": 431175746621
+        },
+        {
+          "path": "cashew/train/good/455.JPG",
+          "mode": "spot",
+          "rng": 743730021736
+        },
+        {
+          "path": "cashew/train/good/458.JPG",
+          "mode": "cutpaste",
+          "rng": 1419621271092
+        },
+        {
+          "path": "cashew/train/good/233.JPG",
+          "mode": "scratch",
+          "rng": 1472358167421
+        },
+        {
+          "path": "cashew/train/good/360.JPG",
+          "mode": "spot",
+          "rng": 2020110651089
+        },
+        {
+          "path": "cashew/train/good/385.JPG",
+          "mode": "cutpaste",
+          "rng": 3997557510978
+        },
+        {
+          "path": "cashew/train/good/483.JPG",
+          "mode": "scratch",
+          "rng": 7220325515140
+        },
+        {
+          "path": "cashew/train/good/267.JPG",
+          "mode": "spot",
+          "rng": 7717057907235
+        },
+        {
+          "path": "cashew/train/good/065.JPG",
+          "mode": "cutpaste",
+          "rng": 8326195756904
+        },
+        {
+          "path": "cashew/train/good/145.JPG",
+          "mode": "scratch",
+          "rng": 9194695171082
+        },
+        {
+          "path": "cashew/train/good/403.JPG",
+          "mode": "spot",
+          "rng": 9326355060858
+        },
+        {
+          "path": "cashew/train/good/497.JPG",
+          "mode": "cutpaste",
+          "rng": 10011680668348
+        },
+        {
+          "path": "cashew/train/good/335.JPG",
+          "mode": "scratch",
+          "rng": 11865479509636
+        },
+        {
+          "path": "cashew/train/good/339.JPG",
+          "mode": "spot",
+          "rng": 12433924668772
+        },
+        {
+          "path": "cashew/train/good/345.JPG",
+          "mode": "cutpaste",
+          "rng": 13150954480264
+        },
+        {
+          "path": "cashew/train/good/238.JPG",
+          "mode": "scratch",
+          "rng": 14438151762285
+        },
+        {
+          "path": "cashew/train/good/438.JPG",
+          "mode": "spot",
+          "rng": 15396456406584
+        },
+        {
+          "path": "cashew/train/good/442.JPG",
+          "mode": "cutpaste",
+          "rng": 17008023637337
+        },
+        {
+          "path": "cashew/train/good/055.JPG",
+          "mode": "scratch",
+          "rng": 18307778286433
+        },
+        {
+          "path": "cashew/train/good/251.JPG",
+          "mode": "spot",
+          "rng": 19038364897701
+        },
+        {
+          "path": "cashew/train/good/177.JPG",
+          "mode": "cutpaste",
+          "rng": 21025670890720
+        },
+        {
+          "path": "cashew/train/good/308.JPG",
+          "mode": "scratch",
+          "rng": 21151567931204
+        },
+        {
+          "path": "cashew/train/good/393.JPG",
+          "mode": "spot",
+          "rng": 21621347390355
+        },
+        {
+          "path": "cashew/train/good/227.JPG",
+          "mode": "cutpaste",
+          "rng": 23838663078117
+        },
+        {
+          "path": "cashew/train/good/257.JPG",
+          "mode": "scratch",
+          "rng": 23912146558917
+        },
+        {
+          "path": "cashew/train/good/119.JPG",
+          "mode": "spot",
+          "rng": 25008315606737
+        },
+        {
+          "path": "cashew/train/good/197.JPG",
+          "mode": "cutpaste",
+          "rng": 25455300244415
+        },
+        {
+          "path": "cashew/train/good/123.JPG",
+          "mode": "scratch",
+          "rng": 25566404430360
+        },
+        {
+          "path": "cashew/train/good/331.JPG",
+          "mode": "spot",
+          "rng": 25903934063439
+        },
+        {
+          "path": "cashew/train/good/137.JPG",
+          "mode": "cutpaste",
+          "rng": 26543069041165
+        }
+      ],
+      "check": [
+        {
+          "path": "cashew/train/good/373.JPG",
+          "mode": "scratch",
+          "rng": 27285055960879
+        },
+        {
+          "path": "cashew/train/good/052.JPG",
+          "mode": "spot",
+          "rng": 28162782184594
+        },
+        {
+          "path": "cashew/train/good/453.JPG",
+          "mode": "cutpaste",
+          "rng": 29104552682032
+        },
+        {
+          "path": "cashew/train/good/358.JPG",
+          "mode": "scratch",
+          "rng": 29424778673969
+        },
+        {
+          "path": "cashew/train/good/459.JPG",
+          "mode": "spot",
+          "rng": 30132709371601
+        },
+        {
+          "path": "cashew/train/good/159.JPG",
+          "mode": "cutpaste",
+          "rng": 30247040654967
+        },
+        {
+          "path": "cashew/train/good/346.JPG",
+          "mode": "scratch",
+          "rng": 30288210139081
+        },
+        {
+          "path": "cashew/train/good/140.JPG",
+          "mode": "spot",
+          "rng": 31461729964355
+        },
+        {
+          "path": "cashew/train/good/413.JPG",
+          "mode": "cutpaste",
+          "rng": 32858997026318
+        },
+        {
+          "path": "cashew/train/good/415.JPG",
+          "mode": "scratch",
+          "rng": 32881747573905
+        },
+        {
+          "path": "cashew/train/good/350.JPG",
+          "mode": "spot",
+          "rng": 34216577547711
+        },
+        {
+          "path": "cashew/train/good/368.JPG",
+          "mode": "cutpaste",
+          "rng": 34377904343230
+        },
+        {
+          "path": "cashew/train/good/395.JPG",
+          "mode": "scratch",
+          "rng": 34823880949643
+        },
+        {
+          "path": "cashew/train/good/059.JPG",
+          "mode": "spot",
+          "rng": 35422871714779
+        },
+        {
+          "path": "cashew/train/good/317.JPG",
+          "mode": "cutpaste",
+          "rng": 35816391893823
+        },
+        {
+          "path": "cashew/train/good/079.JPG",
+          "mode": "scratch",
+          "rng": 35832691742018
+        },
+        {
+          "path": "cashew/train/good/241.JPG",
+          "mode": "spot",
+          "rng": 36202539568097
+        },
+        {
+          "path": "cashew/train/good/452.JPG",
+          "mode": "cutpaste",
+          "rng": 36287874220222
+        },
+        {
+          "path": "cashew/train/good/074.JPG",
+          "mode": "scratch",
+          "rng": 37061610099730
+        },
+        {
+          "path": "cashew/train/good/168.JPG",
+          "mode": "spot",
+          "rng": 37164731799525
+        },
+        {
+          "path": "cashew/train/good/141.JPG",
+          "mode": "cutpaste",
+          "rng": 37571031627700
+        },
+        {
+          "path": "cashew/train/good/351.JPG",
+          "mode": "scratch",
+          "rng": 37874762561084
+        },
+        {
+          "path": "cashew/train/good/301.JPG",
+          "mode": "spot",
+          "rng": 38104218934154
+        },
+        {
+          "path": "cashew/train/good/248.JPG",
+          "mode": "cutpaste",
+          "rng": 39208654593062
+        },
+        {
+          "path": "cashew/train/good/235.JPG",
+          "mode": "scratch",
+          "rng": 39214936145739
+        },
+        {
+          "path": "cashew/train/good/477.JPG",
+          "mode": "spot",
+          "rng": 39310545796059
+        },
+        {
+          "path": "cashew/train/good/172.JPG",
+          "mode": "cutpaste",
+          "rng": 39341338825765
+        },
+        {
+          "path": "cashew/train/good/416.JPG",
+          "mode": "scratch",
+          "rng": 41338575854377
+        },
+        {
+          "path": "cashew/train/good/219.JPG",
+          "mode": "spot",
+          "rng": 41738475141055
+        },
+        {
+          "path": "cashew/train/good/275.JPG",
+          "mode": "cutpaste",
+          "rng": 42496989354605
+        }
+      ]
+    },
+    "chewinggum": {
+      "calibration": [
+        "chewinggum/train/good/000.JPG",
+        "chewinggum/train/good/001.JPG",
+        "chewinggum/train/good/002.JPG",
+        "chewinggum/train/good/003.JPG",
+        "chewinggum/train/good/004.JPG",
+        "chewinggum/train/good/005.JPG",
+        "chewinggum/train/good/007.JPG",
+        "chewinggum/train/good/008.JPG",
+        "chewinggum/train/good/009.JPG",
+        "chewinggum/train/good/010.JPG",
+        "chewinggum/train/good/011.JPG",
+        "chewinggum/train/good/014.JPG",
+        "chewinggum/train/good/015.JPG",
+        "chewinggum/train/good/016.JPG",
+        "chewinggum/train/good/017.JPG",
+        "chewinggum/train/good/018.JPG",
+        "chewinggum/train/good/019.JPG",
+        "chewinggum/train/good/020.JPG",
+        "chewinggum/train/good/021.JPG",
+        "chewinggum/train/good/022.JPG"
+      ],
+      "references": [
+        {
+          "shots": 1,
+          "seed": 0,
+          "paths": [
+            "chewinggum/train/good/023.JPG"
+          ]
+        },
+        {
+          "shots": 1,
+          "seed": 1,
+          "paths": [
+            "chewinggum/train/good/024.JPG"
+          ]
+        },
+        {
+          "shots": 1,
+          "seed": 2,
+          "paths": [
+            "chewinggum/train/good/025.JPG"
+          ]
+        },
+        {
+          "shots": 2,
+          "seed": 0,
+          "paths": [
+            "chewinggum/train/good/023.JPG",
+            "chewinggum/train/good/024.JPG"
+          ]
+        },
+        {
+          "shots": 2,
+          "seed": 1,
+          "paths": [
+            "chewinggum/train/good/025.JPG",
+            "chewinggum/train/good/026.JPG"
+          ]
+        },
+        {
+          "shots": 2,
+          "seed": 2,
+          "paths": [
+            "chewinggum/train/good/027.JPG",
+            "chewinggum/train/good/028.JPG"
+          ]
+        },
+        {
+          "shots": 4,
+          "seed": 0,
+          "paths": [
+            "chewinggum/train/good/023.JPG",
+            "chewinggum/train/good/024.JPG",
+            "chewinggum/train/good/025.JPG",
+            "chewinggum/train/good/026.JPG"
+          ]
+        },
+        {
+          "shots": 4,
+          "seed": 1,
+          "paths": [
+            "chewinggum/train/good/027.JPG",
+            "chewinggum/train/good/028.JPG",
+            "chewinggum/train/good/029.JPG",
+            "chewinggum/train/good/030.JPG"
+          ]
+        },
+        {
+          "shots": 4,
+          "seed": 2,
+          "paths": [
+            "chewinggum/train/good/031.JPG",
+            "chewinggum/train/good/032.JPG",
+            "chewinggum/train/good/033.JPG",
+            "chewinggum/train/good/034.JPG"
+          ]
+        },
+        {
+          "shots": 8,
+          "seed": 0,
+          "paths": [
+            "chewinggum/train/good/023.JPG",
+            "chewinggum/train/good/024.JPG",
+            "chewinggum/train/good/025.JPG",
+            "chewinggum/train/good/026.JPG",
+            "chewinggum/train/good/027.JPG",
+            "chewinggum/train/good/028.JPG",
+            "chewinggum/train/good/029.JPG",
+            "chewinggum/train/good/030.JPG"
+          ]
+        },
+        {
+          "shots": 8,
+          "seed": 1,
+          "paths": [
+            "chewinggum/train/good/031.JPG",
+            "chewinggum/train/good/032.JPG",
+            "chewinggum/train/good/033.JPG",
+            "chewinggum/train/good/034.JPG",
+            "chewinggum/train/good/035.JPG",
+            "chewinggum/train/good/036.JPG",
+            "chewinggum/train/good/037.JPG",
+            "chewinggum/train/good/038.JPG"
+          ]
+        },
+        {
+          "shots": 8,
+          "seed": 2,
+          "paths": [
+            "chewinggum/train/good/039.JPG",
+            "chewinggum/train/good/040.JPG",
+            "chewinggum/train/good/041.JPG",
+            "chewinggum/train/good/042.JPG",
+            "chewinggum/train/good/043.JPG",
+            "chewinggum/train/good/044.JPG",
+            "chewinggum/train/good/045.JPG",
+            "chewinggum/train/good/046.JPG"
+          ]
+        }
+      ],
+      "source_sha256": {
+        "chewinggum/train/good/000.JPG": "d6d40b52237586bf27e20bc9299600379b5fc9ad483d4f6a03f532af4b37cd10",
+        "chewinggum/train/good/001.JPG": "a63cc5d3f3067cedfb6fc1b8a9cdd5522e092807c46147ccede2018b08cbc9c0",
+        "chewinggum/train/good/002.JPG": "e6c498be5da896e8b10b8c3c4d4bbdd199995f02061d8b198a733129da18f666",
+        "chewinggum/train/good/003.JPG": "bf8fa3cca6331ff2bfd64101ab0f612c063d7096865fcd60e059c150d61e5250",
+        "chewinggum/train/good/004.JPG": "293cf2d646f7292abe2697b4a9be9cef6ddcd32647cfdd6904028b8d0aa5c19a",
+        "chewinggum/train/good/005.JPG": "d313fceda86ae34f0d39abcfd23ebb37b8f234387688da0f65b8eb231b6437ed",
+        "chewinggum/train/good/007.JPG": "37664013d1f475dacd444672a020dd7f6398f848d6e887fe9a43a1a5415517f7",
+        "chewinggum/train/good/008.JPG": "4f6d29c6917701f82c2eb6008b8d8dcbdc7bd4ee79b8fc9aceaab0e7288ad003",
+        "chewinggum/train/good/009.JPG": "ffcf9b4774775b4d5742f3d59d24858932c1058ead60f826ff0d8b5967a3e246",
+        "chewinggum/train/good/010.JPG": "fc0be48e0f0d95dc5bca0375f5f52fc7c5be280813c05793562231f29e91228c",
+        "chewinggum/train/good/011.JPG": "9708182c32273b90d7bfdadf8ba8088dc394fcd785cf8beed81f5f4a6896c8d3",
+        "chewinggum/train/good/014.JPG": "274c4e5c577cc95c1314e9fdefeab8479e96b21b623e644ad1de440fcdd81061",
+        "chewinggum/train/good/015.JPG": "253e91dc2084ac6a20a5d6879d9ce4b71677468eeaef155df0d7dc0ee322dbfd",
+        "chewinggum/train/good/016.JPG": "418ff474d10e2a862b6a89f70d1ade6afa352ebfb30dcf0d199ee5a09d4ea9fb",
+        "chewinggum/train/good/017.JPG": "28e829fd6cadeddb16211a645349933a4f2b845ab1e4ba39c03beec4af546873",
+        "chewinggum/train/good/018.JPG": "be7f360f962403e68b2470ccb78f34f5ca744df193312edc833a0cc03a73f470",
+        "chewinggum/train/good/019.JPG": "aa298d315cd4243d9540af3f1ea4d9dc33cf75d6f782b2696242dd536c6dbcac",
+        "chewinggum/train/good/020.JPG": "cd2c09771c86926b57d2f148bd966597aeb9881651326fa20f47184727670788",
+        "chewinggum/train/good/021.JPG": "12ca72e880ca6981c7d0a567bfd4ee4b4deba30fb0378994f9b2a2c857b899fe",
+        "chewinggum/train/good/022.JPG": "cbf50724ee607c8c6ff632a6b8606aa26337781cbe71f7c59e0fbc196f7e65e2",
+        "chewinggum/train/good/023.JPG": "6c57a779509999846db8a47dd578c8bee4a6788580d926d3463be357d2339ec8",
+        "chewinggum/train/good/024.JPG": "ac1f3f2ccb77fb03a1aee8baadc5e03f3be2da231048a4234adfedcb8bd0a8ed",
+        "chewinggum/train/good/025.JPG": "7099e657c318d8301b88ce03f5fe5402d445971b40ddfc80cb78f6178c1bf17b",
+        "chewinggum/train/good/026.JPG": "f6bf2c1a86030325f4b7758b35fa3dd17e1f464c17316d81166ff215c1467daf",
+        "chewinggum/train/good/027.JPG": "425da59bdc68432a1fbbea4b777bc128bad323f45e01bb9de41e4f8fa778a0d9",
+        "chewinggum/train/good/028.JPG": "53d364940d8725e07f7a7135724fbf5ebd8459d4a9a69a6de0e804f2bb816360",
+        "chewinggum/train/good/029.JPG": "22dfe16102c9545ef6b1a46be803659095666cbe82288956505951125566419f",
+        "chewinggum/train/good/030.JPG": "2bf23aa793727d036f72f2ada1336795d07349ddcf236b46be5d69eb7bc12c53",
+        "chewinggum/train/good/031.JPG": "bc9fb9a26a2aa1cd7d3a3dc79fadb89bd039c7f4fa4aa61f977505b13625c115",
+        "chewinggum/train/good/032.JPG": "33dcb65c1a08f11f9ee3ba903d510cf99e6f4eb497b570cfca3d2319964d053f",
+        "chewinggum/train/good/033.JPG": "8eb585725b10483188e9991aad56386e186b591e75f642989453b0aae33bf8a0",
+        "chewinggum/train/good/034.JPG": "d81af7ff261c3200ce06e8e0d6daf123220d8ec44fbb9d4972e0c5d76dc17b9c",
+        "chewinggum/train/good/035.JPG": "47222f997e2f9c26ba764daffff014eda2025e62279ac87a155191927a8aea9b",
+        "chewinggum/train/good/036.JPG": "a4e72e95b9c64c38da247efd7cff7c5364be76d6d8dc38e8561c89fadbcb7b48",
+        "chewinggum/train/good/037.JPG": "33621d7124602c246ad4bdb318e057e50bfe3c0ff73e52c597c7d4940ea7ae24",
+        "chewinggum/train/good/038.JPG": "826eeb3d4d84919404d7684df6494ab44e1f4d8495b9a0813072ca0d0a042eb5",
+        "chewinggum/train/good/039.JPG": "f84448d8714fedd4458d8a35404a16eb297274efa56c28530987c32e1899e6a6",
+        "chewinggum/train/good/040.JPG": "8e6889dd240953f56bdee48a409aeeba1487e789f4c5bf6990c859191652c5fd",
+        "chewinggum/train/good/041.JPG": "4cc4d5053d069cf808b7f3ceaf05d8302b6ec3267b429b256e86c5465a0ae230",
+        "chewinggum/train/good/042.JPG": "e4b05d40fa61a5234d13f43dee126ef7d2df2ec13f9aaba5597a5888a31d3d6c",
+        "chewinggum/train/good/043.JPG": "30ef2039267c87acd22476be911f1021d08aad9b48311b96b548d305c45378fe",
+        "chewinggum/train/good/044.JPG": "500d93ea00219f603dad82980679a42f1f71fb5d74059367de366e6876bdfba0",
+        "chewinggum/train/good/045.JPG": "89e43ac485bc98384fdf4fee8ab823dded3263a11bcb3194d353138e532ff670",
+        "chewinggum/train/good/046.JPG": "56a44ce9bf1bdcfc16a8eb3fe18bb80bd2fe6e49eb37219b5f289221988ed93c",
+        "chewinggum/train/good/049.JPG": "4965d82935033dea005a3a4b7c3077281a24c7caef63a3eae6f899459f3993c1",
+        "chewinggum/train/good/052.JPG": "54c4dd0812e9a2209a07818d4bd1b1299d0eb127589a377a57520e19648e6f4b",
+        "chewinggum/train/good/058.JPG": "d030f1e582f53b858563ec9a1fa2e6ffa183bb043eaa7a942ac4ecf9c24292b4",
+        "chewinggum/train/good/061.JPG": "027f1e4d7db107e507611bfc7a225aa8c735be6d5d4eab540e3fd6db251cdee5",
+        "chewinggum/train/good/068.JPG": "d1586e138fe2514640fbca9aa151b704df1c8fe54530a228076717b3eb901aaf",
+        "chewinggum/train/good/076.JPG": "f5ccb4c432a3216db8c763f9aff9a1e64e4865bdbf18bf5eeb271720c6af28a9",
+        "chewinggum/train/good/077.JPG": "409539e16e740da8cb745c779283694d29ace7eaef6fe901e206c3f99b8096b4",
+        "chewinggum/train/good/078.JPG": "fc63a28374c008d87bd75d22b2679c3ef8e54bdca0026f8a707ead99f3962ad7",
+        "chewinggum/train/good/088.JPG": "04d2cc3a839e89101113d08e6606f942113a17ced76810f56dd8d38ea5c3afdb",
+        "chewinggum/train/good/094.JPG": "a7a7b6f14df75657326a586b7136d4b85b72d87ae95bd7e22382b49dada0d4bb",
+        "chewinggum/train/good/118.JPG": "6c235bae60cef0b047946c8291349bc5acb6398cbd9dd49cd6ee928bdc4eef4e",
+        "chewinggum/train/good/131.JPG": "a0027349aa1afc7dd8e6b779192c80bb4eacce3e07fc8e0d7d6a367af9509d39",
+        "chewinggum/train/good/140.JPG": "72bafb550aba4d34aacb74221054b672080d0dc3309b0b817ab4394130dcad15",
+        "chewinggum/train/good/141.JPG": "544c44176cbc71082a24e0b6d8d1688623f2328d5da9a76090c3c37592108311",
+        "chewinggum/train/good/145.JPG": "e8ab75e62e8835270519ad2be826a78060dfcd114753702d3de44516eb5c7e4f",
+        "chewinggum/train/good/149.JPG": "8524807bd7b425f910a3c4533462edb93ac3c130dc3d8589f65ceb6a2c081128",
+        "chewinggum/train/good/156.JPG": "6f60ad687a7f5dd8f6b88674d9a02e38ef26be0f02e7a0e13ee9793a7fb149af",
+        "chewinggum/train/good/186.JPG": "925f16ef6fd428912d3dd75d96e721fa92b4afe25da87738ba1f49889ae5cbd1",
+        "chewinggum/train/good/187.JPG": "01d37d2365068598b56ea6cd6d3fdbdedd971b3758bdecbb483e93dc4d69e1b9",
+        "chewinggum/train/good/204.JPG": "5bec853587c2f08cc863d768d03810d736f5090256caed187b6db7975d1a5b66",
+        "chewinggum/train/good/206.JPG": "47a17d1892f4897b3c3b3bdca56b92f57c728427d3b13317d34a9c0828321c72",
+        "chewinggum/train/good/211.JPG": "c996ee6d61e3a3f7d5f4f1ef48a4f0735885608f438569063e37ea69e9a18f34",
+        "chewinggum/train/good/214.JPG": "0ad1e76137ca16b7baf5e2988ba6008e52d54319664359383446ba6aee9426af",
+        "chewinggum/train/good/220.JPG": "d19a4421b768f1a32e591065c9c1abe80b3fcd1fc77a0741df6273fc992213a7",
+        "chewinggum/train/good/225.JPG": "1654b725cb8dd63c4308a7034fa8e3ff1a8c60fd8b8daae55d7a33f6d71a08da",
+        "chewinggum/train/good/226.JPG": "fc70452eaa63ee807be9ae6ca64d636618d67c630d4e0df10ae77592ec625265",
+        "chewinggum/train/good/235.JPG": "7781c2860b888dc9435b80c62a276a5ae4992bd022be436f414cdabef31576f3",
+        "chewinggum/train/good/255.JPG": "1742dd29ff140e0acfdb8304464293e1801b31f45725daf9c104b8bdea1b65e3",
+        "chewinggum/train/good/256.JPG": "c5da4ab87e43fb8e7eb073d443698f61104f31bee90b56ebe4eb3fc30482ca41",
+        "chewinggum/train/good/258.JPG": "f7e41f388635d9e6a6f509dd4c2a4f20dc7e1368976a9417a583fd0df77cd241",
+        "chewinggum/train/good/262.JPG": "ab8e2f9a44c39b60a12f07b21ef7eece2028ebc0eed43fda0d6563361364b35b",
+        "chewinggum/train/good/263.JPG": "b340b2b40376e1736c7fa13ef74bac8c88ed4627c967b1c33cbffa772b9af6a3",
+        "chewinggum/train/good/287.JPG": "a7c8125d72038faa88f3be92b1ef6a4c55c958f5af9f81ac3e7c48b3ceb54bff",
+        "chewinggum/train/good/297.JPG": "e971c9940d486a6340b66c183a999b8f2ec3ad90275abfe0a3f1f02ae4b98f63",
+        "chewinggum/train/good/310.JPG": "34269901f60d947bcb88828fa9e658d57e96505e15901665a8100871991a24ba",
+        "chewinggum/train/good/316.JPG": "c66b2cc09049a95014f46dbea077c6a6359951b37231b45ec070e91457e98719",
+        "chewinggum/train/good/321.JPG": "9546a56115c55ec4d37fe483e77fd6863480496279811c1f426d7064b74566a8",
+        "chewinggum/train/good/326.JPG": "49e65a2f294b804c7d96dab1a2640c76e158c5b06414e9893824142547ba0e41",
+        "chewinggum/train/good/334.JPG": "0257787f437a35871aa9e12df7fe19535d89e5bdebfd1b3cc54a8f72ede04308",
+        "chewinggum/train/good/350.JPG": "f3a1da4e3102cddbbe2ef94b98ab6197896521753fbb5bbb1ed1e3a3d474ee86",
+        "chewinggum/train/good/362.JPG": "47e7345e35ce750c22bd0324b339a9faab935c045ad4c0c87b2272655519ea86",
+        "chewinggum/train/good/364.JPG": "3da27c4c4726d4bce3da2fc687e6967d40a2fb2618291b687b90ccd118908ca9",
+        "chewinggum/train/good/365.JPG": "4707a27e3412f9885a5f77e3cca734799275dc5aaa93528d5772afb604e0a73a",
+        "chewinggum/train/good/374.JPG": "fed6f987e2809dd079fdbac6f78ad6a1196cff42cf8c1e6afdd365c1c0fcf8b1",
+        "chewinggum/train/good/380.JPG": "6026bbf33bc8042499e00c442b8683f26678f29a3b8f0b017a2e8dcad6c4fbbf",
+        "chewinggum/train/good/381.JPG": "2dbfe62cda51ab2c8103f876ad0d767cbd61317d35dc4eb501a7f7b35e92a65c",
+        "chewinggum/train/good/385.JPG": "20a31f6d7859be5ed2dec8e1c8fefa1f81928e7c15076fb13590d9d8b3c65c6c",
+        "chewinggum/train/good/406.JPG": "a13f17a69a78e37a7f680c8a52c1e4369cdd275d00ec4fa161d876a50506b3ce",
+        "chewinggum/train/good/409.JPG": "6b031ae99b846a83df0eb66f7a90bc5f6164642cff529ffb19889921b44d58eb",
+        "chewinggum/train/good/418.JPG": "86629383f7bf6b9a26abb5120aee130da6f4a6b85ddbaebaebd5f1ad5563a0b0",
+        "chewinggum/train/good/427.JPG": "a4a2a0b5918e9ca4f8e95c3bec9aab9898a713cee954d802f19e7eb1c5d85759",
+        "chewinggum/train/good/433.JPG": "a6025411705af301d3c1ca0b74ec807139bad6c3f1db42b0f6ca726268645fdc",
+        "chewinggum/train/good/438.JPG": "03c187a16cecb735935d0de3cfdc8b2befac5a09be655693150c3a29809cfb33",
+        "chewinggum/train/good/450.JPG": "6dff26918ed4e92a823b6a00e5731acc7fe8b6db83f564931a1aa54258933cba",
+        "chewinggum/train/good/451.JPG": "c90bd6b5c0916eb7e1cc0ef11e0a19715b49652eae70ca22e592b4b80eac7687",
+        "chewinggum/train/good/466.JPG": "4fbef5f457c72ea53131e4cdf841690e480813b02e94a987bd1342ff3e617350",
+        "chewinggum/train/good/470.JPG": "884965924e6ab55b2fc90660bcda4cdeb0a1c33e36deef4364fb9b459687fd84",
+        "chewinggum/train/good/477.JPG": "4ad0d817214ee150b18ffe561a57b350573eb1d6d0139f3d91d5e7c53c7fe383",
+        "chewinggum/train/good/488.JPG": "f411d130f80e07ab0ebe3a0cfacf1a7b8a7c8bf6e44ebfeeee13c5661ff3b3d8",
+        "chewinggum/train/good/491.JPG": "8d18eb665bc30a183c507b73c9ecf2345a2768df6fa37588f93bab1073e4f64b"
+      },
+      "development": [
+        {
+          "path": "chewinggum/train/good/470.JPG",
+          "mode": "scratch",
+          "rng": 1059387903602
+        },
+        {
+          "path": "chewinggum/train/good/406.JPG",
+          "mode": "spot",
+          "rng": 1118589435670
+        },
+        {
+          "path": "chewinggum/train/good/187.JPG",
+          "mode": "cutpaste",
+          "rng": 1422612114799
+        },
+        {
+          "path": "chewinggum/train/good/058.JPG",
+          "mode": "scratch",
+          "rng": 2162577398187
+        },
+        {
+          "path": "chewinggum/train/good/186.JPG",
+          "mode": "spot",
+          "rng": 2287227428601
+        },
+        {
+          "path": "chewinggum/train/good/491.JPG",
+          "mode": "cutpaste",
+          "rng": 4303170861093
+        },
+        {
+          "path": "chewinggum/train/good/334.JPG",
+          "mode": "scratch",
+          "rng": 6441624972658
+        },
+        {
+          "path": "chewinggum/train/good/131.JPG",
+          "mode": "spot",
+          "rng": 7105492047867
+        },
+        {
+          "path": "chewinggum/train/good/214.JPG",
+          "mode": "cutpaste",
+          "rng": 7569152644456
+        },
+        {
+          "path": "chewinggum/train/good/316.JPG",
+          "mode": "scratch",
+          "rng": 7763410703709
+        },
+        {
+          "path": "chewinggum/train/good/427.JPG",
+          "mode": "spot",
+          "rng": 7968987377158
+        },
+        {
+          "path": "chewinggum/train/good/364.JPG",
+          "mode": "cutpaste",
+          "rng": 8236564412524
+        },
+        {
+          "path": "chewinggum/train/good/211.JPG",
+          "mode": "scratch",
+          "rng": 8665218900406
+        },
+        {
+          "path": "chewinggum/train/good/256.JPG",
+          "mode": "spot",
+          "rng": 8686079561317
+        },
+        {
+          "path": "chewinggum/train/good/488.JPG",
+          "mode": "cutpaste",
+          "rng": 9346288702245
+        },
+        {
+          "path": "chewinggum/train/good/380.JPG",
+          "mode": "scratch",
+          "rng": 11971658673014
+        },
+        {
+          "path": "chewinggum/train/good/263.JPG",
+          "mode": "spot",
+          "rng": 12048412871591
+        },
+        {
+          "path": "chewinggum/train/good/094.JPG",
+          "mode": "cutpaste",
+          "rng": 12065313766111
+        },
+        {
+          "path": "chewinggum/train/good/052.JPG",
+          "mode": "scratch",
+          "rng": 12465907847306
+        },
+        {
+          "path": "chewinggum/train/good/385.JPG",
+          "mode": "spot",
+          "rng": 12570790588210
+        },
+        {
+          "path": "chewinggum/train/good/149.JPG",
+          "mode": "cutpaste",
+          "rng": 12579197918132
+        },
+        {
+          "path": "chewinggum/train/good/262.JPG",
+          "mode": "scratch",
+          "rng": 13236388290610
+        },
+        {
+          "path": "chewinggum/train/good/477.JPG",
+          "mode": "spot",
+          "rng": 14577215448627
+        },
+        {
+          "path": "chewinggum/train/good/350.JPG",
+          "mode": "cutpaste",
+          "rng": 14960186747573
+        },
+        {
+          "path": "chewinggum/train/good/061.JPG",
+          "mode": "scratch",
+          "rng": 15659612395479
+        },
+        {
+          "path": "chewinggum/train/good/433.JPG",
+          "mode": "spot",
+          "rng": 16211895074178
+        },
+        {
+          "path": "chewinggum/train/good/206.JPG",
+          "mode": "cutpaste",
+          "rng": 16939451391226
+        },
+        {
+          "path": "chewinggum/train/good/145.JPG",
+          "mode": "scratch",
+          "rng": 16949060172523
+        },
+        {
+          "path": "chewinggum/train/good/156.JPG",
+          "mode": "spot",
+          "rng": 17246881194920
+        },
+        {
+          "path": "chewinggum/train/good/078.JPG",
+          "mode": "cutpaste",
+          "rng": 18080686644917
+        }
+      ],
+      "check": [
+        {
+          "path": "chewinggum/train/good/450.JPG",
+          "mode": "scratch",
+          "rng": 18174122825968
+        },
+        {
+          "path": "chewinggum/train/good/077.JPG",
+          "mode": "spot",
+          "rng": 18822263905545
+        },
+        {
+          "path": "chewinggum/train/good/088.JPG",
+          "mode": "cutpaste",
+          "rng": 18964068266799
+        },
+        {
+          "path": "chewinggum/train/good/076.JPG",
+          "mode": "scratch",
+          "rng": 18972793313816
+        },
+        {
+          "path": "chewinggum/train/good/310.JPG",
+          "mode": "spot",
+          "rng": 20025236320274
+        },
+        {
+          "path": "chewinggum/train/good/297.JPG",
+          "mode": "cutpaste",
+          "rng": 20334254948311
+        },
+        {
+          "path": "chewinggum/train/good/466.JPG",
+          "mode": "scratch",
+          "rng": 20735240291664
+        },
+        {
+          "path": "chewinggum/train/good/321.JPG",
+          "mode": "spot",
+          "rng": 20806339302823
+        },
+        {
+          "path": "chewinggum/train/good/255.JPG",
+          "mode": "cutpaste",
+          "rng": 20939317704145
+        },
+        {
+          "path": "chewinggum/train/good/326.JPG",
+          "mode": "scratch",
+          "rng": 21436577989664
+        },
+        {
+          "path": "chewinggum/train/good/409.JPG",
+          "mode": "spot",
+          "rng": 22468685464577
+        },
+        {
+          "path": "chewinggum/train/good/438.JPG",
+          "mode": "cutpaste",
+          "rng": 23283685612814
+        },
+        {
+          "path": "chewinggum/train/good/365.JPG",
+          "mode": "scratch",
+          "rng": 23906751621819
+        },
+        {
+          "path": "chewinggum/train/good/418.JPG",
+          "mode": "spot",
+          "rng": 24583946664558
+        },
+        {
+          "path": "chewinggum/train/good/362.JPG",
+          "mode": "cutpaste",
+          "rng": 25566318786253
+        },
+        {
+          "path": "chewinggum/train/good/258.JPG",
+          "mode": "scratch",
+          "rng": 25581671151681
+        },
+        {
+          "path": "chewinggum/train/good/381.JPG",
+          "mode": "spot",
+          "rng": 26257174073961
+        },
+        {
+          "path": "chewinggum/train/good/287.JPG",
+          "mode": "cutpaste",
+          "rng": 26264389166813
+        },
+        {
+          "path": "chewinggum/train/good/374.JPG",
+          "mode": "scratch",
+          "rng": 26596611830413
+        },
+        {
+          "path": "chewinggum/train/good/451.JPG",
+          "mode": "spot",
+          "rng": 27126266515983
+        },
+        {
+          "path": "chewinggum/train/good/226.JPG",
+          "mode": "cutpaste",
+          "rng": 27164781168879
+        },
+        {
+          "path": "chewinggum/train/good/225.JPG",
+          "mode": "scratch",
+          "rng": 27589707835892
+        },
+        {
+          "path": "chewinggum/train/good/204.JPG",
+          "mode": "spot",
+          "rng": 27657952647111
+        },
+        {
+          "path": "chewinggum/train/good/140.JPG",
+          "mode": "cutpaste",
+          "rng": 27700044498961
+        },
+        {
+          "path": "chewinggum/train/good/235.JPG",
+          "mode": "scratch",
+          "rng": 29442345245484
+        },
+        {
+          "path": "chewinggum/train/good/068.JPG",
+          "mode": "spot",
+          "rng": 29706795966515
+        },
+        {
+          "path": "chewinggum/train/good/141.JPG",
+          "mode": "cutpaste",
+          "rng": 29813697600088
+        },
+        {
+          "path": "chewinggum/train/good/220.JPG",
+          "mode": "scratch",
+          "rng": 29834140244489
+        },
+        {
+          "path": "chewinggum/train/good/049.JPG",
+          "mode": "spot",
+          "rng": 29844671498363
+        },
+        {
+          "path": "chewinggum/train/good/118.JPG",
+          "mode": "cutpaste",
+          "rng": 30482659806091
+        }
+      ]
+    },
+    "fryum": {
+      "calibration": [
+        "fryum/train/good/000.JPG",
+        "fryum/train/good/001.JPG",
+        "fryum/train/good/002.JPG",
+        "fryum/train/good/003.JPG",
+        "fryum/train/good/004.JPG",
+        "fryum/train/good/005.JPG",
+        "fryum/train/good/007.JPG",
+        "fryum/train/good/008.JPG",
+        "fryum/train/good/009.JPG",
+        "fryum/train/good/010.JPG",
+        "fryum/train/good/011.JPG",
+        "fryum/train/good/014.JPG",
+        "fryum/train/good/015.JPG",
+        "fryum/train/good/016.JPG",
+        "fryum/train/good/017.JPG",
+        "fryum/train/good/018.JPG",
+        "fryum/train/good/019.JPG",
+        "fryum/train/good/020.JPG",
+        "fryum/train/good/021.JPG",
+        "fryum/train/good/022.JPG"
+      ],
+      "references": [
+        {
+          "shots": 1,
+          "seed": 0,
+          "paths": [
+            "fryum/train/good/024.JPG"
+          ]
+        },
+        {
+          "shots": 1,
+          "seed": 1,
+          "paths": [
+            "fryum/train/good/025.JPG"
+          ]
+        },
+        {
+          "shots": 1,
+          "seed": 2,
+          "paths": [
+            "fryum/train/good/026.JPG"
+          ]
+        },
+        {
+          "shots": 2,
+          "seed": 0,
+          "paths": [
+            "fryum/train/good/024.JPG",
+            "fryum/train/good/025.JPG"
+          ]
+        },
+        {
+          "shots": 2,
+          "seed": 1,
+          "paths": [
+            "fryum/train/good/026.JPG",
+            "fryum/train/good/027.JPG"
+          ]
+        },
+        {
+          "shots": 2,
+          "seed": 2,
+          "paths": [
+            "fryum/train/good/028.JPG",
+            "fryum/train/good/029.JPG"
+          ]
+        },
+        {
+          "shots": 4,
+          "seed": 0,
+          "paths": [
+            "fryum/train/good/024.JPG",
+            "fryum/train/good/025.JPG",
+            "fryum/train/good/026.JPG",
+            "fryum/train/good/027.JPG"
+          ]
+        },
+        {
+          "shots": 4,
+          "seed": 1,
+          "paths": [
+            "fryum/train/good/028.JPG",
+            "fryum/train/good/029.JPG",
+            "fryum/train/good/030.JPG",
+            "fryum/train/good/031.JPG"
+          ]
+        },
+        {
+          "shots": 4,
+          "seed": 2,
+          "paths": [
+            "fryum/train/good/032.JPG",
+            "fryum/train/good/033.JPG",
+            "fryum/train/good/034.JPG",
+            "fryum/train/good/035.JPG"
+          ]
+        },
+        {
+          "shots": 8,
+          "seed": 0,
+          "paths": [
+            "fryum/train/good/024.JPG",
+            "fryum/train/good/025.JPG",
+            "fryum/train/good/026.JPG",
+            "fryum/train/good/027.JPG",
+            "fryum/train/good/028.JPG",
+            "fryum/train/good/029.JPG",
+            "fryum/train/good/030.JPG",
+            "fryum/train/good/031.JPG"
+          ]
+        },
+        {
+          "shots": 8,
+          "seed": 1,
+          "paths": [
+            "fryum/train/good/032.JPG",
+            "fryum/train/good/033.JPG",
+            "fryum/train/good/034.JPG",
+            "fryum/train/good/035.JPG",
+            "fryum/train/good/036.JPG",
+            "fryum/train/good/037.JPG",
+            "fryum/train/good/038.JPG",
+            "fryum/train/good/039.JPG"
+          ]
+        },
+        {
+          "shots": 8,
+          "seed": 2,
+          "paths": [
+            "fryum/train/good/040.JPG",
+            "fryum/train/good/041.JPG",
+            "fryum/train/good/042.JPG",
+            "fryum/train/good/043.JPG",
+            "fryum/train/good/044.JPG",
+            "fryum/train/good/045.JPG",
+            "fryum/train/good/046.JPG",
+            "fryum/train/good/047.JPG"
+          ]
+        }
+      ],
+      "source_sha256": {
+        "fryum/train/good/000.JPG": "e75b22f67206f2ec4951bc701def13e62fe58cbd768cdc6d9e335a7a7dc51c35",
+        "fryum/train/good/001.JPG": "db8c5161667fad672a900f9720ab101f91bbaf813e7bbe0a2d9e39806f98cb4e",
+        "fryum/train/good/002.JPG": "0ac8a8dafbd607c42130c0f2edc27d30b0bcd7e7674bb10f8003c30e52ef0eff",
+        "fryum/train/good/003.JPG": "1cb6417647c8830da9d18f469ddb37fb6f29ced9ed6c09a03f90780583731bff",
+        "fryum/train/good/004.JPG": "e39301c8d875d8e2f74dcd0cd3f3032656942640587260231917347f92d55566",
+        "fryum/train/good/005.JPG": "19294ded34b72293913a939244cc3cf3024cec3aa7489c5feddaa6e05037ef00",
+        "fryum/train/good/007.JPG": "a54e6da817931eb50e6200cdbeb81ddb41363ee9ff8681dff3e5925f3d4d4740",
+        "fryum/train/good/008.JPG": "3ad1f6d45cdde79f598f46420d608a19f2358ab97d6e18b07103257c20157dfa",
+        "fryum/train/good/009.JPG": "f021585e5e8a9f683af291fdf7d0395d7a68212a483306adaaaee7cbd846bcf7",
+        "fryum/train/good/010.JPG": "00772ea832178b01ed94b2af98e9b0e0423226d2c654e4ce57f9bb752f443ead",
+        "fryum/train/good/011.JPG": "94f3c2c9bb77fa5672fc9a7587d466f880ac9f4168858063fd4f37137c9fa137",
+        "fryum/train/good/014.JPG": "a26025f4c4befb0f10395ecf5b53dd2bdcc3a333b6e0d107ff7a9e52f62d8e41",
+        "fryum/train/good/015.JPG": "b85c01693454dbe1f7b5e39de68f93313f9b89a71ed617abf9a33d12c3bb335d",
+        "fryum/train/good/016.JPG": "b3c3892be523c1e7eec4816caff60f0dcedfc9c973a41745ebe12ba5503cbf77",
+        "fryum/train/good/017.JPG": "3ffd7a64ab15e87c4e39103296900aaf5baf8684a0641880271e1b7000877e05",
+        "fryum/train/good/018.JPG": "2443fe812646b8a5621eeafa3bb67a6ac2d6f6c0494d9cd56a77936c15b56c55",
+        "fryum/train/good/019.JPG": "d24a1fa945f61f6992ab7906fd04629f86110a9f6a47c837a7edf48f665b8411",
+        "fryum/train/good/020.JPG": "ca9ca86c29489c7fceba1fe9e11e181699da1fac3ec11319f367d92f3038a41c",
+        "fryum/train/good/021.JPG": "d7afcd20c1cb22e11c477b36b8bcc5f07ffdce79c866ea97d5642db3b680a7d8",
+        "fryum/train/good/022.JPG": "2a9466b4425786e848511ac4c57ed599dea971b5d9a95819605b168ad77d1fa8",
+        "fryum/train/good/024.JPG": "6a9cb903ba9c16d97fa70fbd5f5b01365d2ac259b30734cd8f16325cd8862568",
+        "fryum/train/good/025.JPG": "290d87a8e80bceececc15246474b3a9fdca9d8d62118368dde385c46ac9dc2ee",
+        "fryum/train/good/026.JPG": "9d6ed2247f4b32544bbed306d36d1c1675d986a10dfd438ff2724323159afaa8",
+        "fryum/train/good/027.JPG": "ac76e66ceb044363f299297a58c2b7e4fcf0bae64a033aa6434ad6fc7a790730",
+        "fryum/train/good/028.JPG": "e08cc76b66395028e56964e1f6e3b286c7dc3f3a76731151528935855413747c",
+        "fryum/train/good/029.JPG": "fd0de1f4549fa34612559059dcab63f16aaa8cde92eadbec559dd492fdcd730e",
+        "fryum/train/good/030.JPG": "4955136c369f428df1737e536387ccf98a77f7d02c8861eadc817d9ce86745f9",
+        "fryum/train/good/031.JPG": "21ea3ad0cfdd1f8092466bc87afc2f4cebee1fc5c4f2ac7f7393861651ba10a4",
+        "fryum/train/good/032.JPG": "6491faec3cdb9bb74550b71be2f36d458790718b6108d4ee5217e636d9418a10",
+        "fryum/train/good/033.JPG": "378aa55c4474d9d45d0d1b1b54ab97d837022dade9d75060169b31fecb092eeb",
+        "fryum/train/good/034.JPG": "1eec04914cf6b0fa5de5044d01439655d7a8fa5b636ba96095340cc04a847ab4",
+        "fryum/train/good/035.JPG": "7d224dd5cd57ea151cb07b85f3e4e90b5060e77854f76fcd07e81a6c761f4302",
+        "fryum/train/good/036.JPG": "4c51d346af5e756c6f55d517895602966a7e720d5547c8dd9a13b4223fe0c0b0",
+        "fryum/train/good/037.JPG": "17db349e81ed8f7b501af70528ab749beb45844047399b2bbaaa8e9fad312dc9",
+        "fryum/train/good/038.JPG": "82b9a567e68563d5d2539a26699f238b9ea3250aa49a056766a4be0e48357e30",
+        "fryum/train/good/039.JPG": "60a5bd06cf1b2d717486dcd991a23bb31c73d71a5c6c7db155946615d3cbe6ad",
+        "fryum/train/good/040.JPG": "506c08049685f67c149a75f8eb4542988c74ce6324b2f6ea5aac579accdd5faf",
+        "fryum/train/good/041.JPG": "e5dff97fd7733e4ad807f041c8d74dc8ada63ad2312139a449ad55382046aae7",
+        "fryum/train/good/042.JPG": "788aa80df02657e5a6aefc630eff99d1fc100fb72660fab8e028059399163c15",
+        "fryum/train/good/043.JPG": "38ebd64ab4e8d02096ab826d1772ab32e4898c1029679b99b56239a6354982b8",
+        "fryum/train/good/044.JPG": "1f0b72d5f57a486f49194b01ef34b5e15a61c55e85fcd5f65fc3a2246f690168",
+        "fryum/train/good/045.JPG": "9eee07d6d79222104c35f78e590893099f66764e8aa8748bca4a04099f0d4115",
+        "fryum/train/good/046.JPG": "23f0475cf41abd908adab938fbde900bf75e61b0b28dda83d7efa8ebb58d289e",
+        "fryum/train/good/047.JPG": "20859d8cd9e790ae8a551f331b0c0f2ab1ba32ee7f9aa02fbf5e0de2b79d7983",
+        "fryum/train/good/066.JPG": "30734a25d310faf1cf2f4fdb17cd78a8b9ee58976f66f03c2c2a4c1c7a73b64d",
+        "fryum/train/good/072.JPG": "ada5f9c784ffcc0d2ba643a11ae48fec215950fb220036085907360273816523",
+        "fryum/train/good/074.JPG": "e9944be34d9f8ea6ede1aae843a67332b882f0ba88d8cdd3513fd90c16ab59dd",
+        "fryum/train/good/075.JPG": "106743b34b6f886eb0ddc87e69cce96b968914b65fb7f735a0b2ec63c66fda02",
+        "fryum/train/good/083.JPG": "5fe0909081dd716f85c5c217e4dc169eabdfba7841311037053605da696e9e10",
+        "fryum/train/good/088.JPG": "e7837c5bfe73b4f73932d9f3b31f693ac57e70c37b3ab1b40e94e95474050188",
+        "fryum/train/good/090.JPG": "044a9c9cd3abcd258cfaa85e09661f0e087a678b0d51603d4957b77a65cac0a7",
+        "fryum/train/good/091.JPG": "5393f858f1f3469e9c39624fbff2ddedeb2dad5650dcbe9a7fbd5a0df1a144fb",
+        "fryum/train/good/106.JPG": "f573b79116d6d2c4961bad22e58a24fdfbdfb66e451a15d2862bf2de7815cb9f",
+        "fryum/train/good/107.JPG": "2cc6aab80b0b3c919f5c10fc0d5b296ff9f67e0b6cea2149c405c8a80b5a0f1c",
+        "fryum/train/good/114.JPG": "5315ea46eb4c9ea4d579947c2c87a0c13aae9ab3811766aed8fbd5f36a670fbd",
+        "fryum/train/good/123.JPG": "318255bbf2ee64771b69400e24f5c5466096ec3549bbe3b7c1bc5e5e9f3ada8f",
+        "fryum/train/good/128.JPG": "a48856e8fe621138b34e7d70a8c37ae49e5cc0356b4c7672827595e2b538fd35",
+        "fryum/train/good/136.JPG": "ece00f484ebd9739f5ba3b100214c1882d41e33ce6b8de0bca0b6c9cc532c9ad",
+        "fryum/train/good/153.JPG": "e4e9529fd00af87eff021147bf66f40c424fc453ae7372c4d9029230e48ec393",
+        "fryum/train/good/154.JPG": "e3b35eca146f8da947b3961f98c44d6376a0f6a6f784e678495de5a4f87286dd",
+        "fryum/train/good/169.JPG": "1ab42240d34909fe4a11ab2d5712740782b8768baa958d5a3239aca1337f7024",
+        "fryum/train/good/171.JPG": "39a113c1ef7084af7b1345a07a40457b863cd0efa84b69b66fcfc65239782eb3",
+        "fryum/train/good/189.JPG": "c5d3ca15106a16ab1a30d7b2453d41615a6fb5adebbc08705dffcd19c5a3f400",
+        "fryum/train/good/192.JPG": "ab8c8f281a3e43445b42c9f6e47e20c3d52e21a5ca552cfe264e9be9818f15e4",
+        "fryum/train/good/208.JPG": "e42c24cadf2771668a655532b305c319a7a2990b6db19bd9f8cb2de0421366af",
+        "fryum/train/good/220.JPG": "9b3083d95ee6176e451f2a75174df35942ffee3d1936c0e3c1bd69187821fb45",
+        "fryum/train/good/232.JPG": "a804556465586add8ed3753eab01ccec8570f3619636f26053d56cd5e5d25079",
+        "fryum/train/good/233.JPG": "ed302c7ca64d71d3705714b276e20f0600f78aaed04adb71f727f5a0865f5aab",
+        "fryum/train/good/242.JPG": "7188afc9e2f0c6ea727f7f67d979acb4c7aaa582733ddacdc769d341df7ae690",
+        "fryum/train/good/268.JPG": "3fb0b387d98d9027566f049dbd1d918c0ee844e9651c350807765af34e5a16ed",
+        "fryum/train/good/273.JPG": "3e549190a1bdd27efc2435c5dde6bfaa83d76ff5281aae9757bc90c251e19b68",
+        "fryum/train/good/280.JPG": "ac55a416fa43403bcca4a7825a9859637e30bdd60ac25ba6d773b57ef6aaa445",
+        "fryum/train/good/281.JPG": "ca2e604e7459d926faa13ff075fb8bc2b729958784d35a188159a3d64ac91d04",
+        "fryum/train/good/287.JPG": "e6325c7a49716c4da2332c22d8df180d51f76269ba02826f16f65248965ed2ec",
+        "fryum/train/good/288.JPG": "ffe2680878e1f001cff8e8362823710747c4e4d7e65ccf83d9c913fd427733a6",
+        "fryum/train/good/291.JPG": "5de519bcd9d60525c19cc5a03cbf1e4eb5cd58226f938e6fda68b6cb935869ce",
+        "fryum/train/good/295.JPG": "dcdbe33beceb08885e3d44cbe1057ab20e95b722861561149159feba03fb551b",
+        "fryum/train/good/297.JPG": "44e2c69eba4da133279e36c204f6c41c63988fdf1ebba6f84f5c06444e1f05a0",
+        "fryum/train/good/303.JPG": "668e52826a4e078c740be78ac9ef2d3c7afc57e0a21e5b32fbb5b2030c67a2c5",
+        "fryum/train/good/318.JPG": "fa3060326b453bafb72701ec99d2fff3ea5c9ce9c9388d633ed3d32cfbc327dc",
+        "fryum/train/good/328.JPG": "5440add7b992c67d2dd13f80b532953fd354c67bcb081fcf7ecc5be0963255fe",
+        "fryum/train/good/332.JPG": "6dea330adf56a767fa76271d706312eb414e14a5bf555878a5fdf29990984b1f",
+        "fryum/train/good/339.JPG": "0d123940798f1bc090f9d8733927cb33e92b812e330cbe07cbd4b3959814755a",
+        "fryum/train/good/348.JPG": "48bc21870bc7896607c34b0d5bf230a3e61f7a4413315ae64e44fbb84fbc2ce6",
+        "fryum/train/good/349.JPG": "2efa3868cf0ee23addbd437c3af42a66df840c5e1e0399816e1cfa9b2788d420",
+        "fryum/train/good/354.JPG": "06d6e1c662dc1b3e5c27d32131ba1a2097690fee407a35ce0964d2817c83faa0",
+        "fryum/train/good/362.JPG": "0870cb6a042c9f28313a70918a24b69305d7d6aea8ed07d609750cec40d13e37",
+        "fryum/train/good/373.JPG": "5cb390f54363f1f2aabd8ee71b955a267c3fe173f49cd16883dde0165cbcf966",
+        "fryum/train/good/394.JPG": "85a92ed28cf12435ccaac69656388821b4126c84726d3772fdd41ccfd64bc32c",
+        "fryum/train/good/399.JPG": "45638b3fd49f8f7da84ddf26948d92376d913c717f973c521832b1e9103ce1df",
+        "fryum/train/good/406.JPG": "1e417f2b7a788905d0953e8b41f62c569b527226181beaccd903520fff192e75",
+        "fryum/train/good/407.JPG": "4a655faf0e77a628562b718a0cb92431dbd80aec636a263cf041ac9e1ae7329d",
+        "fryum/train/good/412.JPG": "18c678bf0948f92952044fda4346438592c4f3297809c7bbcd4f5097e7d3bd43",
+        "fryum/train/good/422.JPG": "fc56fb73f32de51ffc10c4acb862aa2eb136545dd8e88acec0070266c3ef836f",
+        "fryum/train/good/425.JPG": "22d3a76ca8ef44a22ed39951073e0f4082d145a269d51b2ce92580f778ca762f",
+        "fryum/train/good/447.JPG": "5f788efa848d0a3cdd2c9832d35d709d5696e06c0c318ae755a3d5a465cf0e14",
+        "fryum/train/good/453.JPG": "c7fcd0d1c7bdff02a64ddb32c9ad8a5a5721065d7b99f7fb70aedd2e30d6a515",
+        "fryum/train/good/466.JPG": "ae4a6054fef1ef3f237d3b988f6b9608ed8804af6c4e2fa811cb31fc375c3bf3",
+        "fryum/train/good/473.JPG": "f8e0368f56e96482fe5a378794ca36f6b92777dfd55decd55d921778bd973774",
+        "fryum/train/good/477.JPG": "2eda1e59866ae0a61299fdba88c4b914f6e4d9e6fd1bbbd50e637fe0bdb41d1c",
+        "fryum/train/good/478.JPG": "c94139a21e75d8af3b5bca28602cc1b7e9f7cc3eed3f3b50214bee63ba0e008b",
+        "fryum/train/good/480.JPG": "3a51309eb6335eca2567331497c693096dd5d7bb17dc6cf1d914c1db01b4e57c",
+        "fryum/train/good/486.JPG": "74511a76d7f1fda47ef227e736b21ff0773527028c5107efd75bb017579391b9",
+        "fryum/train/good/494.JPG": "fc8ac0192c9ffd929c38fd13680cf01324716bbbd9d91f6a2d360800f275eab5"
+      },
+      "development": [
+        {
+          "path": "fryum/train/good/349.JPG",
+          "mode": "scratch",
+          "rng": 2777923941162
+        },
+        {
+          "path": "fryum/train/good/090.JPG",
+          "mode": "spot",
+          "rng": 2980264693859
+        },
+        {
+          "path": "fryum/train/good/242.JPG",
+          "mode": "cutpaste",
+          "rng": 3887046469762
+        },
+        {
+          "path": "fryum/train/good/354.JPG",
+          "mode": "scratch",
+          "rng": 4374319896699
+        },
+        {
+          "path": "fryum/train/good/453.JPG",
+          "mode": "spot",
+          "rng": 4713831012357
+        },
+        {
+          "path": "fryum/train/good/128.JPG",
+          "mode": "cutpaste",
+          "rng": 5066889315965
+        },
+        {
+          "path": "fryum/train/good/288.JPG",
+          "mode": "scratch",
+          "rng": 6134593893384
+        },
+        {
+          "path": "fryum/train/good/318.JPG",
+          "mode": "spot",
+          "rng": 6612752819724
+        },
+        {
+          "path": "fryum/train/good/478.JPG",
+          "mode": "cutpaste",
+          "rng": 7782329313420
+        },
+        {
+          "path": "fryum/train/good/192.JPG",
+          "mode": "scratch",
+          "rng": 9786337051062
+        },
+        {
+          "path": "fryum/train/good/295.JPG",
+          "mode": "spot",
+          "rng": 9992952925252
+        },
+        {
+          "path": "fryum/train/good/083.JPG",
+          "mode": "cutpaste",
+          "rng": 10501434352336
+        },
+        {
+          "path": "fryum/train/good/273.JPG",
+          "mode": "scratch",
+          "rng": 11689856550444
+        },
+        {
+          "path": "fryum/train/good/074.JPG",
+          "mode": "spot",
+          "rng": 12238401709400
+        },
+        {
+          "path": "fryum/train/good/486.JPG",
+          "mode": "cutpaste",
+          "rng": 12658166162174
+        },
+        {
+          "path": "fryum/train/good/303.JPG",
+          "mode": "scratch",
+          "rng": 12680514956779
+        },
+        {
+          "path": "fryum/train/good/422.JPG",
+          "mode": "spot",
+          "rng": 12715354193091
+        },
+        {
+          "path": "fryum/train/good/412.JPG",
+          "mode": "cutpaste",
+          "rng": 13197478768663
+        },
+        {
+          "path": "fryum/train/good/406.JPG",
+          "mode": "scratch",
+          "rng": 14248722659991
+        },
+        {
+          "path": "fryum/train/good/466.JPG",
+          "mode": "spot",
+          "rng": 14860895228745
+        },
+        {
+          "path": "fryum/train/good/171.JPG",
+          "mode": "cutpaste",
+          "rng": 15924802445730
+        },
+        {
+          "path": "fryum/train/good/348.JPG",
+          "mode": "scratch",
+          "rng": 17235615613229
+        },
+        {
+          "path": "fryum/train/good/106.JPG",
+          "mode": "spot",
+          "rng": 17521412766430
+        },
+        {
+          "path": "fryum/train/good/328.JPG",
+          "mode": "cutpaste",
+          "rng": 17946997657447
+        },
+        {
+          "path": "fryum/train/good/477.JPG",
+          "mode": "scratch",
+          "rng": 18030806224736
+        },
+        {
+          "path": "fryum/train/good/373.JPG",
+          "mode": "spot",
+          "rng": 18656497465916
+        },
+        {
+          "path": "fryum/train/good/123.JPG",
+          "mode": "cutpaste",
+          "rng": 18949542506349
+        },
+        {
+          "path": "fryum/train/good/075.JPG",
+          "mode": "scratch",
+          "rng": 19623549191423
+        },
+        {
+          "path": "fryum/train/good/480.JPG",
+          "mode": "spot",
+          "rng": 19626485257735
+        },
+        {
+          "path": "fryum/train/good/136.JPG",
+          "mode": "cutpaste",
+          "rng": 20024593239978
+        }
+      ],
+      "check": [
+        {
+          "path": "fryum/train/good/153.JPG",
+          "mode": "scratch",
+          "rng": 20704667825857
+        },
+        {
+          "path": "fryum/train/good/208.JPG",
+          "mode": "spot",
+          "rng": 22259884893137
+        },
+        {
+          "path": "fryum/train/good/233.JPG",
+          "mode": "cutpaste",
+          "rng": 22473545576562
+        },
+        {
+          "path": "fryum/train/good/154.JPG",
+          "mode": "scratch",
+          "rng": 22804685072958
+        },
+        {
+          "path": "fryum/train/good/220.JPG",
+          "mode": "spot",
+          "rng": 23425919417457
+        },
+        {
+          "path": "fryum/train/good/399.JPG",
+          "mode": "cutpaste",
+          "rng": 23546974707612
+        },
+        {
+          "path": "fryum/train/good/287.JPG",
+          "mode": "scratch",
+          "rng": 23570561830808
+        },
+        {
+          "path": "fryum/train/good/107.JPG",
+          "mode": "spot",
+          "rng": 24564158475419
+        },
+        {
+          "path": "fryum/train/good/473.JPG",
+          "mode": "cutpaste",
+          "rng": 25148140235815
+        },
+        {
+          "path": "fryum/train/good/169.JPG",
+          "mode": "scratch",
+          "rng": 25332031118992
+        },
+        {
+          "path": "fryum/train/good/339.JPG",
+          "mode": "spot",
+          "rng": 25583989144712
+        },
+        {
+          "path": "fryum/train/good/268.JPG",
+          "mode": "cutpaste",
+          "rng": 25820470648761
+        },
+        {
+          "path": "fryum/train/good/447.JPG",
+          "mode": "scratch",
+          "rng": 28160260351779
+        },
+        {
+          "path": "fryum/train/good/232.JPG",
+          "mode": "spot",
+          "rng": 28219141685069
+        },
+        {
+          "path": "fryum/train/good/189.JPG",
+          "mode": "cutpaste",
+          "rng": 28615027467663
+        },
+        {
+          "path": "fryum/train/good/494.JPG",
+          "mode": "scratch",
+          "rng": 28785884540019
+        },
+        {
+          "path": "fryum/train/good/114.JPG",
+          "mode": "spot",
+          "rng": 29442938473253
+        },
+        {
+          "path": "fryum/train/good/066.JPG",
+          "mode": "cutpaste",
+          "rng": 29568296630199
+        },
+        {
+          "path": "fryum/train/good/407.JPG",
+          "mode": "scratch",
+          "rng": 29661831051655
+        },
+        {
+          "path": "fryum/train/good/332.JPG",
+          "mode": "spot",
+          "rng": 30839572685055
+        },
+        {
+          "path": "fryum/train/good/297.JPG",
+          "mode": "cutpaste",
+          "rng": 31585484511040
+        },
+        {
+          "path": "fryum/train/good/362.JPG",
+          "mode": "scratch",
+          "rng": 33097586255600
+        },
+        {
+          "path": "fryum/train/good/088.JPG",
+          "mode": "spot",
+          "rng": 34250712379053
+        },
+        {
+          "path": "fryum/train/good/291.JPG",
+          "mode": "cutpaste",
+          "rng": 34537062556606
+        },
+        {
+          "path": "fryum/train/good/281.JPG",
+          "mode": "scratch",
+          "rng": 34814542300837
+        },
+        {
+          "path": "fryum/train/good/425.JPG",
+          "mode": "spot",
+          "rng": 34835091445093
+        },
+        {
+          "path": "fryum/train/good/072.JPG",
+          "mode": "cutpaste",
+          "rng": 37477893569219
+        },
+        {
+          "path": "fryum/train/good/091.JPG",
+          "mode": "scratch",
+          "rng": 39804042585860
+        },
+        {
+          "path": "fryum/train/good/394.JPG",
+          "mode": "spot",
+          "rng": 40511023416936
+        },
+        {
+          "path": "fryum/train/good/280.JPG",
+          "mode": "cutpaste",
+          "rng": 40867524861776
+        }
+      ]
+    },
+    "pipe_fryum": {
+      "calibration": [
+        "pipe_fryum/train/good/000.JPG",
+        "pipe_fryum/train/good/001.JPG",
+        "pipe_fryum/train/good/002.JPG",
+        "pipe_fryum/train/good/003.JPG",
+        "pipe_fryum/train/good/004.JPG",
+        "pipe_fryum/train/good/005.JPG",
+        "pipe_fryum/train/good/007.JPG",
+        "pipe_fryum/train/good/008.JPG",
+        "pipe_fryum/train/good/009.JPG",
+        "pipe_fryum/train/good/010.JPG",
+        "pipe_fryum/train/good/011.JPG",
+        "pipe_fryum/train/good/014.JPG",
+        "pipe_fryum/train/good/015.JPG",
+        "pipe_fryum/train/good/016.JPG",
+        "pipe_fryum/train/good/017.JPG",
+        "pipe_fryum/train/good/018.JPG",
+        "pipe_fryum/train/good/019.JPG",
+        "pipe_fryum/train/good/020.JPG",
+        "pipe_fryum/train/good/021.JPG",
+        "pipe_fryum/train/good/022.JPG"
+      ],
+      "references": [
+        {
+          "shots": 1,
+          "seed": 0,
+          "paths": [
+            "pipe_fryum/train/good/024.JPG"
+          ]
+        },
+        {
+          "shots": 1,
+          "seed": 1,
+          "paths": [
+            "pipe_fryum/train/good/025.JPG"
+          ]
+        },
+        {
+          "shots": 1,
+          "seed": 2,
+          "paths": [
+            "pipe_fryum/train/good/026.JPG"
+          ]
+        },
+        {
+          "shots": 2,
+          "seed": 0,
+          "paths": [
+            "pipe_fryum/train/good/024.JPG",
+            "pipe_fryum/train/good/025.JPG"
+          ]
+        },
+        {
+          "shots": 2,
+          "seed": 1,
+          "paths": [
+            "pipe_fryum/train/good/026.JPG",
+            "pipe_fryum/train/good/027.JPG"
+          ]
+        },
+        {
+          "shots": 2,
+          "seed": 2,
+          "paths": [
+            "pipe_fryum/train/good/028.JPG",
+            "pipe_fryum/train/good/029.JPG"
+          ]
+        },
+        {
+          "shots": 4,
+          "seed": 0,
+          "paths": [
+            "pipe_fryum/train/good/024.JPG",
+            "pipe_fryum/train/good/025.JPG",
+            "pipe_fryum/train/good/026.JPG",
+            "pipe_fryum/train/good/027.JPG"
+          ]
+        },
+        {
+          "shots": 4,
+          "seed": 1,
+          "paths": [
+            "pipe_fryum/train/good/028.JPG",
+            "pipe_fryum/train/good/029.JPG",
+            "pipe_fryum/train/good/030.JPG",
+            "pipe_fryum/train/good/031.JPG"
+          ]
+        },
+        {
+          "shots": 4,
+          "seed": 2,
+          "paths": [
+            "pipe_fryum/train/good/032.JPG",
+            "pipe_fryum/train/good/033.JPG",
+            "pipe_fryum/train/good/034.JPG",
+            "pipe_fryum/train/good/035.JPG"
+          ]
+        },
+        {
+          "shots": 8,
+          "seed": 0,
+          "paths": [
+            "pipe_fryum/train/good/024.JPG",
+            "pipe_fryum/train/good/025.JPG",
+            "pipe_fryum/train/good/026.JPG",
+            "pipe_fryum/train/good/027.JPG",
+            "pipe_fryum/train/good/028.JPG",
+            "pipe_fryum/train/good/029.JPG",
+            "pipe_fryum/train/good/030.JPG",
+            "pipe_fryum/train/good/031.JPG"
+          ]
+        },
+        {
+          "shots": 8,
+          "seed": 1,
+          "paths": [
+            "pipe_fryum/train/good/032.JPG",
+            "pipe_fryum/train/good/033.JPG",
+            "pipe_fryum/train/good/034.JPG",
+            "pipe_fryum/train/good/035.JPG",
+            "pipe_fryum/train/good/036.JPG",
+            "pipe_fryum/train/good/037.JPG",
+            "pipe_fryum/train/good/038.JPG",
+            "pipe_fryum/train/good/039.JPG"
+          ]
+        },
+        {
+          "shots": 8,
+          "seed": 2,
+          "paths": [
+            "pipe_fryum/train/good/040.JPG",
+            "pipe_fryum/train/good/041.JPG",
+            "pipe_fryum/train/good/042.JPG",
+            "pipe_fryum/train/good/043.JPG",
+            "pipe_fryum/train/good/044.JPG",
+            "pipe_fryum/train/good/045.JPG",
+            "pipe_fryum/train/good/046.JPG",
+            "pipe_fryum/train/good/047.JPG"
+          ]
+        }
+      ],
+      "source_sha256": {
+        "pipe_fryum/train/good/000.JPG": "8a768088f093062a789733a74040bc04c722cef86c78a847ab52327b73f671c9",
+        "pipe_fryum/train/good/001.JPG": "835bf381eb35b424c9fc07adf6632ce7a44aa0aead250f3a70c3cd0ed5c55329",
+        "pipe_fryum/train/good/002.JPG": "33545fff532a2e3687db1b5ade41d69b8d4fd3a6ae155c67d6f03cbcde65303f",
+        "pipe_fryum/train/good/003.JPG": "79ac85a3a700342f83ec0a179dd20f15173b64378049208295edd59170c31043",
+        "pipe_fryum/train/good/004.JPG": "595a7522148b0b04ad5a46d449c0df8ec8e5e479c3c249519d9836dabf25fc3c",
+        "pipe_fryum/train/good/005.JPG": "1267dd0f57e80c1d112d3f43d4b0178a88fffbcf3d8dc98fdb2e03906acc8bed",
+        "pipe_fryum/train/good/007.JPG": "19797aa8a7e30eed24bef5ad7fe03ef0dfb2c3265da06e4b2bed5b2cf6e347a9",
+        "pipe_fryum/train/good/008.JPG": "5abc092eb6d00b4363552f43995624a0597cdc71efd9bfd89dc91dcbf83079f4",
+        "pipe_fryum/train/good/009.JPG": "ed7ffa8a78447d549b5770f2d578a524b696f6dc5e734320a2c0fc6e2e0728f9",
+        "pipe_fryum/train/good/010.JPG": "5c308542ec39bf694832ab0ba87d05ef2448473c6ac0f04ba541125a685eba3f",
+        "pipe_fryum/train/good/011.JPG": "3fc5adfcedddca583b6c44596cc687c9fa39e891591652d13c0d9e018e1f072a",
+        "pipe_fryum/train/good/014.JPG": "eae37cfc544e81586fe7c629274db469f69b4e9edfa65a7b660cee1854aef38f",
+        "pipe_fryum/train/good/015.JPG": "c3c9b00046558e1542e880841cd39d31375d9f3585c20a3c110da611c5b07c9a",
+        "pipe_fryum/train/good/016.JPG": "b00102625cb571016dcba906ffc8267794f6b252462e1b0617ad26885907aa22",
+        "pipe_fryum/train/good/017.JPG": "52d88688a0f809dbcdd0b59e8b6e1ed4aae54a4da9d1fa4cb8e03c7c6e879f84",
+        "pipe_fryum/train/good/018.JPG": "e2501944faa7b2030da07dee31133bd048265395bb6b7f233402cb27df458199",
+        "pipe_fryum/train/good/019.JPG": "20cf62c6dc87517b1a2c495c098c68bd0cb986a50371e4fb8ae02184e6e6443d",
+        "pipe_fryum/train/good/020.JPG": "adb437d48e6a4dc32548ff91857355ab8772cae17736e621e2e5af40ded73771",
+        "pipe_fryum/train/good/021.JPG": "0e170628c649ce69cb0af222803e8fee92c9bad2a865d4ad4fdde971856f9525",
+        "pipe_fryum/train/good/022.JPG": "2cdaa16eb5db466e7d46f18ce91f6c3e777f8a67d5c4c209c22d663572f1eb1b",
+        "pipe_fryum/train/good/024.JPG": "5084993200e7fa8cb4722b91277a7ffcd1f61b5e6129ac07d12b35f059b92771",
+        "pipe_fryum/train/good/025.JPG": "4ce187d7a59575523c5c9c5de1b75dd806f5c89dbc263833d692c52188eb4ee3",
+        "pipe_fryum/train/good/026.JPG": "d45dca09b6d43a46b1ea2e7e5c913009158ad08c6abd78c4817e03e0b92404a4",
+        "pipe_fryum/train/good/027.JPG": "19d34621d6f357702c9cac4dd94df1fd6f247cdd4aab704b187d0d7f03fe83a3",
+        "pipe_fryum/train/good/028.JPG": "f184dc3eb9ab07da49ebf4b6064fd0e54e387a4036a21e771bf169b835030399",
+        "pipe_fryum/train/good/029.JPG": "2df65e1237d1374c5365aeb73c2d684acf447a67a5aed693a53df73a2b3a916c",
+        "pipe_fryum/train/good/030.JPG": "b948c78a5d9dd6a0ed2554aac21839963f674dca4dd5814722b7a2043616d80f",
+        "pipe_fryum/train/good/031.JPG": "d31223ec1f100944f52368a51ba2ae111999741e80ef062e27415fdbb8e8a231",
+        "pipe_fryum/train/good/032.JPG": "a0bbb401a4133ae47d83807d722be5d8f011691589543c16a2fd5e2047e45bcd",
+        "pipe_fryum/train/good/033.JPG": "1253d698f557457733557cc5b8bbcac03a5ba45b374f815c0f140f282a40e0b8",
+        "pipe_fryum/train/good/034.JPG": "9d2ba29e936135dad5270dbf127d5a0706cfaee753983d041be9c141b6ecfd17",
+        "pipe_fryum/train/good/035.JPG": "7fc45e9bce0aef738c3ed0dabf23f0b143e3ec80047f0ed1a3c3afaeed7bd8fb",
+        "pipe_fryum/train/good/036.JPG": "3840eb164cbecdbbf36ffc3d05a0bd76e4ab7f3758dd99a7eca085c816b29434",
+        "pipe_fryum/train/good/037.JPG": "4181f38bdeabb62e92423a1e2a0a46516d8f660f0bbd28a8e311465e84f2a865",
+        "pipe_fryum/train/good/038.JPG": "59985949d12748b5b43f9c9ad3626c626307c753ec9d3d88786432439860076b",
+        "pipe_fryum/train/good/039.JPG": "ceee35bece3ad69d495d8b439a89b96c605fdac17a1200dfaafde9fe9c2cbc51",
+        "pipe_fryum/train/good/040.JPG": "b05049f6d570d69211db05c34bb0b1a14f1507682d6387d7b330548390f43cc2",
+        "pipe_fryum/train/good/041.JPG": "7d09067e7961dcb75b0a4aec05f6898e0ce34379cdf8d9fd6cb6ddf40fc720a8",
+        "pipe_fryum/train/good/042.JPG": "b692a8425f6384e18b3fd13a7b5a83d96f74647daf67e87fd7a1d424d79cf2e6",
+        "pipe_fryum/train/good/043.JPG": "e70dbe51b095cad8ad86870d7e05254a2c39b369e240cd9feb64c2cc9a6a8977",
+        "pipe_fryum/train/good/044.JPG": "77476dec7aeb7fb6461fe1a4ef9adbcc3766c20a4b67502a653d96895ab903e1",
+        "pipe_fryum/train/good/045.JPG": "a838b3a1bb5a909952f638bed643a23d397ff3ae80d06b0e9f9118b4e0bbabb3",
+        "pipe_fryum/train/good/046.JPG": "bd7c5d1933251f7244f4ee58b17cee1e9df3f1d4ead35f38f321a8431f34f051",
+        "pipe_fryum/train/good/047.JPG": "4274f1d60dc793a7e87dad352dcfd08df5a61deb0711fb24235df86b1f7668c7",
+        "pipe_fryum/train/good/048.JPG": "c8cc00780a522395641327e6579db3f9ec4470eb5ab93087bd313bde2c603788",
+        "pipe_fryum/train/good/049.JPG": "5594b7b678eb0551beb0210539864f5b785bcb8328840ae694c65f91ff06fd4d",
+        "pipe_fryum/train/good/057.JPG": "46e724077b09c1b70717aedb8e71094254459ab79e24d63c5853c24369e3b68c",
+        "pipe_fryum/train/good/060.JPG": "4ccf9e25a6d1a2ad3c263904a1c42c5301f100225972b73e4f14b36edcb9d604",
+        "pipe_fryum/train/good/067.JPG": "5a5a1efc85d5ea814f1dac54c3672d9375d842333ebdda2af04015fdce55549b",
+        "pipe_fryum/train/good/072.JPG": "270c998f95e519528832701c68279b9c588b27f91bdf32ac348d63bb0ace9387",
+        "pipe_fryum/train/good/088.JPG": "5a0f2843c23f9113c3ccb7d0f21f31f2583154444d74568b20ba20f9dccd0b68",
+        "pipe_fryum/train/good/105.JPG": "cc89924fb46c14b07455ef4b7c69311252804fc1e24f5a63f3319eb1de726a93",
+        "pipe_fryum/train/good/112.JPG": "fd046e99e1ff1816084581df28226170acb5b90467293883364e4673d4083bbf",
+        "pipe_fryum/train/good/116.JPG": "165ee580507cabe401dfd99055a66d854a59d61d26d32a62689ed581f4e4725f",
+        "pipe_fryum/train/good/117.JPG": "41ecdbedad67c07f963f91dab54e39e5dd6456fe8b89a6e972bd1da7521df370",
+        "pipe_fryum/train/good/124.JPG": "a1381fa38133cd131d5babed4b5e4034f8c6cf0a900f55e10a1b2e1243b62139",
+        "pipe_fryum/train/good/132.JPG": "b2f0cf27687af90e438e946c8162824b497052c1c416fb21ef510ba653f76af0",
+        "pipe_fryum/train/good/134.JPG": "2c290dafbc92b500c1e760407e32cbb4ceea3d8d6a18652c928d0ba3aad56cc3",
+        "pipe_fryum/train/good/149.JPG": "c0b7bd11c516627af6fd03d3466aca2c598f6bbdbe8adeb2ab9083b4b3addf35",
+        "pipe_fryum/train/good/156.JPG": "da2c0c704aa23d4d55c371d68fe91862a3575bbc42911ea1315471a00fa7447c",
+        "pipe_fryum/train/good/178.JPG": "b4b08e0836597254d6cf3a0c0055513885494dc18f49389e7b146f00896c5377",
+        "pipe_fryum/train/good/183.JPG": "909b5f5bd4459eea2494d501c16a1961e84204302f89d8083c2cb915c3b3da48",
+        "pipe_fryum/train/good/184.JPG": "3092a4fb23cf4ea328fc1e4a3704ffaa2fb8a9adfe68e74195310ec118e8a8ee",
+        "pipe_fryum/train/good/188.JPG": "5e8ba9d830958d62d09821f6b4993a84a6f29606b9d1dc92bfb9586162ae2ede",
+        "pipe_fryum/train/good/196.JPG": "6fb39fb61809b54d330e3ffb01a0a85a67ec93369487881f9cdfe98683c062df",
+        "pipe_fryum/train/good/199.JPG": "71b7acfdb0d21866c2ded3c1729cbc93d945a93920de1d81560659f2a9c80b0b",
+        "pipe_fryum/train/good/210.JPG": "24a5ccaf6de22c5a0887b9286fd498caad99cac2ec6f1edf3d4f4b47f2ee2805",
+        "pipe_fryum/train/good/211.JPG": "fc7353d2970429588c80e4b31c28add99c1b7fb7455b1c79a58b0b24b1ad0063",
+        "pipe_fryum/train/good/217.JPG": "8851413441ce27f2dd36539592eca4e1ac4af5cdba338298bee442f5e627388b",
+        "pipe_fryum/train/good/218.JPG": "4d0afd2472875f8acef4fb63e5001c6b234d4d6254ea07f5aa46798359627f6a",
+        "pipe_fryum/train/good/227.JPG": "ebe14fe81c547e25cd7a18ef89f085af8a21dbe97da27d35619c209c6aa8d8f1",
+        "pipe_fryum/train/good/229.JPG": "2820c0339bff0392457f892f08bbfb6f9c10ff2f2cb4dacc79936b353547a01b",
+        "pipe_fryum/train/good/241.JPG": "375a8aeb1eeb07ef71a740c01e2d115a66746deaca199aebacfaba752e590c58",
+        "pipe_fryum/train/good/243.JPG": "75400d95521d740ace2dd77bed50b81e693b0a0fd013cdfedf5a7733ae6b7dc2",
+        "pipe_fryum/train/good/249.JPG": "224a2446397b1a8f3a2019d0545778ca1a5143e3cde28068bf4a386b4e5daf08",
+        "pipe_fryum/train/good/257.JPG": "2570e040b21c9191a80394cf235c22f4937d5bd44d8a207fbc4ebdc7e87f04d9",
+        "pipe_fryum/train/good/265.JPG": "06a2616d6739d184ee0534fed70567d16afa9f6064ade2bb422bb3354fb5a468",
+        "pipe_fryum/train/good/273.JPG": "a05cdc199c1fe5eda365554eb9a5f047b73053cc99aeff80d6c08740411bd72a",
+        "pipe_fryum/train/good/278.JPG": "6e06539107cf8fa29f45067ade410559c0b0e96810c12deda4f7b7dd4fcb3536",
+        "pipe_fryum/train/good/280.JPG": "c85aacf71b5ea98e160ae37c8264af59518e698c0b1753488fd8b2f39904dc78",
+        "pipe_fryum/train/good/305.JPG": "13d24c4ead1ad5f159f0b88206e8309646481b9b2d266619c97fb65817698454",
+        "pipe_fryum/train/good/313.JPG": "efc5f8d3dca58fbb7172a2039ea07a9deb150b7aba16d4d773a746d726c9703b",
+        "pipe_fryum/train/good/322.JPG": "4f782827d9305a7b79204d3245c626bedfeb6fc208c38836debedb7c426e33f6",
+        "pipe_fryum/train/good/340.JPG": "27d4724a2b8c8ea51fbed241ef52b57000e37fac5eccc09d37481c8a7c6e1ccf",
+        "pipe_fryum/train/good/348.JPG": "be3e3d01fe03031e53c12028707e753a38342d120108b6c6bbaf75b27f717f1b",
+        "pipe_fryum/train/good/363.JPG": "bda7f0a39d0b230fe6d7fddf8dc32016d6a1d7b595da9cd8d345d953bb5cc105",
+        "pipe_fryum/train/good/368.JPG": "31d9bf4cad2dc3dcf10101c4bd495f387a4439ba4114db2d4d748a2c0762210a",
+        "pipe_fryum/train/good/376.JPG": "c2653cbc6bcb1f91067fa059ce7e1303a1610d3acbe3145d2fc540633dfee2f0",
+        "pipe_fryum/train/good/395.JPG": "bd9500f6b1dd7985accb8519572d314786000c1944883465874391ee5c34bd00",
+        "pipe_fryum/train/good/397.JPG": "f0767d3f522f8b153e38cd5d1f65e431088e4b6685245757683910885c89232e",
+        "pipe_fryum/train/good/399.JPG": "2fb50c111dcf09c98de4bfdcb455dbfa3b8d0d5d2104d1b3d334c73508df8c70",
+        "pipe_fryum/train/good/406.JPG": "f5472a292c4f7f47b0892bd7a81151597870ecb10a935d2021f276d045eb1c70",
+        "pipe_fryum/train/good/415.JPG": "87d01939ca32fe8ff78f55726c3d78b613537fd30006f6c3926e73dad80663bc",
+        "pipe_fryum/train/good/424.JPG": "3795e45618849460ebd11d9dc1c3053def650f2f772cafb683d5f8135e755755",
+        "pipe_fryum/train/good/431.JPG": "5f6ba72e0342df6f2252daf753a8b54e6a4b2109cdb1cb6408885a3acb2aeda2",
+        "pipe_fryum/train/good/434.JPG": "e5f5f67f28220aea9307f68262b3d7a45328d29fa57769b0300bb758ecabd6ef",
+        "pipe_fryum/train/good/447.JPG": "eaa500a0284fcc51832d23b07381976ced3b3ef037ecdbda076c173881f7f4af",
+        "pipe_fryum/train/good/453.JPG": "2e4d46687b53125e24af5f287e276907c4cde9970c4ec6b7b1883be69596a557",
+        "pipe_fryum/train/good/462.JPG": "cf79f0723b4b2ab78fecae2bba64b360c81f27db18ec6e694bd4e9193e64377f",
+        "pipe_fryum/train/good/466.JPG": "2e398a2b58ef0a928047891408e34c58d5d6ae859219c6e64e5fc273ed6c1ee2",
+        "pipe_fryum/train/good/469.JPG": "d8472a62f978c288c70af112dc9ebdc0c1da4f0e540dd1789088db67123e0189",
+        "pipe_fryum/train/good/470.JPG": "3dd39486718e370a61da59cdafec1ae591a7ed26877d43cfb615ed74ddeeb00f",
+        "pipe_fryum/train/good/474.JPG": "5ae648867966f1405961521fcba66838e98653e436754262d8faadf69e8d0d34",
+        "pipe_fryum/train/good/480.JPG": "235f66a19a3e564ea29619d899fefcbe2cb40f3c5b6427264b2dde8572f321ff"
+      },
+      "development": [
+        {
+          "path": "pipe_fryum/train/good/313.JPG",
+          "mode": "scratch",
+          "rng": 448662172780
+        },
+        {
+          "path": "pipe_fryum/train/good/117.JPG",
+          "mode": "spot",
+          "rng": 1486574620034
+        },
+        {
+          "path": "pipe_fryum/train/good/048.JPG",
+          "mode": "cutpaste",
+          "rng": 2002406409313
+        },
+        {
+          "path": "pipe_fryum/train/good/424.JPG",
+          "mode": "scratch",
+          "rng": 2222432660364
+        },
+        {
+          "path": "pipe_fryum/train/good/105.JPG",
+          "mode": "spot",
+          "rng": 2455512680253
+        },
+        {
+          "path": "pipe_fryum/train/good/431.JPG",
+          "mode": "cutpaste",
+          "rng": 2717327890451
+        },
+        {
+          "path": "pipe_fryum/train/good/469.JPG",
+          "mode": "scratch",
+          "rng": 3509351005201
+        },
+        {
+          "path": "pipe_fryum/train/good/049.JPG",
+          "mode": "spot",
+          "rng": 6427501192470
+        },
+        {
+          "path": "pipe_fryum/train/good/340.JPG",
+          "mode": "cutpaste",
+          "rng": 7608959065126
+        },
+        {
+          "path": "pipe_fryum/train/good/273.JPG",
+          "mode": "scratch",
+          "rng": 9340901386316
+        },
+        {
+          "path": "pipe_fryum/train/good/134.JPG",
+          "mode": "spot",
+          "rng": 9361983825280
+        },
+        {
+          "path": "pipe_fryum/train/good/178.JPG",
+          "mode": "cutpaste",
+          "rng": 9780049398303
+        },
+        {
+          "path": "pipe_fryum/train/good/470.JPG",
+          "mode": "scratch",
+          "rng": 10172476223155
+        },
+        {
+          "path": "pipe_fryum/train/good/210.JPG",
+          "mode": "spot",
+          "rng": 11112246615569
+        },
+        {
+          "path": "pipe_fryum/train/good/072.JPG",
+          "mode": "cutpaste",
+          "rng": 11343844666508
+        },
+        {
+          "path": "pipe_fryum/train/good/368.JPG",
+          "mode": "scratch",
+          "rng": 12157915144862
+        },
+        {
+          "path": "pipe_fryum/train/good/466.JPG",
+          "mode": "spot",
+          "rng": 12210887997417
+        },
+        {
+          "path": "pipe_fryum/train/good/397.JPG",
+          "mode": "cutpaste",
+          "rng": 12227444950218
+        },
+        {
+          "path": "pipe_fryum/train/good/305.JPG",
+          "mode": "scratch",
+          "rng": 13074389532034
+        },
+        {
+          "path": "pipe_fryum/train/good/183.JPG",
+          "mode": "spot",
+          "rng": 13248296301521
+        },
+        {
+          "path": "pipe_fryum/train/good/188.JPG",
+          "mode": "cutpaste",
+          "rng": 13668526268718
+        },
+        {
+          "path": "pipe_fryum/train/good/057.JPG",
+          "mode": "scratch",
+          "rng": 16800570401271
+        },
+        {
+          "path": "pipe_fryum/train/good/218.JPG",
+          "mode": "spot",
+          "rng": 17309286094836
+        },
+        {
+          "path": "pipe_fryum/train/good/453.JPG",
+          "mode": "cutpaste",
+          "rng": 17459959471226
+        },
+        {
+          "path": "pipe_fryum/train/good/363.JPG",
+          "mode": "scratch",
+          "rng": 17466259516649
+        },
+        {
+          "path": "pipe_fryum/train/good/322.JPG",
+          "mode": "spot",
+          "rng": 17545995784582
+        },
+        {
+          "path": "pipe_fryum/train/good/447.JPG",
+          "mode": "cutpaste",
+          "rng": 18522805651787
+        },
+        {
+          "path": "pipe_fryum/train/good/199.JPG",
+          "mode": "scratch",
+          "rng": 19531542085745
+        },
+        {
+          "path": "pipe_fryum/train/good/406.JPG",
+          "mode": "spot",
+          "rng": 20083172584063
+        },
+        {
+          "path": "pipe_fryum/train/good/243.JPG",
+          "mode": "cutpaste",
+          "rng": 20670988483554
+        }
+      ],
+      "check": [
+        {
+          "path": "pipe_fryum/train/good/462.JPG",
+          "mode": "scratch",
+          "rng": 20699419485097
+        },
+        {
+          "path": "pipe_fryum/train/good/060.JPG",
+          "mode": "spot",
+          "rng": 22032808387219
+        },
+        {
+          "path": "pipe_fryum/train/good/249.JPG",
+          "mode": "cutpaste",
+          "rng": 22658916249123
+        },
+        {
+          "path": "pipe_fryum/train/good/241.JPG",
+          "mode": "scratch",
+          "rng": 22836047131379
+        },
+        {
+          "path": "pipe_fryum/train/good/399.JPG",
+          "mode": "spot",
+          "rng": 24150671170243
+        },
+        {
+          "path": "pipe_fryum/train/good/088.JPG",
+          "mode": "cutpaste",
+          "rng": 29819456569768
+        },
+        {
+          "path": "pipe_fryum/train/good/184.JPG",
+          "mode": "scratch",
+          "rng": 30030416654122
+        },
+        {
+          "path": "pipe_fryum/train/good/112.JPG",
+          "mode": "spot",
+          "rng": 32084554022317
+        },
+        {
+          "path": "pipe_fryum/train/good/434.JPG",
+          "mode": "cutpaste",
+          "rng": 32117603707390
+        },
+        {
+          "path": "pipe_fryum/train/good/217.JPG",
+          "mode": "scratch",
+          "rng": 32235542631155
+        },
+        {
+          "path": "pipe_fryum/train/good/067.JPG",
+          "mode": "spot",
+          "rng": 32714105541686
+        },
+        {
+          "path": "pipe_fryum/train/good/348.JPG",
+          "mode": "cutpaste",
+          "rng": 33518701346926
+        },
+        {
+          "path": "pipe_fryum/train/good/265.JPG",
+          "mode": "scratch",
+          "rng": 33807118772121
+        },
+        {
+          "path": "pipe_fryum/train/good/376.JPG",
+          "mode": "spot",
+          "rng": 33823987751308
+        },
+        {
+          "path": "pipe_fryum/train/good/415.JPG",
+          "mode": "cutpaste",
+          "rng": 34080479960664
+        },
+        {
+          "path": "pipe_fryum/train/good/149.JPG",
+          "mode": "scratch",
+          "rng": 34306012750600
+        },
+        {
+          "path": "pipe_fryum/train/good/124.JPG",
+          "mode": "spot",
+          "rng": 34921915870488
+        },
+        {
+          "path": "pipe_fryum/train/good/211.JPG",
+          "mode": "cutpaste",
+          "rng": 35326083850956
+        },
+        {
+          "path": "pipe_fryum/train/good/395.JPG",
+          "mode": "scratch",
+          "rng": 35496712696049
+        },
+        {
+          "path": "pipe_fryum/train/good/257.JPG",
+          "mode": "spot",
+          "rng": 35815720184161
+        },
+        {
+          "path": "pipe_fryum/train/good/156.JPG",
+          "mode": "cutpaste",
+          "rng": 35874393994766
+        },
+        {
+          "path": "pipe_fryum/train/good/132.JPG",
+          "mode": "scratch",
+          "rng": 35909205357514
+        },
+        {
+          "path": "pipe_fryum/train/good/280.JPG",
+          "mode": "spot",
+          "rng": 36553560859226
+        },
+        {
+          "path": "pipe_fryum/train/good/196.JPG",
+          "mode": "cutpaste",
+          "rng": 37450871321213
+        },
+        {
+          "path": "pipe_fryum/train/good/229.JPG",
+          "mode": "scratch",
+          "rng": 37618835762614
+        },
+        {
+          "path": "pipe_fryum/train/good/278.JPG",
+          "mode": "spot",
+          "rng": 37670337788388
+        },
+        {
+          "path": "pipe_fryum/train/good/474.JPG",
+          "mode": "cutpaste",
+          "rng": 38205770226385
+        },
+        {
+          "path": "pipe_fryum/train/good/480.JPG",
+          "mode": "scratch",
+          "rng": 39157463494189
+        },
+        {
+          "path": "pipe_fryum/train/good/227.JPG",
+          "mode": "spot",
+          "rng": 39798788066049
+        },
+        {
+          "path": "pipe_fryum/train/good/116.JPG",
+          "mode": "cutpaste",
+          "rng": 40624256503790
+        }
+      ]
+    }
+  }
+}
