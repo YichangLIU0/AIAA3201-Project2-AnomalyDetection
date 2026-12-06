@@ -15,7 +15,7 @@
 | Part 2 · PatchCore / PaDiM 扩展对照 | 相同 8-shot 参考图、六类、三个 seed | [PatchCore 差异与案例](results/patchcore_comparison/模型差异分析.md) · [PatchCore 复现](results/patchcore_comparison/复现说明.md) · [PaDiM 结果](results/padim_8shot/) |
 | Part 3 · 双尺度 DINO | 448、672 和双尺度融合各 72 组，含配对、定位和计时分析 | [结果与限制](results/part3_dualscale/README.md) · [运行](methods/part3/run_dualscale.py) |
 | Part 3 · 全局与相邻 Patch 分数加权融合（3∶7） | 全 12 类 1/2/4/8-shot，含最高三个相邻对、PCB 对齐、留出正常图与六类正式复验 | [全量对照](results/part3_top3_pairs_visa12_all_shots/README.md) · [训练侧选型](results/part3_fusion_train_validation/README.md) · [六类正式复验](results/part3_joint37_formal_audit/报告.md) |
-| Part 3 · 四模块完整组合（L6+L12 + 3/7 + 双尺度 + P92.5） | 独立 DEV/CHECK 验证、72 组官方复验、逐模块消融、原尺寸像素 AUROC 与同机计时 | [补验报告](results/part3_full_stack_audit/报告.md) · [复现说明](results/part3_full_stack_audit/复现.md) · [队友训练侧验证](results/part3_train_only_validation/README.md) |
+| Part 3 · 四模块完整组合（L6+L12 + 3/7 + 双尺度 + P92.5） | 独立 DEV/CHECK 验证、360 组融合算子与 $2^4$ 组合格、72 组官方复验、原尺寸 Pixel AP/AUPRO、效率拆解与 24 例分类四联图 | [组合网格与合规补验](results/part3_combination_grid/README.md) · [补验报告](results/part3_full_stack_audit/报告.md) · [复现说明](results/part3_full_stack_audit/复现.md) |
 | Part 3 · 选择性预测（F） | Template、ECC、AE 共 162 组，含风险–覆盖率曲线和人工复核成本 | [方法](methods/part3/README.md) · [Template](results/part3_f_template/选择性预测结果与限制.md) · [ECC](results/part3_f_ecc/选择性预测结果与限制.md) · [AE](results/part3_f_ae/选择性预测结果与限制.md) |
 | Part 3 · 合成缺陷（C） | 已准备两种生成器、变化掩码、轻量头和六类训练图示例 | [准备记录](results/part3_c_preparation/说明.md) · [DINO 特征接口](methods/part2/dino_interface.py) |
 
