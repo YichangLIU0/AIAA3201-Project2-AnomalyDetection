@@ -40,4 +40,4 @@
 
 这次实验验证了固定规则在原六类不同参考图预算下的表现。四档 shot 共用一批测试图，因此结果属于跨参考预算复验。全 12 类的扩展结果覆盖 1-shot。两种方法在每组使用同一份缓存的 448 尺度 float16 patch 距离，只重算整图评分和报警阈值。原版复算与正式记录有 1 次正常图报警差异，发生于 chewinggum 的 8-shot seed 1。实验结果反映整图报警，像素定位使用原有分数图。
 
-[完整汇总](summary.csv) · [各类别与参考组](per_run.csv) · [逐图分数与判断](predictions.csv) · [原版缓存复算核对](baseline_audit.csv) · [3/7 选型过程与 12 类结果](../part3_pooling_finalists_visa12/3比7联合评分选型与实验记录.md) · [复现实验脚本](../../methods/part3/compare_pooling_finalists.py)
+[完整汇总](summary.csv) · [各类别与参考组](per_run.csv) · [逐图分数与判断](https://github.com/YichangLIU0/AIAA3201-Project2-AnomalyDetection/blob/1481b45786bfbf719b5325557bc1e64c0897e5ba/results/part3_pooling_all_shots_20261204_082319/predictions.csv) · [原版缓存复算核对](baseline_audit.csv) · [3/7 选型过程与 12 类结果](../part3_pooling_finalists_visa12/3比7联合评分选型与实验记录.md) · [复现实验脚本](../../methods/part3/compare_pooling_finalists.py)

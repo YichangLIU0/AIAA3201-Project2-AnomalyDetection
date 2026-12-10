@@ -61,4 +61,4 @@
 
 Part 2 原版评分在旧 PCB 扩展实验中的 12 个原参考运行，误报、全部漏检和小缺陷漏检计数均复现。3/7 和上轮几何平均的官方测试及前轮额外正常图报警判定均逐图复现。新留出正常图与校准、参考、官方测试及上一轮额外图逐路径互斥。两组参考共用官方测试图，新增留出图只验证正常图误报。裁剪检查在 400 张异常图中发现两张 pcb3 的少量标注像素落在对齐画布外，均有部分缺陷留在画布内。此次只验证整图报警。融合需要为原图和对齐图分别提取特征。
 
-[实验设计](protocol.md) · [对齐示例](alignment_examples.jpg) · [汇总](summary.csv) · [逐类逐参考统计](per_run.csv) · [逐图判断](predictions.csv) · [配对区间](paired_intervals.csv) · [裁剪覆盖](crop_coverage.csv) · [运行脚本](../../methods/part3/oneshot_pcb_alignment.py)
+[实验设计](protocol.md) · [对齐示例](alignment_examples.jpg) · [汇总](summary.csv) · [逐类逐参考统计](per_run.csv) · [逐图判断](https://github.com/YichangLIU0/AIAA3201-Project2-AnomalyDetection/blob/1481b45786bfbf719b5325557bc1e64c0897e5ba/results/part3_pcb_alignment_p95/predictions.csv) · [配对区间](paired_intervals.csv) · [裁剪覆盖](crop_coverage.csv) · [运行脚本](../../methods/part3/oneshot_pcb_alignment.py)

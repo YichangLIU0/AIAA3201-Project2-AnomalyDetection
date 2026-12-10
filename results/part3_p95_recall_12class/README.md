@@ -39,4 +39,4 @@
 
 原三个参考组的 6,486 个基线判定已与历史逐图记录核对，报警差异为零。新增三个参考组选择校准集及原三张参考图之后、文件名排序接下来的三张正常训练图，是本轮扩展复验。该产品族规则由历史 PCB 结果启发，在查看新参考组指标前固定。
 
-[预设规则](protocol.md) · [评分及复验脚本](../../methods/part3/oneshot_p95_recall.py) · [分组汇总](summary.csv) · [逐图预测](predictions.csv) · [逐类别及参考组](per_run.csv) · [配对区间](paired_intervals.csv) · [基线审计](original_baseline_audit.csv)
+[预设规则](protocol.md) · [评分及复验脚本](../../methods/part3/oneshot_p95_recall.py) · [分组汇总](summary.csv) · [逐图预测](https://github.com/YichangLIU0/AIAA3201-Project2-AnomalyDetection/blob/1481b45786bfbf719b5325557bc1e64c0897e5ba/results/part3_p95_recall_12class/predictions.csv) · [逐类别及参考组](per_run.csv) · [配对区间](paired_intervals.csv) · [基线审计](original_baseline_audit.csv)

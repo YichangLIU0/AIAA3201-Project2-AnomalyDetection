@@ -16,7 +16,7 @@
 
 在 P95 阈值下，pcb2 的 31 次基线误报，变暗前后的最强相邻对坐标和朝向全部一致。三张反复误报样本的 seed 0 面板把热点定位在板边或边缘附近。candle 的 42 次误报中有 9 次改变峰值对，已检出的 173 次小缺陷有 16 次改变。变暗后，candle 原峰值对的分数保留率中位数在这两组分别为 99.9% 和 100.3%。
 
-[逐组误报与漏检](per_run.csv) · [等小缺陷召回对照](matched_small_recall.csv) · [逐图结果](predictions.csv) · [基线复核](baseline_audit.csv) · [candle 0488](candle_0488_seed0.jpg) · [pcb2 0174](pcb2_0174_seed0.jpg) · [pcb2 0423](pcb2_0423_seed0.jpg) · [pcb2 0974](pcb2_0974_seed0.jpg)
+[逐组误报与漏检](per_run.csv) · [等小缺陷召回对照](matched_small_recall.csv) · [逐图结果](https://github.com/YichangLIU0/AIAA3201-Project2-AnomalyDetection/blob/1481b45786bfbf719b5325557bc1e64c0897e5ba/results/part3_oneshot_brightness_candle_pcb2/predictions.csv) · [基线复核](baseline_audit.csv) · [candle 0488](candle_0488_seed0.jpg) · [pcb2 0174](pcb2_0174_seed0.jpg) · [pcb2 0423](pcb2_0423_seed0.jpg) · [pcb2 0974](pcb2_0974_seed0.jpg)
 
 ## 前景边界降权
 
