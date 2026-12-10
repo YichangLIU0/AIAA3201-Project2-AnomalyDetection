@@ -13,8 +13,8 @@ import pandas as pd
 import torch
 from threadpoolctl import threadpool_limits
 
-from extend_pooling_visa12 import dino
 from run_oneshot_pooling import CATEGORIES, ROOT, SEEDS, normal_threshold, read
+from methods.part2 import run_dino_official as dino
 from methods.part1.template import TemplateDetector
 from shared_protocol.data import load_manifest, load_mask, verify_inventory
 from shared_protocol.experiments import expected_references

@@ -28,13 +28,13 @@ def plan_validation(manifests, colleague):
     rng = random.Random(PLAN_SEED)
     peer = read(colleague)['categories']
     our = read(ROOT/'results/part3_fusion_train_validation/split_plan.json')['categories']
-    old_cal = read(ROOT/'results/part3_calibration100_20261204_093248/calibration_split.json')['categories']
+    normal_exclusions = read(ROOT/'results/part3_fusion_train_validation/normal_exclusions.json')
     result = {}
     for category, manifest in manifests.items():
         refs = {p for k, s in GROUPS for p in expected_references(manifest, k, s)}
-        earlier_holdout = pd.read_csv(ROOT/f'results/part3_oneshot_pooling_holdout_p95/{category}_holdout.csv')
+        earlier = normal_exclusions[category]
         exclusions = [*refs, *manifest['calibration'], *our[category]['validation'],
-                      *old_cal[category]['extended'], *earlier_holdout.path]
+                      *earlier['extended_calibration'], *earlier['normal_holdout']]
         for split in ('development', 'check'):
             exclusions.extend(row['path'] for row in peer[category][split])
         names = {Path(p).name for p in exclusions}

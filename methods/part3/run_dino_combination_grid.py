@@ -1,4 +1,4 @@
-"""Zero-leakage full-factorial fusion operator & 2^4 module combination grid for AnomalyDINO."""
+"""Compare fusion configurations on training-side validation and evaluate three frozen methods."""
 import argparse
 import sys
 from pathlib import Path
@@ -302,10 +302,10 @@ def build_single_module_table(dev_df: pd.DataFrame, check_df: pd.DataFrame, per_
     return pd.DataFrame(rows), pd.DataFrame(by_shot_rows)
 
 
-def build_lattice_16(df_a: pd.DataFrame, df_b: pd.DataFrame | None = None) -> pd.DataFrame:
+def build_lattice_16(df_a: pd.DataFrame, df_b: pd.DataFrame) -> pd.DataFrame:
     # Complete 2^4 = 16 subset lattice over (Layer=arithmetic, Pool=arith_3_7, Scale=dual_arith_50_50, Threshold=P92.5)
     map_a = df_a.set_index('config_id')
-    map_b = df_b.set_index('config_id') if df_b is not None else None
+    map_b = df_b.set_index('config_id')
     rows = []
     for b_layer in (0, 1):
         for b_pool in (0, 1):
@@ -332,20 +332,13 @@ def build_lattice_16(df_a: pd.DataFrame, df_b: pd.DataFrame | None = None) -> pd
                         has_layer=b_layer, has_3_7=b_pool, has_dualscale=b_scale, has_p925=b_q,
                         combination=label_str, config_id=cid,
                     )
-                    if map_b is not None:
-                        b = map_b.loc[cid]
-                        rec.update(dict(
-                            dev_fp=int(a.fp), dev_fn=int(a.fn), dev_small_fn=int(a.small_fn),
-                            dev_fpr=float(a.fpr), dev_recall=float(a.recall), dev_small_recall=float(a.small_recall), dev_auc=float(a.auc),
-                            check_fp=int(b.fp), check_fn=int(b.fn), check_small_fn=int(b.small_fn),
-                            check_fpr=float(b.fpr), check_recall=float(b.recall), check_small_recall=float(b.small_recall), check_auc=float(b.auc),
-                        ))
-                    else:
-                        rec.update(dict(
-                            test_fp=int(a.fp), test_fn=int(a.fn), test_small_fn=int(a.small_fn),
-                            test_fpr=float(a.fpr), test_recall=float(a.recall), test_small_recall=float(a.small_recall),
-                            test_auc_macro=float(a.auc), test_ap_macro=float(a.ap),
-                        ))
+                    b = map_b.loc[cid]
+                    rec.update(dict(
+                        dev_fp=int(a.fp), dev_fn=int(a.fn), dev_small_fn=int(a.small_fn),
+                        dev_fpr=float(a.fpr), dev_recall=float(a.recall), dev_small_recall=float(a.small_recall), dev_auc=float(a.auc),
+                        check_fp=int(b.fp), check_fn=int(b.fn), check_small_fn=int(b.small_fn),
+                        check_fpr=float(b.fpr), check_recall=float(b.recall), check_small_recall=float(b.small_recall), check_auc=float(b.auc),
+                    ))
                     rows.append(rec)
     return pd.DataFrame(rows).sort_values(['n_modules', 'has_3_7', 'has_layer', 'has_dualscale', 'has_p925']).reset_index(drop=True)
 
@@ -387,8 +380,8 @@ def main():
     frozen_ids = {
         'last__top1__448__P95',                                  # Part 2 Baseline
         'last__arith_3_7__448__P95',                             # Single-module 3/7 Baseline
-        'arithmetic__arith_3_7__dual_arith_50_50__P92.5',        # Preregistered 4-Module Stack
-        'arithmetic__arith_3_7__dual_arith_50_50__P95',          # Preregistered 4-Module Stack @ P95
+        'arithmetic__arith_3_7__dual_arith_50_50__P92.5',        # Frozen four-module comparison
+        'arithmetic__arith_3_7__dual_arith_50_50__P95',          # Four-module P95 validation control
         'geometric__arith_3_7__dual_arith_50_50__P92.5',         # Geometric-layer 4-Module Stack @ P92.5
     }
     for track_info in selection['tracks'].values():
@@ -424,29 +417,22 @@ def main():
     check_verif.insert(7, 'dev_small_fn', dev_sub.small_fn.to_numpy())
     check_verif.to_csv(args.out_dir / 'check_verification.csv', index=False)
 
-    # 5. Official TEST evaluation: ONLY frozen tracks + 2^4 structural lattice (secondary diagnostics, zero tuning)
-    lattice_ids = set(lattice_val.config_id.tolist())
-    test_eval_ids = frozen_ids | lattice_ids
-    test_triples = {}
-    for cid in sorted(test_eval_ids):
-        l, p, s, qstr = cid.split('__')
-        q = float(qstr[1:]) / 100.0
-        test_triples.setdefault((l, p, s), set()).add(q)
-    test_specs = [(l, p, s, tuple(sorted(qs))) for (l, p, s), qs in test_triples.items()]
+    # The official split is evaluated for the three configurations in the frozen protocol.
+    test_specs = [
+        ('arithmetic', 'arith_3_7', 'dual_arith_50_50', (0.925,)),
+        ('last', 'arith_3_7', '448', (0.95,)),
+        ('last', 'top1', '448', (0.95,)),
+    ]
+    test_ids = {config_id(layer, pooling, scale, q)
+                for layer, pooling, scale, quantiles in test_specs for q in quantiles}
 
     test_frame = load_scope_table(args.audit_dir, 'test')
-    per_run_test, test_decisions = evaluate_configs(test_frame, test_specs, keep_decisions=frozen_ids)
-    per_run_test.to_csv(args.out_dir / 'test_per_run.csv', index=False)
-
-    test_totals = aggregate_split(per_run_test, 'test')
-    lattice_test = build_lattice_16(test_totals)
-    lattice_test.to_csv(args.out_dir / 'lattice_16_test_secondary.csv', index=False)
-
-    frozen_test = test_totals.loc[test_totals.config_id.isin(frozen_ids)].sort_values(['fn', 'fp']).reset_index(drop=True)
+    sub_frozen, test_decisions = evaluate_configs(test_frame, test_specs, keep_decisions=test_ids)
+    sub_frozen.to_csv(args.out_dir / 'test_per_run.csv', index=False)
+    frozen_test = aggregate_split(sub_frozen, 'test').sort_values('config_id').reset_index(drop=True)
     frozen_test.to_csv(args.out_dir / 'test_frozen_summary.csv', index=False)
 
-    # Per-shot 3-seed macro mean ± std (ddof=1 sample std AND ddof=0 population std) for frozen configs
-    sub_frozen = per_run_test.loc[per_run_test.config_id.isin(frozen_ids)]
+    # Aggregate category macro averages across the three fixed reference blocks.
     by_seed = sub_frozen.groupby(['config_id', 'shots', 'seed'], as_index=False)[['auc', 'ap', 'fpr', 'fnr']].mean()
     macro_rows = []
     for (cid, sh), g in by_seed.groupby(['config_id', 'shots']):
@@ -481,13 +467,13 @@ def main():
         small_recall=test_paired_pooled.small.eq(1),
     )
     for comp in comparators:
-        targets = [c for c in sorted(frozen_ids) if c != comp]
+        targets = [c for c in sorted(test_ids) if c != comp]
         test_ci_rows.extend(dict(shots='all', **r) for r in intervals(
             test_paired_pooled, 'path', comp, targets, metrics_pooled, rng))
     for sh, grp in test_paired.groupby('shots'):
         m_sh = dict(fpr=grp.label.eq(0), recall=grp.label.eq(1), small_recall=grp.small.eq(1))
         for comp in comparators:
-            targets = [c for c in sorted(frozen_ids) if c != comp]
+            targets = [c for c in sorted(test_ids) if c != comp]
             test_ci_rows.extend(dict(shots=str(int(sh)), **r) for r in intervals(
                 grp, 'path', comp, targets, m_sh, rng))
     pd.DataFrame(test_ci_rows).to_csv(args.out_dir / 'test_paired_intervals.csv', index=False)
