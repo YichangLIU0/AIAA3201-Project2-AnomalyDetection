@@ -98,17 +98,23 @@ def sample_rows(model, data, manifest, scope, plan):
 
 class CombinedBank:
     """Compute the exact nearest neighbor of every fixed reference block from shared products."""
-    def __init__(self, model, data, manifest, augment, cache_root):
-        refs = [r for seed in SEEDS for r in expected_references(manifest, 8, seed)]
-        cache_root.mkdir(parents=True, exist_ok=True)
-        stem = cache_root/f'{manifest["category"]}_{model.smaller_edge_size}'
-        grid_file = stem.with_suffix('.npz')
-        metadata = stem.with_suffix('.json')
+    def __init__(self, model, data, manifest, augment, cache_root, *, nested_draws=None):
+        if nested_draws is None:
+            refs = [r for seed in SEEDS for r in expected_references(manifest, 8, seed)]
+        else:
+            if len(nested_draws) != len(SEEDS) or any(
+                    len(draw) != max(SHOTS) or len(set(draw)) != len(draw) for draw in nested_draws):
+                raise ValueError('Expected one draw of distinct references per seed')
+            refs = [r for draw in nested_draws for r in draw]
+        if cache_root is not None:
+            cache_root.mkdir(parents=True, exist_ok=True)
+            stem = cache_root/f'{manifest["category"]}_{model.smaller_edge_size}'
+            grid_file, metadata = stem.with_suffix('.npz'), stem.with_suffix('.json')
         frozen = dict(refs=refs, source_hashes={s['path']:s['sha256'] for s in manifest['inventory']
                                               if s['path'] in refs}, weights=WEIGHTS,
                       indexes=[5,11], resolution=model.smaller_edge_size)
         offsets = [0]
-        if grid_file.exists() and metadata.exists() and read(metadata) == frozen:
+        if cache_root is not None and grid_file.exists() and metadata.exists() and read(metadata) == frozen:
             with np.load(grid_file, allow_pickle=False) as archive:
                 self.full = [archive['mid'], archive['last']]
                 offsets = archive['offsets'].tolist()
@@ -120,17 +126,21 @@ class CombinedBank:
                     tokens[index].append(views[index])
                 offsets.append(offsets[-1] + len(tokens[0][-1]))
             self.full = [dino.l2n(np.concatenate(parts)) for parts in tokens]
-            temporary = grid_file.with_suffix('.tmp.npz')
-            np.savez(temporary, mid=self.full[0], last=self.full[1], offsets=offsets)
-            temporary.replace(grid_file)
-            save_json(metadata, frozen)
+            if cache_root is not None:
+                temporary = grid_file.with_suffix('.tmp.npz')
+                np.savez(temporary, mid=self.full[0], last=self.full[1], offsets=offsets)
+                temporary.replace(grid_file)
+                save_json(metadata, frozen)
         self.ranges = []
         self.reference_ranges = []
         for shots, seed in GROUPS:
-            paths = expected_references(manifest, shots, seed)
-            i = refs.index(paths[0])
-            if paths != refs[i:i+shots]:
-                raise ValueError('Reference group does not form a contiguous block')
+            if nested_draws is None:
+                paths = expected_references(manifest, shots, seed)
+                i = refs.index(paths[0])
+                if paths != refs[i:i+shots]:
+                    raise ValueError('Reference group does not form a contiguous block')
+            else:
+                i = seed * max(SHOTS)
             self.ranges.append((offsets[i], offsets[i+shots]))
             self.reference_ranges.append((i, i + shots))
         self.offsets = offsets
