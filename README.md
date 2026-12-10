@@ -2,7 +2,7 @@
 
 项目维护者 [YichangLIU0](https://github.com/YichangLIU0)
 
-本项目以六类 VisA 工业图像为共同基准，在少量正常参考图下进行整图异常检测与像素定位。Part 3 的四模块模型在固定参考的 8-shot 对照中，将 Image AUROC 从 96.62% 提高到 98.01%，Pixel AP 从 48.64% 提高到 54.54%，同机平均推理时延从 251 ms 增至 655 ms。
+本项目以六类 VisA 工业图像为共同基准，在少量正常参考图下进行整图异常检测与像素定位。Part 3 的四模块模型在固定参考的 8-shot 冻结复验中，将 Image AUROC 从 96.62% 提高到 98.01%，Pixel AP 从 48.64% 提高到 54.54%，同机平均推理时延从 251 ms 增至 655 ms。
 
 [四档 shot 主结果](results/part3_combination_grid/test_macro_by_shot.csv) · [24 例误报与漏检四联图](results/part3_combination_grid/qualitative/panels/) · [三组随机参考与全 12 类补验](results/part3_frozen_supplements/README.md)
 
@@ -16,8 +16,8 @@
 | Part 2 · AnomalyDINO / AnomalyCLIP | 72 组 DINO 与 6 组 CLIP zero-shot，含逐图分数和困难样本面板 | [结果](results/part2_dino/PART2_REPORT.md) · [CLIP 汇总](results/part2_anomalyclip/summary/aggregate.json) · [运行](methods/part2/README.md) |
 | Part 2 · PatchCore / PaDiM 扩展对照 | 相同 8-shot 参考图、六类、三个 seed | [PatchCore 差异与案例](results/patchcore_comparison/模型差异分析.md) · [PatchCore 复现](results/patchcore_comparison/复现说明.md) · [PaDiM 结果](results/padim_8shot/) |
 | Part 3 · 双尺度 DINO | 448、672 和双尺度融合各 72 组，含配对、定位和计时分析 | [结果与限制](results/part3_dualscale/README.md) · [运行](methods/part3/run_dualscale.py) |
-| Part 3 · 全局与相邻 Patch 分数加权融合（3∶7） | 全 12 类 1/2/4/8-shot，含最高三个相邻对、PCB 对齐、留出正常图与六类正式复验 | [全量对照](results/part3_top3_pairs_visa12_all_shots/README.md) · [训练侧选型](results/part3_fusion_train_validation/README.md) · [六类正式复验](results/part3_joint37_formal_audit/报告.md) |
-| Part 3 · 四模块完整组合（L6+L12 + 3/7 + 双尺度 + P92.5） | 独立 DEV/CHECK 验证、360 组融合算子与 $2^4$ 组合格、72 组官方复验、原尺寸 Pixel AP/AUPRO、效率拆解与 24 例分类四联图 | [组合网格与合规补验](results/part3_combination_grid/README.md) · [补验报告](results/part3_full_stack_audit/报告.md) · [复现说明](results/part3_full_stack_audit/复现.md) |
+| Part 3 · 全局与相邻 Patch 分数加权融合（3∶7） | 训练侧留出正常图与合成缺陷选型，配置冻结后复验六类 1/2/4/8-shot | [训练侧选型](results/part3_fusion_train_validation/README.md) · [六类冻结复验](results/part3_joint37_formal_audit/报告.md) |
+| Part 3 · 四模块完整组合（L6+L12 + 3/7 + 双尺度 + P92.5） | 独立 DEV/CHECK 验证、360 组融合算子与 $2^4$ 组合格、72 组官方复验、原尺寸 Pixel AP/AUPRO、效率拆解与 24 例分类四联图 | [训练侧组合网格与冻结复验](results/part3_combination_grid/README.md) · [补验报告](results/part3_full_stack_audit/报告.md) · [复现说明](results/part3_full_stack_audit/复现.md) |
 | Part 3 · 选择性预测（F） | Template、ECC、AE 共 162 组，含风险–覆盖率曲线和人工复核成本 | [方法](methods/part3/README.md) · [Template](results/part3_f_template/选择性预测结果与限制.md) · [ECC](results/part3_f_ecc/选择性预测结果与限制.md) · [AE](results/part3_f_ae/选择性预测结果与限制.md) |
 | Part 3 · 合成缺陷（C） | 已准备两种生成器、变化掩码、轻量头和六类训练图示例 | [准备记录](results/part3_c_preparation/说明.md) · [DINO 特征接口](methods/part2/dino_interface.py) |
 | 补充对照 · 随机参考、匹配输入几何与额外六类 | 六类的三组随机参考对照、DINO/CLIP 的 518×518 输入几何对照，以及其余六类的四档 shot 评估 | [补验结果与复现](results/part3_frozen_supplements/README.md) |
@@ -39,6 +39,8 @@
 | 四模块完整组合（L6+L12 + 3/7 + 双尺度，P92.5） | 8-shot | 0.9801 | 0.9859 | 14.67% | 4.39% |
 
 ECC 和双尺度融合在各自对照中减少漏报，同时增加误报。双尺度还增加推理耗时，计时范围及样本量见双尺度报告。AE 与 few-shot 方法的训练预算不同，CPU 与 GPU 耗时应结合各自设备和计时范围解读。CLIP 使用上游在 MVTec AD 测试集上训练的提示权重，并用 VisA 正常图做阈值校准。F 的 REVIEW 计为人工复核，原始检测器分数保持不变。
+
+3/7 与四模块工作点由训练侧 DEV 验证确定，CHECK 用于复核，每类报警阈值由正常校准图计算。早期方法探索曾参考 VisA 官方测试结果。这里保留的官方指标是冻结配置在既有划分上的复验，适用范围见[冻结协议](results/part3_full_stack_audit/protocol.md)。
 
 ## 复现
 
@@ -77,6 +79,6 @@ python methods/part3/run_dualscale.py --categories candle --shots 1 --seeds 0 --
 
 [四模块复现说明](results/part3_full_stack_audit/复现.md)提供特征提取、评分、像素指标和案例生成的执行顺序。[补充实验复现说明](results/part3_frozen_supplements/README.md)提供冻结的参考清单、逐运行指标与随机抽样、匹配几何和额外类别的运行命令。
 
-数据与固定实现的来源、版本及许可证见 [上游来源](shared_protocol/upstream/sources.json)。旧报告、旧 Demo 与旧协议结果见 [旧版归档说明](ARCHIVE.md)。
+数据与固定实现的来源、版本及许可证见 [上游来源](shared_protocol/upstream/sources.json)。提交范围与历史实验说明见[实验记录说明](ARCHIVE.md)。
 
 AI assistance was used in implementation, validation, and documentation. Project members must inspect the work and follow course disclosure requirements.

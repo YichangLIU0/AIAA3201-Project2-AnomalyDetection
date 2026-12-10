@@ -10,8 +10,8 @@ import pandas as pd
 import torch
 from threadpoolctl import threadpool_limits
 
-from extend_pooling_visa12 import dino
 from run_oneshot_pooling import CATEGORIES, ROOT, SEEDS, local_scores, normal_threshold, read
+from methods.part2 import run_dino_official as dino
 from shared_protocol.protocol import OFFICIAL_SPLIT_SHA256, SHOTS, official_references, save_json, sha256
 
 
@@ -25,8 +25,7 @@ COUNTS = ['normal_count', 'defect_count', 'small_count', 'fp', 'fn', 'small_fn']
 
 
 def build_plan(split):
-    earlier = read(ROOT/'results/part3_calibration100_20261204_093248/calibration_split.json')['categories']
-    holdout = ROOT/'results/part3_oneshot_pooling_holdout_p95'
+    normal_exclusions = read(ROOT/'results/part3_fusion_train_validation/normal_exclusions.json')
     rng = random.Random(SPLIT_SEED)
     plan = {}
     for category in CATEGORIES:
@@ -38,8 +37,9 @@ def build_plan(split):
         refs = [official_references(pool, 1, seed)[0] for seed in SEEDS]
         other_refs = {path for shots in SHOTS for seed in SEEDS
                       for path in official_references(pool, shots, seed)}
-        excluded_names = {Path(path).name for path in earlier[category]['extended']}
-        excluded_paths = set(pd.read_csv(holdout/f'{category}_holdout.csv', usecols=['path']).path)
+        earlier = normal_exclusions[category]
+        excluded_names = {Path(path).name for path in earlier['extended_calibration']}
+        excluded_paths = set(earlier['normal_holdout'])
         eligible = [path for path in pool if path not in other_refs and path not in excluded_paths
                     and Path(path).name not in excluded_names]
         validation = sorted(rng.sample(eligible, VALIDATION_PER_CLASS))
