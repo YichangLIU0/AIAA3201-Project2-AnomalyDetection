@@ -1,0 +1,70 @@
+HASH candle: 900 normal training sources
+HASH capsules: 542 normal training sources
+HASH cashew: 450 normal training sources
+HASH chewinggum: 453 normal training sources
+HASH fryum: 450 normal training sources
+HASH pipe_fryum: 450 normal training sources
+RUN dev on NVIDIA GeForce RTX 4060 Laptop GPU
+E:\HKUST(GZ)\study\26 fall\Introduction to Computer Vision\CV project\tmp\part3_layer_ablation_upstream_6e9e441\third_party\dinov2\dinov2\layers\swiglu_ffn.py:45: UserWarning: xFormers is disabled (SwiGLU)
+  warnings.warn("xFormers is disabled (SwiGLU)")
+E:\HKUST(GZ)\study\26 fall\Introduction to Computer Vision\CV project\tmp\part3_layer_ablation_upstream_6e9e441\third_party\dinov2\dinov2\layers\swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+E:\HKUST(GZ)\study\26 fall\Introduction to Computer Vision\CV project\tmp\part3_layer_ablation_upstream_6e9e441\third_party\dinov2\dinov2\layers\attention.py:29: UserWarning: xFormers is disabled (Attention)
+  warnings.warn("xFormers is disabled (Attention)")
+E:\HKUST(GZ)\study\26 fall\Introduction to Computer Vision\CV project\tmp\part3_layer_ablation_upstream_6e9e441\third_party\dinov2\dinov2\layers\attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+E:\HKUST(GZ)\study\26 fall\Introduction to Computer Vision\CV project\tmp\part3_layer_ablation_upstream_6e9e441\third_party\dinov2\dinov2\layers\block.py:35: UserWarning: xFormers is disabled (Block)
+  warnings.warn("xFormers is disabled (Block)")
+E:\HKUST(GZ)\study\26 fall\Introduction to Computer Vision\CV project\tmp\part3_layer_ablation_upstream_6e9e441\third_party\dinov2\dinov2\layers\block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+development candle: 24 references, 68 queries ready
+development candle L6: exhaustive cosine retrieval 1.1s | peak allocated 619 MiB
+development candle L12: exhaustive cosine retrieval 1.0s | peak allocated 619 MiB
+development capsules: 24 references, 68 queries ready
+development capsules L6: exhaustive cosine retrieval 1.9s | peak allocated 814 MiB
+development capsules L12: exhaustive cosine retrieval 1.9s | peak allocated 814 MiB
+development cashew: 24 references, 68 queries ready
+development cashew L6: exhaustive cosine retrieval 0.6s | peak allocated 603 MiB
+development cashew L12: exhaustive cosine retrieval 0.6s | peak allocated 603 MiB
+development chewinggum: 24 references, 68 queries ready
+development chewinggum L6: exhaustive cosine retrieval 0.8s | peak allocated 663 MiB
+development chewinggum L12: exhaustive cosine retrieval 0.7s | peak allocated 663 MiB
+development fryum: 24 references, 68 queries ready
+development fryum L6: exhaustive cosine retrieval 1.0s | peak allocated 813 MiB
+development fryum L12: exhaustive cosine retrieval 1.0s | peak allocated 813 MiB
+development pipe_fryum: 24 references, 68 queries ready
+development pipe_fryum L6: exhaustive cosine retrieval 0.7s | peak allocated 633 MiB
+development pipe_fryum L12: exhaustive cosine retrieval 0.7s | peak allocated 633 MiB
+REPRODUCTION compare new scores against archived DEV and published grid
+    configuration  new_fp  new_fn  new_small_fn  archive_fp  archive_fn  archive_small_fn  new_image_auroc  archive_image_auroc  new_image_ap  archive_image_ap  max_abs_score_difference  max_abs_threshold_difference  mismatched_decisions  mismatch_changed_pixels  mismatch_placement  published_grid_replays  passed
+         L12 only     223     225           151         223         225               151         0.947145             0.947145      0.954892          0.954892                  0.000003                      0.000003                     0                        0                   0                    True    True
+Arithmetic L6+L12     219     197           134         219         197               134         0.948254             0.948254      0.954663          0.954663                  0.000003                      0.000002                     0                        0                   0                    True    True
+ Geometric L6+L12     219     205           139         219         205               139         0.947627             0.947627      0.954124          0.954124                  0.000003                      0.000002                     0                        0                   0                    True    True
+development candle: 24 references, 68 queries ready
+development candle L3: exhaustive cosine retrieval 1.1s | peak allocated 619 MiB
+development candle L9: exhaustive cosine retrieval 1.0s | peak allocated 619 MiB
+development capsules: 24 references, 68 queries ready
+development capsules L3: exhaustive cosine retrieval 1.9s | peak allocated 814 MiB
+development capsules L9: exhaustive cosine retrieval 1.9s | peak allocated 814 MiB
+development cashew: 24 references, 68 queries ready
+development cashew L3: exhaustive cosine retrieval 0.6s | peak allocated 603 MiB
+development cashew L9: exhaustive cosine retrieval 0.6s | peak allocated 603 MiB
+development chewinggum: 24 references, 68 queries ready
+development chewinggum L3: exhaustive cosine retrieval 0.8s | peak allocated 663 MiB
+development chewinggum L9: exhaustive cosine retrieval 0.8s | peak allocated 663 MiB
+development fryum: 24 references, 68 queries ready
+development fryum L3: exhaustive cosine retrieval 1.1s | peak allocated 813 MiB
+development fryum L9: exhaustive cosine retrieval 1.0s | peak allocated 813 MiB
+development pipe_fryum: 24 references, 68 queries ready
+development pipe_fryum L3: exhaustive cosine retrieval 0.7s | peak allocated 633 MiB
+development pipe_fryum L9: exhaustive cosine retrieval 0.7s | peak allocated 633 MiB
+    configuration  normal_n  anomaly_n  small_n   tn  fp   tp  fn  small_fn  image_auroc  image_ap      fpr      fnr  small_fnr  accuracy   recall  precision       f1  dev_admissible  dev_selected
+          L3 only      1728       1728      864 1620 108  802 926       568     0.796176  0.818036 0.062500 0.535880   0.657407  0.700810 0.464120   0.881319 0.608036           False         False
+          L6 only      1728       1728      864 1500 228 1373 355       218     0.903284  0.912099 0.131944 0.205440   0.252315  0.831308 0.794560   0.857589 0.824872           False         False
+          L9 only      1728       1728      864 1527 201 1441 287       186     0.945722  0.953399 0.116319 0.166088   0.215278  0.858796 0.833912   0.877588 0.855193           False         False
+         L12 only      1728       1728      864 1505 223 1503 225       151     0.947145  0.954892 0.129051 0.130208   0.174769  0.870370 0.869792   0.870800 0.870295            True         False
+Arithmetic L3+L12      1728       1728      864 1516 212 1498 230       148     0.946325  0.954870 0.122685 0.133102   0.171296  0.872106 0.866898   0.876023 0.871437            True         False
+Arithmetic L6+L12      1728       1728      864 1509 219 1531 197       134     0.948254  0.954663 0.126736 0.114005   0.155093  0.879630 0.885995   0.874857 0.880391            True          True
+Arithmetic L9+L12      1728       1728      864 1514 214 1502 226       154     0.952474  0.959189 0.123843 0.130787   0.178241  0.872685 0.869213   0.875291 0.872242           False         False
+ Geometric L6+L12      1728       1728      864 1509 219 1523 205       139     0.947627  0.954124 0.126736 0.118634   0.160880  0.877315 0.881366   0.874282 0.877810            True         False
+COMPLETED dev: frozen DEV winner Arithmetic L6+L12

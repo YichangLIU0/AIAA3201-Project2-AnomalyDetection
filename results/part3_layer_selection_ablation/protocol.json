@@ -1,0 +1,88 @@
+{
+  "source_checkout": "6e9e44179a1447d4fcb7821b5cb3a54b92e94e5f",
+  "model": "Frozen DINOv2 ViT-S/14",
+  "checkpoint_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "dinov2_commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+  "anomalydino_commit": "b9d1c2648e3a5247437d4d953d907a8f3d994457",
+  "resolution_short_edge": 448,
+  "feature_layer_indices": [
+    2,
+    5,
+    8,
+    11
+  ],
+  "query_foreground": "Shared L12 PCA, threshold 10, adaptive masking, NumPy seed 0 per category and phase",
+  "reference_foreground": "Unmasked, 8 rotations, official reference blocks",
+  "nn": "Independent float32 unit-normalized banks, exhaustive cosine 1-NN, background distances zero",
+  "fusion": "Pointwise equal-weight arithmetic or geometric distance-map fusion before pooling",
+  "score": "Upstream top-1% mean using floor, including zeroed background",
+  "calibration": "Linear P95 on the same 20 normals for each category/shot/reference block/config, NG strictly above P95",
+  "configurations": {
+    "L3 only": [
+      3
+    ],
+    "L6 only": [
+      6
+    ],
+    "L9 only": [
+      9
+    ],
+    "L12 only": [
+      12
+    ],
+    "Arithmetic L3+L12": [
+      3,
+      12
+    ],
+    "Arithmetic L6+L12": [
+      6,
+      12
+    ],
+    "Arithmetic L9+L12": [
+      9,
+      12
+    ],
+    "Geometric L6+L12": [
+      6,
+      12
+    ]
+  },
+  "configuration_order": [
+    "L3 only",
+    "L6 only",
+    "L9 only",
+    "L12 only",
+    "Arithmetic L3+L12",
+    "Arithmetic L6+L12",
+    "Arithmetic L9+L12",
+    "Geometric L6+L12"
+  ],
+  "baseline": "L12 only",
+  "selection": "DEV pooled FP <= baseline FP and small_FN <= baseline small_FN, then minimize FN",
+  "tie_break": [
+    "lower FP",
+    "lower small_FN",
+    "declared configuration order"
+  ],
+  "check_scope": "All eight frozen DEV candidates evaluated once on CHECK2; DEV winner versus L12 is primary",
+  "check_does_not_reselect": true,
+  "independence_scope": "Disjoint from known VisA-six DINO/Part 3 development, holdout, references and calibration. Part 1 full-pool AE training used the normal pool in a separate detector.",
+  "check2_sources_per_category": 24,
+  "check2_order_key": "SHA256(layer-check2-20261210:<path>)",
+  "check2_synthetic_rng_seed": 20261210,
+  "dev_synthetic_rng_seed": 20261209,
+  "synthetic_variants": [
+    "tone_small",
+    "tone_large",
+    "texture_small",
+    "texture_large"
+  ],
+  "small": "Changed area less than four 448-scale patch-equivalents; two of four variants",
+  "metrics": "Counts summed across blocks; AUROC/AP macro-averaged across category-shot-block cells",
+  "reproduction_gate": {
+    "score_max_abs": 5e-05,
+    "macro_metric_abs": 0.0001,
+    "require_same_defect_metadata": true,
+    "require_same_decisions": true
+  }
+}

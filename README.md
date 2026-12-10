@@ -18,6 +18,7 @@
 | Part 3 · 双尺度 DINO | 448、672 和双尺度融合各 72 组，含配对、定位和计时分析 | [结果与限制](results/part3_dualscale/README.md) · [运行](methods/part3/run_dualscale.py) |
 | Part 3 · 全局与相邻 Patch 分数加权融合（3∶7） | 训练侧留出正常图与合成缺陷选型，配置冻结后复验六类 1/2/4/8-shot | [训练侧选型](results/part3_fusion_train_validation/README.md) · [六类冻结复验](results/part3_joint37_formal_audit/报告.md) |
 | Part 3 · 四模块完整组合（L6+L12 + 3/7 + 双尺度 + P92.5） | 独立 DEV/CHECK 验证、360 组融合算子与 $2^4$ 组合格、72 组官方复验、原尺寸 Pixel AP/AUPRO、效率拆解与 24 例分类四联图 | [训练侧组合网格与冻结复验](results/part3_combination_grid/README.md) · [补验报告](results/part3_full_stack_audit/报告.md) · [复现说明](results/part3_full_stack_audit/复现.md) |
+| Part 3 · 层选择（L3/L6/L9/L12） | 八种配置的 DEV 对照和 CHECK2 冻结复核 | [实验、复现与核对](results/part3_layer_selection_ablation/README.md) · [DEV 汇总](results/part3_layer_selection_ablation/dev_summary.csv) · [CHECK2 汇总](results/part3_layer_selection_ablation/check2_summary.csv) |
 | Part 3 · 选择性预测（F） | Template、ECC、AE 共 162 组，含风险–覆盖率曲线和人工复核成本 | [方法](methods/part3/README.md) · [Template](results/part3_f_template/选择性预测结果与限制.md) · [ECC](results/part3_f_ecc/选择性预测结果与限制.md) · [AE](results/part3_f_ae/选择性预测结果与限制.md) |
 | Part 3 · 合成缺陷（C） | 已准备两种生成器、变化掩码、轻量头和六类训练图示例 | [准备记录](results/part3_c_preparation/说明.md) · [DINO 特征接口](methods/part2/dino_interface.py) |
 | 补充对照 · 随机参考、匹配输入几何与额外六类 | 六类的三组随机参考对照、DINO/CLIP 的 518×518 输入几何对照，以及其余六类的四档 shot 评估 | [补验结果与复现](results/part3_frozen_supplements/README.md) |
