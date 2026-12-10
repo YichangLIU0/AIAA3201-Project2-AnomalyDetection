@@ -129,18 +129,10 @@
 
 ---
 
-## 六、复现命令（本地）
+## 六、复现命令
+
+[四模块复现说明](../part3_full_stack_audit/复现.md)提供生成 patch 距离图、原尺寸指标、效率拆解与案例的完整命令。仓库已保存验证集和测试集分数，可直接重算组合网格、配对区间和图像级指标：
 
 ```powershell
-# 1. DINO 四模块 360 组全因子融合网格 + 96 组四模块网格 + 2^4=16 子集格 + DEV/CHECK/TEST 统计
-python -u methods/part3/run_dino_combination_grid.py
-
-# 2. 72 组原尺寸必做像素指标 (Pixel AUROC, Pixel AP, AUPRO@0.30)
-& '..\AIAA3201_Project2_AnomalyDetection\.venv\Scripts\python.exe' -u methods/part3/evaluate_full_fusion_pixel_mandatory.py --assets ..\AIAA3201_Project2_AnomalyDetection --workers 4
-
-# 3. 1/2/4/8-shot 同机 GPU 效率四项拆解 (特征耗时、打分耗时、峰值显存、记忆库大小)
-& '..\AIAA3201_Project2_AnomalyDetection\.venv\Scripts\python.exe' -u methods/part3/benchmark_efficiency_breakdown.py --assets ..\AIAA3201_Project2_AnomalyDetection
-
-# 4. 24 例分类 FP/FN 四联图与原因表生成
-& '..\AIAA3201_Project2_AnomalyDetection\.venv\Scripts\python.exe' -u methods/part3/generate_qualitative_audit.py --assets ..\AIAA3201_Project2_AnomalyDetection
+python methods/part3/run_dino_combination_grid.py --audit-dir results/part3_full_stack_audit --out-dir outputs/reproduce/combination_grid
 ```

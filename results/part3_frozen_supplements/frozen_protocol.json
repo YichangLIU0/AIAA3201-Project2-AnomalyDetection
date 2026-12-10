@@ -1,0 +1,769 @@
+{
+  "official_split_sha256": "a48557e6033318cb90556f706196bc9d247a776a23ea51aecee5a80dd0332995",
+  "prior_dev_selection_sha256": "6bc509f21f0ed48437450e4ae45ffe775881d91528511feaa555800d0a7026b0",
+  "reference_seeds": [
+    2026120601,
+    2026120602,
+    2026120603
+  ],
+  "randomization": "Python random.Random(\"visa-reference:<category>:<seed>\").sample(sorted(pool), 8); 1/2/4/8-shot prefixes; independent draws; reuse paired references between methods",
+  "part2": {
+    "scales": [
+      448
+    ],
+    "layers": [
+      12
+    ],
+    "pooling": "top-1%",
+    "final_quantile": 0.95
+  },
+  "full": {
+    "scales": [
+      448,
+      672
+    ],
+    "layers": [
+      6,
+      12
+    ],
+    "layer_fusion": "arithmetic mean",
+    "pooling": [
+      0.3,
+      0.7
+    ],
+    "pooling_normalization_quantile": 0.95,
+    "scale_fusion": "equal mean after P95 normalization",
+    "final_quantile": 0.925
+  },
+  "geometry": {
+    "size": 518,
+    "resize": "PIL bicubic square, model-specific normalization",
+    "dino": "Part 2 with pinned random references",
+    "clip": "upstream frozen zero-shot",
+    "clip_revision": "3911738c0867544f545a076ad78f3f11d9ecbfdf",
+    "clip_backbone_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+    "clip_checkpoint_sha256": "415c5dcb52668b8c33fb9c1a351c686d632b919df5b384d63fa9ce7a2338ced4",
+    "clip_calibration_quantile": 0.95
+  },
+  "metrics": [
+    "image_auroc",
+    "image_ap",
+    "fp",
+    "fn",
+    "small_fn",
+    "pixel_auroc",
+    "pixel_ap",
+    "aupro_03"
+  ],
+  "summary": "All configurations, per-category and per-shot; category macro mean and sample SD across draws. Report both existing and matched geometry. No selection on CHECK or on any test scores.",
+  "categories": {
+    "candle": {
+      "calibration": [
+        "candle/train/good/0000.JPG",
+        "candle/train/good/0001.JPG",
+        "candle/train/good/0002.JPG",
+        "candle/train/good/0003.JPG",
+        "candle/train/good/0004.JPG",
+        "candle/train/good/0005.JPG",
+        "candle/train/good/0006.JPG",
+        "candle/train/good/0007.JPG",
+        "candle/train/good/0008.JPG",
+        "candle/train/good/0009.JPG",
+        "candle/train/good/0010.JPG",
+        "candle/train/good/0012.JPG",
+        "candle/train/good/0014.JPG",
+        "candle/train/good/0015.JPG",
+        "candle/train/good/0017.JPG",
+        "candle/train/good/0018.JPG",
+        "candle/train/good/0019.JPG",
+        "candle/train/good/0020.JPG",
+        "candle/train/good/0021.JPG",
+        "candle/train/good/0022.JPG"
+      ],
+      "draws": [
+        [
+          "candle/train/good/0037.JPG",
+          "candle/train/good/0852.JPG",
+          "candle/train/good/0828.JPG",
+          "candle/train/good/0433.JPG",
+          "candle/train/good/0899.JPG",
+          "candle/train/good/0106.JPG",
+          "candle/train/good/0143.JPG",
+          "candle/train/good/0104.JPG"
+        ],
+        [
+          "candle/train/good/0291.JPG",
+          "candle/train/good/0851.JPG",
+          "candle/train/good/0676.JPG",
+          "candle/train/good/0553.JPG",
+          "candle/train/good/0895.JPG",
+          "candle/train/good/0678.JPG",
+          "candle/train/good/0357.JPG",
+          "candle/train/good/0589.JPG"
+        ],
+        [
+          "candle/train/good/0606.JPG",
+          "candle/train/good/0060.JPG",
+          "candle/train/good/0300.JPG",
+          "candle/train/good/0555.JPG",
+          "candle/train/good/0532.JPG",
+          "candle/train/good/0744.JPG",
+          "candle/train/good/0538.JPG",
+          "candle/train/good/0364.JPG"
+        ]
+      ],
+      "normal_pool_size": 880,
+      "test_count": 200,
+      "manifest_sha256": "8023d6e0d09144dc5488a41431bcb6fc9e9e7c08acf227afc9333f238a6250ef"
+    },
+    "capsules": {
+      "calibration": [
+        "capsules/train/good/000.JPG",
+        "capsules/train/good/001.JPG",
+        "capsules/train/good/002.JPG",
+        "capsules/train/good/003.JPG",
+        "capsules/train/good/004.JPG",
+        "capsules/train/good/005.JPG",
+        "capsules/train/good/006.JPG",
+        "capsules/train/good/007.JPG",
+        "capsules/train/good/008.JPG",
+        "capsules/train/good/009.JPG",
+        "capsules/train/good/010.JPG",
+        "capsules/train/good/012.JPG",
+        "capsules/train/good/014.JPG",
+        "capsules/train/good/015.JPG",
+        "capsules/train/good/017.JPG",
+        "capsules/train/good/018.JPG",
+        "capsules/train/good/019.JPG",
+        "capsules/train/good/020.JPG",
+        "capsules/train/good/021.JPG",
+        "capsules/train/good/022.JPG"
+      ],
+      "draws": [
+        [
+          "capsules/train/good/330.JPG",
+          "capsules/train/good/533.JPG",
+          "capsules/train/good/136.JPG",
+          "capsules/train/good/422.JPG",
+          "capsules/train/good/228.JPG",
+          "capsules/train/good/578.JPG",
+          "capsules/train/good/246.JPG",
+          "capsules/train/good/200.JPG"
+        ],
+        [
+          "capsules/train/good/529.JPG",
+          "capsules/train/good/593.JPG",
+          "capsules/train/good/517.JPG",
+          "capsules/train/good/038.JPG",
+          "capsules/train/good/528.JPG",
+          "capsules/train/good/596.JPG",
+          "capsules/train/good/536.JPG",
+          "capsules/train/good/432.JPG"
+        ],
+        [
+          "capsules/train/good/500.JPG",
+          "capsules/train/good/560.JPG",
+          "capsules/train/good/071.JPG",
+          "capsules/train/good/477.JPG",
+          "capsules/train/good/367.JPG",
+          "capsules/train/good/145.JPG",
+          "capsules/train/good/216.JPG",
+          "capsules/train/good/073.JPG"
+        ]
+      ],
+      "normal_pool_size": 522,
+      "test_count": 160,
+      "manifest_sha256": "50126f21494983957289e040792a239ef001ac6ecb52833c991fae19edb2081f"
+    },
+    "cashew": {
+      "calibration": [
+        "cashew/train/good/000.JPG",
+        "cashew/train/good/001.JPG",
+        "cashew/train/good/002.JPG",
+        "cashew/train/good/003.JPG",
+        "cashew/train/good/004.JPG",
+        "cashew/train/good/005.JPG",
+        "cashew/train/good/007.JPG",
+        "cashew/train/good/008.JPG",
+        "cashew/train/good/009.JPG",
+        "cashew/train/good/010.JPG",
+        "cashew/train/good/011.JPG",
+        "cashew/train/good/014.JPG",
+        "cashew/train/good/015.JPG",
+        "cashew/train/good/016.JPG",
+        "cashew/train/good/017.JPG",
+        "cashew/train/good/018.JPG",
+        "cashew/train/good/019.JPG",
+        "cashew/train/good/020.JPG",
+        "cashew/train/good/021.JPG",
+        "cashew/train/good/022.JPG"
+      ],
+      "draws": [
+        [
+          "cashew/train/good/068.JPG",
+          "cashew/train/good/277.JPG",
+          "cashew/train/good/418.JPG",
+          "cashew/train/good/182.JPG",
+          "cashew/train/good/212.JPG",
+          "cashew/train/good/472.JPG",
+          "cashew/train/good/242.JPG",
+          "cashew/train/good/261.JPG"
+        ],
+        [
+          "cashew/train/good/317.JPG",
+          "cashew/train/good/494.JPG",
+          "cashew/train/good/478.JPG",
+          "cashew/train/good/393.JPG",
+          "cashew/train/good/281.JPG",
+          "cashew/train/good/035.JPG",
+          "cashew/train/good/477.JPG",
+          "cashew/train/good/416.JPG"
+        ],
+        [
+          "cashew/train/good/114.JPG",
+          "cashew/train/good/029.JPG",
+          "cashew/train/good/039.JPG",
+          "cashew/train/good/396.JPG",
+          "cashew/train/good/067.JPG",
+          "cashew/train/good/423.JPG",
+          "cashew/train/good/305.JPG",
+          "cashew/train/good/321.JPG"
+        ]
+      ],
+      "normal_pool_size": 430,
+      "test_count": 150,
+      "manifest_sha256": "53892237076faf0a6294a17065f0d1c07065a0c8cef1a2ca08d2c3f14e661033"
+    },
+    "chewinggum": {
+      "calibration": [
+        "chewinggum/train/good/000.JPG",
+        "chewinggum/train/good/001.JPG",
+        "chewinggum/train/good/002.JPG",
+        "chewinggum/train/good/003.JPG",
+        "chewinggum/train/good/004.JPG",
+        "chewinggum/train/good/005.JPG",
+        "chewinggum/train/good/007.JPG",
+        "chewinggum/train/good/008.JPG",
+        "chewinggum/train/good/009.JPG",
+        "chewinggum/train/good/010.JPG",
+        "chewinggum/train/good/011.JPG",
+        "chewinggum/train/good/014.JPG",
+        "chewinggum/train/good/015.JPG",
+        "chewinggum/train/good/016.JPG",
+        "chewinggum/train/good/017.JPG",
+        "chewinggum/train/good/018.JPG",
+        "chewinggum/train/good/019.JPG",
+        "chewinggum/train/good/020.JPG",
+        "chewinggum/train/good/021.JPG",
+        "chewinggum/train/good/022.JPG"
+      ],
+      "draws": [
+        [
+          "chewinggum/train/good/500.JPG",
+          "chewinggum/train/good/379.JPG",
+          "chewinggum/train/good/316.JPG",
+          "chewinggum/train/good/314.JPG",
+          "chewinggum/train/good/205.JPG",
+          "chewinggum/train/good/023.JPG",
+          "chewinggum/train/good/295.JPG",
+          "chewinggum/train/good/209.JPG"
+        ],
+        [
+          "chewinggum/train/good/236.JPG",
+          "chewinggum/train/good/295.JPG",
+          "chewinggum/train/good/199.JPG",
+          "chewinggum/train/good/192.JPG",
+          "chewinggum/train/good/374.JPG",
+          "chewinggum/train/good/099.JPG",
+          "chewinggum/train/good/299.JPG",
+          "chewinggum/train/good/024.JPG"
+        ],
+        [
+          "chewinggum/train/good/348.JPG",
+          "chewinggum/train/good/233.JPG",
+          "chewinggum/train/good/320.JPG",
+          "chewinggum/train/good/357.JPG",
+          "chewinggum/train/good/082.JPG",
+          "chewinggum/train/good/226.JPG",
+          "chewinggum/train/good/119.JPG",
+          "chewinggum/train/good/038.JPG"
+        ]
+      ],
+      "normal_pool_size": 433,
+      "test_count": 150,
+      "manifest_sha256": "daaf7d9415607fa40eeca166b0fd0be8e43ac242eb24c7af8ea93428ec7fdb0c"
+    },
+    "fryum": {
+      "calibration": [
+        "fryum/train/good/000.JPG",
+        "fryum/train/good/001.JPG",
+        "fryum/train/good/002.JPG",
+        "fryum/train/good/003.JPG",
+        "fryum/train/good/004.JPG",
+        "fryum/train/good/005.JPG",
+        "fryum/train/good/007.JPG",
+        "fryum/train/good/008.JPG",
+        "fryum/train/good/009.JPG",
+        "fryum/train/good/010.JPG",
+        "fryum/train/good/011.JPG",
+        "fryum/train/good/014.JPG",
+        "fryum/train/good/015.JPG",
+        "fryum/train/good/016.JPG",
+        "fryum/train/good/017.JPG",
+        "fryum/train/good/018.JPG",
+        "fryum/train/good/019.JPG",
+        "fryum/train/good/020.JPG",
+        "fryum/train/good/021.JPG",
+        "fryum/train/good/022.JPG"
+      ],
+      "draws": [
+        [
+          "fryum/train/good/358.JPG",
+          "fryum/train/good/319.JPG",
+          "fryum/train/good/185.JPG",
+          "fryum/train/good/186.JPG",
+          "fryum/train/good/224.JPG",
+          "fryum/train/good/172.JPG",
+          "fryum/train/good/171.JPG",
+          "fryum/train/good/258.JPG"
+        ],
+        [
+          "fryum/train/good/493.JPG",
+          "fryum/train/good/261.JPG",
+          "fryum/train/good/029.JPG",
+          "fryum/train/good/385.JPG",
+          "fryum/train/good/127.JPG",
+          "fryum/train/good/265.JPG",
+          "fryum/train/good/067.JPG",
+          "fryum/train/good/161.JPG"
+        ],
+        [
+          "fryum/train/good/207.JPG",
+          "fryum/train/good/419.JPG",
+          "fryum/train/good/248.JPG",
+          "fryum/train/good/188.JPG",
+          "fryum/train/good/282.JPG",
+          "fryum/train/good/295.JPG",
+          "fryum/train/good/174.JPG",
+          "fryum/train/good/223.JPG"
+        ]
+      ],
+      "normal_pool_size": 430,
+      "test_count": 150,
+      "manifest_sha256": "b5e05060d96d4b7d07c69a4763cc7000bceac64078b4d54b536630db3cc64ad8"
+    },
+    "pipe_fryum": {
+      "calibration": [
+        "pipe_fryum/train/good/000.JPG",
+        "pipe_fryum/train/good/001.JPG",
+        "pipe_fryum/train/good/002.JPG",
+        "pipe_fryum/train/good/003.JPG",
+        "pipe_fryum/train/good/004.JPG",
+        "pipe_fryum/train/good/005.JPG",
+        "pipe_fryum/train/good/007.JPG",
+        "pipe_fryum/train/good/008.JPG",
+        "pipe_fryum/train/good/009.JPG",
+        "pipe_fryum/train/good/010.JPG",
+        "pipe_fryum/train/good/011.JPG",
+        "pipe_fryum/train/good/014.JPG",
+        "pipe_fryum/train/good/015.JPG",
+        "pipe_fryum/train/good/016.JPG",
+        "pipe_fryum/train/good/017.JPG",
+        "pipe_fryum/train/good/018.JPG",
+        "pipe_fryum/train/good/019.JPG",
+        "pipe_fryum/train/good/020.JPG",
+        "pipe_fryum/train/good/021.JPG",
+        "pipe_fryum/train/good/022.JPG"
+      ],
+      "draws": [
+        [
+          "pipe_fryum/train/good/265.JPG",
+          "pipe_fryum/train/good/258.JPG",
+          "pipe_fryum/train/good/271.JPG",
+          "pipe_fryum/train/good/330.JPG",
+          "pipe_fryum/train/good/123.JPG",
+          "pipe_fryum/train/good/237.JPG",
+          "pipe_fryum/train/good/029.JPG",
+          "pipe_fryum/train/good/101.JPG"
+        ],
+        [
+          "pipe_fryum/train/good/211.JPG",
+          "pipe_fryum/train/good/335.JPG",
+          "pipe_fryum/train/good/159.JPG",
+          "pipe_fryum/train/good/485.JPG",
+          "pipe_fryum/train/good/406.JPG",
+          "pipe_fryum/train/good/489.JPG",
+          "pipe_fryum/train/good/116.JPG",
+          "pipe_fryum/train/good/184.JPG"
+        ],
+        [
+          "pipe_fryum/train/good/489.JPG",
+          "pipe_fryum/train/good/445.JPG",
+          "pipe_fryum/train/good/191.JPG",
+          "pipe_fryum/train/good/458.JPG",
+          "pipe_fryum/train/good/137.JPG",
+          "pipe_fryum/train/good/494.JPG",
+          "pipe_fryum/train/good/290.JPG",
+          "pipe_fryum/train/good/053.JPG"
+        ]
+      ],
+      "normal_pool_size": 430,
+      "test_count": 150,
+      "manifest_sha256": "510227ef4dd63e4c10b6abab4bf8b6da7be33a36bb727f6dbae0a8d62037c59e"
+    },
+    "macaroni1": {
+      "calibration": [
+        "macaroni1/Data/Images/Normal/0000.JPG",
+        "macaroni1/Data/Images/Normal/0001.JPG",
+        "macaroni1/Data/Images/Normal/0002.JPG",
+        "macaroni1/Data/Images/Normal/0003.JPG",
+        "macaroni1/Data/Images/Normal/0004.JPG",
+        "macaroni1/Data/Images/Normal/0005.JPG",
+        "macaroni1/Data/Images/Normal/0006.JPG",
+        "macaroni1/Data/Images/Normal/0007.JPG",
+        "macaroni1/Data/Images/Normal/0008.JPG",
+        "macaroni1/Data/Images/Normal/0009.JPG",
+        "macaroni1/Data/Images/Normal/0010.JPG",
+        "macaroni1/Data/Images/Normal/0012.JPG",
+        "macaroni1/Data/Images/Normal/0014.JPG",
+        "macaroni1/Data/Images/Normal/0015.JPG",
+        "macaroni1/Data/Images/Normal/0017.JPG",
+        "macaroni1/Data/Images/Normal/0018.JPG",
+        "macaroni1/Data/Images/Normal/0019.JPG",
+        "macaroni1/Data/Images/Normal/0020.JPG",
+        "macaroni1/Data/Images/Normal/0021.JPG",
+        "macaroni1/Data/Images/Normal/0022.JPG"
+      ],
+      "draws": [
+        [
+          "macaroni1/Data/Images/Normal/0991.JPG",
+          "macaroni1/Data/Images/Normal/0820.JPG",
+          "macaroni1/Data/Images/Normal/0388.JPG",
+          "macaroni1/Data/Images/Normal/0323.JPG",
+          "macaroni1/Data/Images/Normal/0845.JPG",
+          "macaroni1/Data/Images/Normal/0594.JPG",
+          "macaroni1/Data/Images/Normal/0863.JPG",
+          "macaroni1/Data/Images/Normal/0432.JPG"
+        ],
+        [
+          "macaroni1/Data/Images/Normal/0365.JPG",
+          "macaroni1/Data/Images/Normal/0487.JPG",
+          "macaroni1/Data/Images/Normal/0165.JPG",
+          "macaroni1/Data/Images/Normal/0291.JPG",
+          "macaroni1/Data/Images/Normal/0907.JPG",
+          "macaroni1/Data/Images/Normal/0097.JPG",
+          "macaroni1/Data/Images/Normal/0189.JPG",
+          "macaroni1/Data/Images/Normal/0093.JPG"
+        ],
+        [
+          "macaroni1/Data/Images/Normal/0824.JPG",
+          "macaroni1/Data/Images/Normal/0949.JPG",
+          "macaroni1/Data/Images/Normal/0438.JPG",
+          "macaroni1/Data/Images/Normal/0722.JPG",
+          "macaroni1/Data/Images/Normal/0043.JPG",
+          "macaroni1/Data/Images/Normal/0126.JPG",
+          "macaroni1/Data/Images/Normal/0386.JPG",
+          "macaroni1/Data/Images/Normal/0789.JPG"
+        ]
+      ],
+      "normal_pool_size": 880,
+      "test_count": 200,
+      "manifest_sha256": null
+    },
+    "macaroni2": {
+      "calibration": [
+        "macaroni2/Data/Images/Normal/0000.JPG",
+        "macaroni2/Data/Images/Normal/0001.JPG",
+        "macaroni2/Data/Images/Normal/0002.JPG",
+        "macaroni2/Data/Images/Normal/0003.JPG",
+        "macaroni2/Data/Images/Normal/0004.JPG",
+        "macaroni2/Data/Images/Normal/0005.JPG",
+        "macaroni2/Data/Images/Normal/0006.JPG",
+        "macaroni2/Data/Images/Normal/0007.JPG",
+        "macaroni2/Data/Images/Normal/0008.JPG",
+        "macaroni2/Data/Images/Normal/0009.JPG",
+        "macaroni2/Data/Images/Normal/0010.JPG",
+        "macaroni2/Data/Images/Normal/0012.JPG",
+        "macaroni2/Data/Images/Normal/0014.JPG",
+        "macaroni2/Data/Images/Normal/0015.JPG",
+        "macaroni2/Data/Images/Normal/0017.JPG",
+        "macaroni2/Data/Images/Normal/0018.JPG",
+        "macaroni2/Data/Images/Normal/0019.JPG",
+        "macaroni2/Data/Images/Normal/0020.JPG",
+        "macaroni2/Data/Images/Normal/0021.JPG",
+        "macaroni2/Data/Images/Normal/0022.JPG"
+      ],
+      "draws": [
+        [
+          "macaroni2/Data/Images/Normal/0393.JPG",
+          "macaroni2/Data/Images/Normal/0942.JPG",
+          "macaroni2/Data/Images/Normal/0556.JPG",
+          "macaroni2/Data/Images/Normal/0978.JPG",
+          "macaroni2/Data/Images/Normal/0988.JPG",
+          "macaroni2/Data/Images/Normal/0366.JPG",
+          "macaroni2/Data/Images/Normal/0998.JPG",
+          "macaroni2/Data/Images/Normal/0034.JPG"
+        ],
+        [
+          "macaroni2/Data/Images/Normal/0754.JPG",
+          "macaroni2/Data/Images/Normal/0162.JPG",
+          "macaroni2/Data/Images/Normal/0040.JPG",
+          "macaroni2/Data/Images/Normal/0480.JPG",
+          "macaroni2/Data/Images/Normal/0580.JPG",
+          "macaroni2/Data/Images/Normal/0904.JPG",
+          "macaroni2/Data/Images/Normal/0053.JPG",
+          "macaroni2/Data/Images/Normal/0426.JPG"
+        ],
+        [
+          "macaroni2/Data/Images/Normal/0847.JPG",
+          "macaroni2/Data/Images/Normal/0216.JPG",
+          "macaroni2/Data/Images/Normal/0385.JPG",
+          "macaroni2/Data/Images/Normal/0257.JPG",
+          "macaroni2/Data/Images/Normal/0084.JPG",
+          "macaroni2/Data/Images/Normal/0179.JPG",
+          "macaroni2/Data/Images/Normal/0352.JPG",
+          "macaroni2/Data/Images/Normal/0142.JPG"
+        ]
+      ],
+      "normal_pool_size": 880,
+      "test_count": 200,
+      "manifest_sha256": null
+    },
+    "pcb1": {
+      "calibration": [
+        "pcb1/Data/Images/Normal/0000.JPG",
+        "pcb1/Data/Images/Normal/0001.JPG",
+        "pcb1/Data/Images/Normal/0002.JPG",
+        "pcb1/Data/Images/Normal/0003.JPG",
+        "pcb1/Data/Images/Normal/0004.JPG",
+        "pcb1/Data/Images/Normal/0005.JPG",
+        "pcb1/Data/Images/Normal/0006.JPG",
+        "pcb1/Data/Images/Normal/0007.JPG",
+        "pcb1/Data/Images/Normal/0008.JPG",
+        "pcb1/Data/Images/Normal/0009.JPG",
+        "pcb1/Data/Images/Normal/0010.JPG",
+        "pcb1/Data/Images/Normal/0012.JPG",
+        "pcb1/Data/Images/Normal/0014.JPG",
+        "pcb1/Data/Images/Normal/0015.JPG",
+        "pcb1/Data/Images/Normal/0017.JPG",
+        "pcb1/Data/Images/Normal/0018.JPG",
+        "pcb1/Data/Images/Normal/0019.JPG",
+        "pcb1/Data/Images/Normal/0020.JPG",
+        "pcb1/Data/Images/Normal/0021.JPG",
+        "pcb1/Data/Images/Normal/0022.JPG"
+      ],
+      "draws": [
+        [
+          "pcb1/Data/Images/Normal/0426.JPG",
+          "pcb1/Data/Images/Normal/0499.JPG",
+          "pcb1/Data/Images/Normal/0050.JPG",
+          "pcb1/Data/Images/Normal/0561.JPG",
+          "pcb1/Data/Images/Normal/0314.JPG",
+          "pcb1/Data/Images/Normal/0947.JPG",
+          "pcb1/Data/Images/Normal/0395.JPG",
+          "pcb1/Data/Images/Normal/0574.JPG"
+        ],
+        [
+          "pcb1/Data/Images/Normal/0726.JPG",
+          "pcb1/Data/Images/Normal/0634.JPG",
+          "pcb1/Data/Images/Normal/0498.JPG",
+          "pcb1/Data/Images/Normal/0154.JPG",
+          "pcb1/Data/Images/Normal/0139.JPG",
+          "pcb1/Data/Images/Normal/0857.JPG",
+          "pcb1/Data/Images/Normal/0979.JPG",
+          "pcb1/Data/Images/Normal/0184.JPG"
+        ],
+        [
+          "pcb1/Data/Images/Normal/0108.JPG",
+          "pcb1/Data/Images/Normal/0144.JPG",
+          "pcb1/Data/Images/Normal/0818.JPG",
+          "pcb1/Data/Images/Normal/0867.JPG",
+          "pcb1/Data/Images/Normal/0645.JPG",
+          "pcb1/Data/Images/Normal/0672.JPG",
+          "pcb1/Data/Images/Normal/0896.JPG",
+          "pcb1/Data/Images/Normal/0589.JPG"
+        ]
+      ],
+      "normal_pool_size": 884,
+      "test_count": 200,
+      "manifest_sha256": null
+    },
+    "pcb2": {
+      "calibration": [
+        "pcb2/Data/Images/Normal/0000.JPG",
+        "pcb2/Data/Images/Normal/0001.JPG",
+        "pcb2/Data/Images/Normal/0002.JPG",
+        "pcb2/Data/Images/Normal/0003.JPG",
+        "pcb2/Data/Images/Normal/0004.JPG",
+        "pcb2/Data/Images/Normal/0005.JPG",
+        "pcb2/Data/Images/Normal/0006.JPG",
+        "pcb2/Data/Images/Normal/0007.JPG",
+        "pcb2/Data/Images/Normal/0008.JPG",
+        "pcb2/Data/Images/Normal/0009.JPG",
+        "pcb2/Data/Images/Normal/0010.JPG",
+        "pcb2/Data/Images/Normal/0012.JPG",
+        "pcb2/Data/Images/Normal/0014.JPG",
+        "pcb2/Data/Images/Normal/0015.JPG",
+        "pcb2/Data/Images/Normal/0017.JPG",
+        "pcb2/Data/Images/Normal/0018.JPG",
+        "pcb2/Data/Images/Normal/0019.JPG",
+        "pcb2/Data/Images/Normal/0020.JPG",
+        "pcb2/Data/Images/Normal/0021.JPG",
+        "pcb2/Data/Images/Normal/0022.JPG"
+      ],
+      "draws": [
+        [
+          "pcb2/Data/Images/Normal/0947.JPG",
+          "pcb2/Data/Images/Normal/0907.JPG",
+          "pcb2/Data/Images/Normal/0508.JPG",
+          "pcb2/Data/Images/Normal/0533.JPG",
+          "pcb2/Data/Images/Normal/0501.JPG",
+          "pcb2/Data/Images/Normal/0588.JPG",
+          "pcb2/Data/Images/Normal/0353.JPG",
+          "pcb2/Data/Images/Normal/0272.JPG"
+        ],
+        [
+          "pcb2/Data/Images/Normal/0492.JPG",
+          "pcb2/Data/Images/Normal/0322.JPG",
+          "pcb2/Data/Images/Normal/0918.JPG",
+          "pcb2/Data/Images/Normal/0912.JPG",
+          "pcb2/Data/Images/Normal/0096.JPG",
+          "pcb2/Data/Images/Normal/0827.JPG",
+          "pcb2/Data/Images/Normal/0354.JPG",
+          "pcb2/Data/Images/Normal/0850.JPG"
+        ],
+        [
+          "pcb2/Data/Images/Normal/0767.JPG",
+          "pcb2/Data/Images/Normal/0803.JPG",
+          "pcb2/Data/Images/Normal/0177.JPG",
+          "pcb2/Data/Images/Normal/0745.JPG",
+          "pcb2/Data/Images/Normal/0318.JPG",
+          "pcb2/Data/Images/Normal/0918.JPG",
+          "pcb2/Data/Images/Normal/0938.JPG",
+          "pcb2/Data/Images/Normal/0404.JPG"
+        ]
+      ],
+      "normal_pool_size": 881,
+      "test_count": 200,
+      "manifest_sha256": null
+    },
+    "pcb3": {
+      "calibration": [
+        "pcb3/Data/Images/Normal/0000.JPG",
+        "pcb3/Data/Images/Normal/0001.JPG",
+        "pcb3/Data/Images/Normal/0002.JPG",
+        "pcb3/Data/Images/Normal/0003.JPG",
+        "pcb3/Data/Images/Normal/0004.JPG",
+        "pcb3/Data/Images/Normal/0005.JPG",
+        "pcb3/Data/Images/Normal/0006.JPG",
+        "pcb3/Data/Images/Normal/0007.JPG",
+        "pcb3/Data/Images/Normal/0008.JPG",
+        "pcb3/Data/Images/Normal/0009.JPG",
+        "pcb3/Data/Images/Normal/0010.JPG",
+        "pcb3/Data/Images/Normal/0012.JPG",
+        "pcb3/Data/Images/Normal/0014.JPG",
+        "pcb3/Data/Images/Normal/0015.JPG",
+        "pcb3/Data/Images/Normal/0017.JPG",
+        "pcb3/Data/Images/Normal/0018.JPG",
+        "pcb3/Data/Images/Normal/0019.JPG",
+        "pcb3/Data/Images/Normal/0020.JPG",
+        "pcb3/Data/Images/Normal/0021.JPG",
+        "pcb3/Data/Images/Normal/0022.JPG"
+      ],
+      "draws": [
+        [
+          "pcb3/Data/Images/Normal/0785.JPG",
+          "pcb3/Data/Images/Normal/0502.JPG",
+          "pcb3/Data/Images/Normal/0786.JPG",
+          "pcb3/Data/Images/Normal/0152.JPG",
+          "pcb3/Data/Images/Normal/0072.JPG",
+          "pcb3/Data/Images/Normal/0640.JPG",
+          "pcb3/Data/Images/Normal/0089.JPG",
+          "pcb3/Data/Images/Normal/0124.JPG"
+        ],
+        [
+          "pcb3/Data/Images/Normal/0070.JPG",
+          "pcb3/Data/Images/Normal/0233.JPG",
+          "pcb3/Data/Images/Normal/0645.JPG",
+          "pcb3/Data/Images/Normal/0035.JPG",
+          "pcb3/Data/Images/Normal/0273.JPG",
+          "pcb3/Data/Images/Normal/1000.JPG",
+          "pcb3/Data/Images/Normal/0727.JPG",
+          "pcb3/Data/Images/Normal/0158.JPG"
+        ],
+        [
+          "pcb3/Data/Images/Normal/0047.JPG",
+          "pcb3/Data/Images/Normal/0855.JPG",
+          "pcb3/Data/Images/Normal/0455.JPG",
+          "pcb3/Data/Images/Normal/0454.JPG",
+          "pcb3/Data/Images/Normal/0434.JPG",
+          "pcb3/Data/Images/Normal/0304.JPG",
+          "pcb3/Data/Images/Normal/0593.JPG",
+          "pcb3/Data/Images/Normal/0129.JPG"
+        ]
+      ],
+      "normal_pool_size": 885,
+      "test_count": 201,
+      "manifest_sha256": null
+    },
+    "pcb4": {
+      "calibration": [
+        "pcb4/Data/Images/Normal/0000.JPG",
+        "pcb4/Data/Images/Normal/0001.JPG",
+        "pcb4/Data/Images/Normal/0002.JPG",
+        "pcb4/Data/Images/Normal/0003.JPG",
+        "pcb4/Data/Images/Normal/0004.JPG",
+        "pcb4/Data/Images/Normal/0005.JPG",
+        "pcb4/Data/Images/Normal/0006.JPG",
+        "pcb4/Data/Images/Normal/0007.JPG",
+        "pcb4/Data/Images/Normal/0008.JPG",
+        "pcb4/Data/Images/Normal/0009.JPG",
+        "pcb4/Data/Images/Normal/0010.JPG",
+        "pcb4/Data/Images/Normal/0012.JPG",
+        "pcb4/Data/Images/Normal/0014.JPG",
+        "pcb4/Data/Images/Normal/0015.JPG",
+        "pcb4/Data/Images/Normal/0017.JPG",
+        "pcb4/Data/Images/Normal/0018.JPG",
+        "pcb4/Data/Images/Normal/0019.JPG",
+        "pcb4/Data/Images/Normal/0020.JPG",
+        "pcb4/Data/Images/Normal/0021.JPG",
+        "pcb4/Data/Images/Normal/0022.JPG"
+      ],
+      "draws": [
+        [
+          "pcb4/Data/Images/Normal/0707.JPG",
+          "pcb4/Data/Images/Normal/0546.JPG",
+          "pcb4/Data/Images/Normal/0216.JPG",
+          "pcb4/Data/Images/Normal/0843.JPG",
+          "pcb4/Data/Images/Normal/0397.JPG",
+          "pcb4/Data/Images/Normal/0942.JPG",
+          "pcb4/Data/Images/Normal/0932.JPG",
+          "pcb4/Data/Images/Normal/0736.JPG"
+        ],
+        [
+          "pcb4/Data/Images/Normal/0802.JPG",
+          "pcb4/Data/Images/Normal/0186.JPG",
+          "pcb4/Data/Images/Normal/0546.JPG",
+          "pcb4/Data/Images/Normal/0664.JPG",
+          "pcb4/Data/Images/Normal/0422.JPG",
+          "pcb4/Data/Images/Normal/0762.JPG",
+          "pcb4/Data/Images/Normal/0464.JPG",
+          "pcb4/Data/Images/Normal/0945.JPG"
+        ],
+        [
+          "pcb4/Data/Images/Normal/0134.JPG",
+          "pcb4/Data/Images/Normal/0837.JPG",
+          "pcb4/Data/Images/Normal/0212.JPG",
+          "pcb4/Data/Images/Normal/0408.JPG",
+          "pcb4/Data/Images/Normal/0264.JPG",
+          "pcb4/Data/Images/Normal/0839.JPG",
+          "pcb4/Data/Images/Normal/0861.JPG",
+          "pcb4/Data/Images/Normal/0437.JPG"
+        ]
+      ],
+      "normal_pool_size": 884,
+      "test_count": 201,
+      "manifest_sha256": null
+    }
+  }
+}
